@@ -19,7 +19,7 @@ from validate_s1 import records, require, sha256, single
 
 
 ROOT = Path(__file__).resolve().parents[1]
-R0 = "64780e768d92468bf29523f9357cad859abe3261"
+R0_EVALUATOR_SHA256 = "2832cae79ca01e08c0e3508875f3b23601f07a2115a38829a5dd66548f5c20ad"
 UPSTREAM = {
     "supermimic": (
         "5fb92297ab4fe3d86629d9f0c635334791bb0d5f",
@@ -56,8 +56,7 @@ def write_json(path, value):
 
 def environment():
     evaluator = ROOT / "scripts/evaluate.py"
-    expected = subprocess.check_output(["git", "show", f"{R0}:scripts/evaluate.py"], cwd=ROOT)
-    require(evaluator.read_bytes() == expected, "Frozen physical evaluator differs from R0")
+    require(sha256(evaluator) == R0_EVALUATOR_SHA256, "Frozen physical evaluator differs from R0")
     for name, (commit, lock) in UPSTREAM.items():
         checkout = ROOT / "upstream" / name
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
