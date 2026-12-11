@@ -1,4 +1,4 @@
-# SuperMimic 对照实验 R1（计划，尚未执行）
+# SuperMimic 对照实验 R1
 
 ## 目的
 本轮是求职主项目的机制对照，不是继续堆训练预算，也不是声称复现论文所有结果。完成后由 ChatGPT 与用户分析，再恢复第二章学习。既有 R0 归档不可改写；InstantTrack 不在范围内。
@@ -26,6 +26,6 @@ A/B/C 对比真实交互、训练时间和最终物理表现；D 对比想象步
 - [02_STAGES](02_STAGES.md)：逐阶段运行、验收、预算与中止规则。
 - [03_CODEX](03_CODEX.md)：执行指令、产物和交接要求。
 - [04_RTX4090_RUNBOOK](04_RTX4090_RUNBOOK.md)：已租4090快速验收、实测估时、计费及资产持久化。
-- [STATUS](STATUS.md)：实时进度表（初始全部未运行）。
+- [STATUS](STATUS.md)：阶段状态、实际验收证据与阻塞。
 
 选择独立分支 codex/supermimic-comparison，保持 codex/supermimic-archive 原样。代码与结果分别放 comparison/ 下，尽量复用现有 scripts，官方两个 checkout 保持 detached 固定 SHA 且不直接改写。计划中的命令/脚本名须由 Codex 实现或验证后才能执行。

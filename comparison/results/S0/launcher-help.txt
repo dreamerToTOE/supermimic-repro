@@ -1,0 +1,8 @@
+Usage: bash comparison/run.sh A|B|C|D-pool|D-PPO|D-BPTT RUN [locked train.py arguments]
+
+Supply --motion-file with absolute paths (or a quoted absolute glob) and --num-envs.
+Training device defaults to CUDA. R1_DEVICE=cpu selects the locked local CPU environment.
+Set R1_LIMIT_SECONDS to stop at a completed learner boundary.
+For D, supply absolute R1_WM_CHECKPOINT and R1_START_POOL paths; D-pool creates the pool.
+R1_POOL_SEED (default 0) controls shared start-index sampling; R1_POOL_STEPS
+(default 16) sets the number of independent physical collection ticks for D-pool.

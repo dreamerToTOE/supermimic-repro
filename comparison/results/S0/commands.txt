@@ -1,0 +1,55 @@
+# Run from the comparison worktree. Motion files and the two fixed upstream
+# checkouts are prepared according to the root README.
+bash comparison/run.sh --help
+R1_DEVICE=cpu bash comparison/run.sh C r1-local-c-help --help
+CUDA_VISIBLE_DEVICES= PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  R1_TEST_MOTION="$PWD/data/npz/walk1_subject1.npz" \
+  upstream/supermimic/.venv/bin/python -B -m pytest -p no:cacheprovider -q comparison/tests
+
+# Actual local B and C CPU interface checks used smaller networks and batches.
+motion="$PWD/data/npz/walk1_subject1.npz"
+R1_DEVICE=cpu bash comparison/run.sh A r1-local-a-verified --motion-file "$motion" \
+  --num-envs 2 --runner.max-iterations 64 --runner.log-interval 32 --runner.save-interval 32 \
+  --runner.actor-hidden-dims '(32, 32)' --runner.critic-hidden-dims '(32, 32)'
+small_args=(--motion-file "$motion" --num-envs 2 --runner.max-iterations 13 \
+  --runner.log-interval 3 --runner.save-interval 12 --runner.wm.batch-size 4 \
+  --runner.wm.num-batches 1 --runner.wm.horizon 3 --runner.buffer-size 16 \
+  --runner.replay-ratio 1 --runner.dynamics-hidden-dims '(32, 32)' \
+  --runner.actor-hidden-dims '(32, 32)' --runner.critic-hidden-dims '(32, 32)' \
+  --runner.policy.batch-size 4 --runner.policy.horizon 4)
+R1_DEVICE=cpu bash comparison/run.sh B r1-local-b-check3 "${small_args[@]}"
+R1_DEVICE=cpu bash comparison/run.sh C r1-local-c-check2 "${small_args[@]}"
+
+# Planned S1 GPU commands. Use after G0 and S0 pass on the authorized 4090.
+R1_LIMIT_SECONDS=600 bash comparison/run.sh A r1-s1-a-smoke --motion-file "$motion" \
+  --num-envs 256 --runner.log-interval 20 --runner.max-iterations 256 --runner.save-interval 256
+for method in B C; do
+  R1_LIMIT_SECONDS=600 bash comparison/run.sh "$method" "r1-s1-${method,,}-smoke" \
+    --motion-file "$motion" --num-envs 256 --runner.log-interval 20 \
+    --runner.max-iterations 241 --runner.save-interval 240
+done
+for method in A B C; do
+  R0_STEADY_START=1000 R0_STEADY_WINDOW=400 R1_LIMIT_SECONDS=600 \
+    bash comparison/run.sh "$method" "r1-s1-${method,,}-pilot" \
+    --motion-file "$motion" --num-envs 256 --runner.log-interval 20 \
+    --runner.max-iterations 4000 --runner.save-interval 4000
+done
+
+# D fixed starts use the prespecified C smoke checkpoint. Running D requires
+# verifying the C endpoint and its configuration first.
+export R1_WM_CHECKPOINT="$PWD/runs/r1-s1-c-smoke/checkpoints/step-000240"
+export R1_START_POOL="$PWD/runs/r1-s1-d-shared-pool.pt" R1_POOL_SEED=0
+R1_POOL_STEPS=16 bash comparison/run.sh D-pool r1-s1-d-pool --motion-file "$motion" \
+  --num-envs 256 --runner.sampling-mode uniform
+for method in D-PPO D-BPTT; do
+  bash comparison/run.sh "$method" "r1-s1-${method,,}" --motion-file "$motion" \
+    --num-envs 256 --runner.max-iterations 2 --runner.save-interval 2
+done
+
+# Independent CPU physical scoring. Point 'checkpoint' to the actual verified
+# endpoint from any completed run. Set 'run' to its corresponding run directory.
+CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  upstream/supermimic/.venv/bin/python scripts/evaluate.py --motion-file "$motion" \
+  --expected-clips 1 --checkpoint "$checkpoint/actor.pt" \
+  --runner-config "$checkpoint/effective-config.json" --out-dir "$run/cpu-eval" \
+  --device cpu --seed 0

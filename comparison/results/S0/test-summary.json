@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "backend": "CPU in locked environment",
+  "pytest": {
+    "passed": 13,
+    "failed": 0,
+    "wall_seconds": 24.99
+  },
+  "runs": {
+    "A": {
+      "run_name": "r1-local-a-verified",
+      "training_seconds": 9.350831866002409,
+      "train_counters": {
+        "physical_steps": 128,
+        "updates": 2,
+        "actor_optimizer_steps": 32,
+        "critic_optimizer_steps": 32,
+        "wm_optimizer_steps": 0,
+        "imagined_steps": 0
+      },
+      "eval": {
+        "clips_evaluated": 1,
+        "completed": 0,
+        "total_control_steps": 39,
+        "mean_clip_normalized_return": 0.0008191619956226967,
+        "actor_sha256": "8dc939801b8db4bf4264b8cbf8818dfa30f2dd85b7f339e62b0ac4e7ee36ba38",
+        "runner_config_sha256": "2b21854df0964068d4a216202c513230f2c354ba1a82ed5da1149fadb3a059bc",
+        "wall_seconds": 1.394850033975672
+      },
+      "changed_finite_parameter_tensors": []
+    },
+    "B": {
+      "run_name": "r1-local-b-check3",
+      "training_seconds": 69.28160598600516,
+      "train_counters": {
+        "motion_asset_load": 1,
+        "assets_and_env": 1,
+        "replay_allocation": 1,
+        "runner_reset_replay_wm": 1,
+        "policy_construction": 1,
+        "wandb_init": 1,
+        "physical_env_step": 13,
+        "real_control_steps": 26,
+        "scheduled_pairs": 3,
+        "logger_blocking": 5,
+        "replay_sample": 4,
+        "wm_updates": 2,
+        "wm_minibatches": 2,
+        "ppo_wm_updates": 2,
+        "ppo_wm_minibatches": 2,
+        "imagined_control_steps": 32,
+        "ppo_actor_minibatches": 32,
+        "critic_minibatches": 32,
+        "checkpoint_upload_wait": 1,
+        "checkpoint_uploader_shutdown": 1,
+        "cleanup": 1
+      },
+      "eval": {
+        "clips_evaluated": 1,
+        "completed": 0,
+        "total_control_steps": 60,
+        "mean_clip_normalized_return": 0.0016031921290935508,
+        "actor_sha256": "7fd367415a36b5f27cecd4657961a6edfec036fba07b70927a72e048dbd3ac20",
+        "runner_config_sha256": "a389db9be9765232d17357c198d2d3178dc3233fb0786e62e7200ed6df5c64ba",
+        "wall_seconds": 1.7852556470024865
+      },
+      "changed_finite_parameter_tensors": [
+        {
+          "filename": "world_model.pt",
+          "sha256": "e5e9facfcbf881680b2ae3a8b3c817404d8a5a85ac17a5fff1119dfe8ace51c4",
+          "changed_parameter_tensors": 10,
+          "max_abs_parameter_delta": 0.00040030479431152344
+        },
+        {
+          "filename": "actor.pt",
+          "sha256": "7fd367415a36b5f27cecd4657961a6edfec036fba07b70927a72e048dbd3ac20",
+          "changed_parameter_tensors": 20,
+          "max_abs_parameter_delta": 0.0045121219009160995
+        },
+        {
+          "filename": "critic.pt",
+          "sha256": "e1ea9e716ffe2bdfeee52f0857ec135e78e81bdb4ed63f6867af2e2c7fba0b96",
+          "changed_parameter_tensors": 10,
+          "max_abs_parameter_delta": 0.003397572785615921
+        }
+      ],
+      "first_policy_step_metrics": {
+        "Policy/policy_loss": -0.10753411054611206,
+        "Policy/value_loss": 0.010519235394895077,
+        "Policy/entropy": 20.736648559570312,
+        "Policy/approx_kl": 4.144904136657715,
+        "Policy/clip_fraction": 0.7853917479515076,
+        "Policy/grad_norm": 15.030662536621094,
+        "Policy/reward": 0.9525485634803772,
+        "Policy/old_ratio_max_error": 0.0,
+        "Policy/effective_rollout_steps": 15.761591911315918
+      }
+    },
+    "C": {
+      "run_name": "r1-local-c-check2",
+      "training_seconds": 79.79701914999168,
+      "train_counters": {
+        "motion_asset_load": 1,
+        "assets_and_env": 1,
+        "replay_allocation": 1,
+        "runner_reset_replay_wm": 1,
+        "policy_construction": 1,
+        "wandb_init": 1,
+        "physical_env_step": 13,
+        "real_control_steps": 26,
+        "scheduled_pairs": 3,
+        "logger_blocking": 5,
+        "replay_sample": 4,
+        "wm_updates": 2,
+        "wm_minibatches": 2,
+        "critic_eager": 2,
+        "actor_bptt_updates": 2,
+        "actor_bptt_minibatches": 2,
+        "critic_minibatches": 40,
+        "imagined_control_steps": 32,
+        "checkpoint_upload_wait": 1,
+        "checkpoint_uploader_shutdown": 1,
+        "cleanup": 1
+      },
+      "eval": {
+        "clips_evaluated": 1,
+        "completed": 0,
+        "total_control_steps": 59,
+        "mean_clip_normalized_return": 0.0015763058161059927,
+        "actor_sha256": "2273cded8e8d2d5daa8db82a0b07e7534791b9c11b45bd5f37378ed8aabd5805",
+        "runner_config_sha256": "edba8dd90f26572f74469be16fc4788f90267285ca54eec0bf18c9e18bf6377f",
+        "wall_seconds": 1.8219546760083176
+      },
+      "changed_finite_parameter_tensors": [
+        {
+          "filename": "world_model.pt",
+          "sha256": "2539d2127ed63e15e742521a7cdc7a459edbb144086066cea81e16355e0be1ef",
+          "changed_parameter_tensors": 10,
+          "max_abs_parameter_delta": 0.00040030479431152344
+        },
+        {
+          "filename": "actor.pt",
+          "sha256": "2273cded8e8d2d5daa8db82a0b07e7534791b9c11b45bd5f37378ed8aabd5805",
+          "changed_parameter_tensors": 20,
+          "max_abs_parameter_delta": 0.0004000738263130188
+        },
+        {
+          "filename": "critic.pt",
+          "sha256": "3e76c93640a6a8bb73c9fe9c155f03e1e640cce40926d91ada295d5763f65b08",
+          "changed_parameter_tensors": 10,
+          "max_abs_parameter_delta": 0.004012681543827057
+        }
+      ],
+      "first_policy_step_metrics": {
+        "Policy/reward": -0.6933982372283936,
+        "Policy/grad_norm": 1.794602870941162,
+        "Policy/value_function": 0.01159751508384943,
+        "Policy/bc_loss": 0.0
+      }
+    }
+  },
+  "bc_first_wm_metrics_identical": {
+    "Loss/state": 0.5865779519081116,
+    "Loss/root_pos": 9.90823536994867e-05,
+    "Loss/root_ori": 0.0003246956330258399,
+    "Loss/joint_pos": 0.004270665813237429,
+    "Loss/joint_vel": 6.254861831665039
+  },
+  "r0_walk1_regression": {
+    "completed": 1,
+    "total_control_steps": 13066,
+    "mean_clip_normalized_return": 0.7163459022517875,
+    "actor_sha256": "e67c3b2b1103a00243e06d483e7c27974b29d34a72547fdeba2989e4132222c3",
+    "runner_config_sha256": "25890bb0f1c37e836c5b1217838646771e3357a40c838d7507e0f43f9dedb64b",
+    "wall_seconds": 204.31110718700802,
+    "matches_archived_score_and_steps": true
+  },
+  "d_fixed_world_model": {
+    "independent_pool_physical_steps": 6,
+    "training_physical_steps_per_branch": 0,
+    "imagined_steps_per_branch": 16,
+    "learner_updates_per_branch": 2,
+    "initial_mean_and_critic_match": true,
+    "shared_start_index_hashes_match": true,
+    "model_and_sim_context_unchanged": true,
+    "finite_actor_and_critic_update": true
+  }
+}

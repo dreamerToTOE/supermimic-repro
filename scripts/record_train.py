@@ -7,6 +7,7 @@ import json
 import math
 import os
 import shutil
+import sys
 import time
 from contextlib import contextmanager
 from collections import Counter
@@ -20,6 +21,8 @@ records = (out / "phases.jsonl").open("a", buffering=1)
 counts: Counter[str] = Counter()
 phase_seconds: Counter[str] = Counter()
 step = -1
+r1_method = os.environ.get("R1_METHOD")
+r1_limit_s = float(os.environ.get("R1_LIMIT_SECONDS", "0"))
 
 
 def record(event, **fields):
@@ -227,6 +230,10 @@ def create_log_dir(self):
         "env_cfg": asdict(self.env.cfg),
         "runner_cfg": asdict(self.cfg),
     }
+    if r1_method:
+        config["comparison_method"] = r1_method
+        if hasattr(self.policy_learner, "ppo"):
+            config["ppo_cfg"] = asdict(self.policy_learner.ppo)
     (out / "effective-config.json").write_text(
         json.dumps(config, indent=2, default=repr) + "\n"
     )
@@ -385,6 +392,16 @@ def learner(owner, kind):
         phase_seconds[kind] += wall
         if kind == "actor_bptt" and hasattr(self, "critic"):
             counts["critic_minibatches"] += 20 * self.cfg.num_batches
+        if r1_method and kind == "actor_bptt":
+            counts["imagined_control_steps"] += (
+                self.cfg.batch_size * self.cfg.horizon * self.cfg.num_batches
+            )
+        if kind == "ppo_wm":
+            counts["imagined_control_steps"] = self.imagined_steps
+            counts["ppo_actor_minibatches"] = self.optimizer_steps
+            counts["critic_minibatches"] = self.optimizer_steps
+            if metrics["Policy/old_ratio_max_error"] > 0.001:
+                raise RuntimeError("PPO old log probability changed before optimization")
         record(kind + "_end", wall_s=wall, metrics=metrics, **memory())
         return result
 
@@ -410,10 +427,15 @@ def save(state, destination, *args, **kwargs):
     if path.name == "critic.pt":
         start = time.perf_counter()
         target = out / "checkpoints" / f"step-{step:06d}"
-        target.mkdir(parents=True)
+        snapshot = target.with_name(target.name + ".partial") if r1_method else target
+        snapshot.mkdir(parents=True)
         for file in ("world_model.pt", "actor.pt", "critic.pt"):
-            shutil.copyfile(checkpoint_dir / file, target / file)
-        shutil.copyfile(out / "effective-config.json", target / "effective-config.json")
+            shutil.copyfile(checkpoint_dir / file, snapshot / file)
+        shutil.copyfile(out / "effective-config.json", snapshot / "effective-config.json")
+        if r1_method == "B":
+            save_r1_ppo_policy(snapshot)
+        if snapshot != target:
+            snapshot.rename(target)
         wall = time.perf_counter() - start
         phase_seconds["local_archive_copy"] += wall
         record("checkpoint_archived", path=str(target), wall_s=wall, **memory())
@@ -421,8 +443,78 @@ def save(state, destination, *args, **kwargs):
 
 
 torch.save = save
+
+
+def save_r1_ppo_policy(target):
+    original_save({"log_std": runner.policy_learner.log_std.detach()}, target / "ppo-policy.pt")
+
+
+def archive_r1_endpoint():
+    if runner is None or r1_method not in {"B", "C"}:
+        return
+    target = out / "checkpoints" / f"step-{step:06d}"
+    if not target.exists():
+        stage = target.with_name(target.name + ".partial")
+        stage.mkdir(parents=True)
+        original_save(runner._wm.bundle(), stage / "world_model.pt")
+        original_save(runner.policy_learner.actor.state_dict(), stage / "actor.pt")
+        original_save(runner.policy_learner.critic.state_dict(), stage / "critic.pt")
+        shutil.copyfile(out / "effective-config.json", stage / "effective-config.json")
+        if r1_method == "B":
+            save_r1_ppo_policy(stage)
+        stage.rename(target)
+        record("checkpoint_archived", path=str(target), endpoint=True, **memory())
+
+
+if r1_method:
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root))
+    record("comparison_method", method=r1_method, wall_limit_s=r1_limit_s or None)
+    if r1_method == "A":
+        from comparison.src.ppo_sim import PpoSimRunner
+
+        train.SuperMimicRunner = functools.partial(
+            PpoSimRunner, emit=record, out=out, max_train_seconds=r1_limit_s or None,
+            started_at=started,
+        )
+    elif r1_method == "B":
+        from comparison.src.ppo_wm import PpoWorldModelLearner
+
+        learner(PpoWorldModelLearner, "ppo_wm")
+        impl.ActorCriticPolicyLearner = PpoWorldModelLearner
+    elif r1_method in {"D-pool", "D-PPO", "D-BPTT"}:
+        from comparison.src.frozen_wm import runner_class
+
+        train.SuperMimicRunner = runner_class(
+            {"D-pool": "capture", "D-PPO": "ppo", "D-BPTT": "bptt"}[r1_method],
+            checkpoint=Path(os.environ["R1_WM_CHECKPOINT"]).resolve(),
+            pool=Path(os.environ["R1_START_POOL"]).resolve(),
+            sample_seed=int(os.environ.get("R1_POOL_SEED", "0")),
+            pool_steps=int(os.environ.get("R1_POOL_STEPS", "16")),
+            max_seconds=r1_limit_s or None,
+        )
+    elif r1_method != "C":
+        raise ValueError(f"Unknown comparison method {r1_method!r}")
+
+    if r1_method in {"B", "C"} and r1_limit_s:
+        # Stop only between complete iterations, including the last optimizer and save.
+        def bounded_range(count):
+            for iteration in range(count):
+                if iteration and time.perf_counter() - started >= r1_limit_s:
+                    record("wall_budget_reached", real_control_steps=counts["real_control_steps"])
+                    break
+                yield iteration
+
+        def capped_range(count):
+            if runner is not None and step == -1 and count == runner.cfg.max_iterations:
+                return bounded_range(count)
+            return range(count)
+
+        impl.range = capped_range
+
 try:
     train.main()
+    archive_r1_endpoint()
 except BaseException as error:
     record(
         "failed",
