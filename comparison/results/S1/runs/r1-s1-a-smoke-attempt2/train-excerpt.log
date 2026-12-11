@@ -1,0 +1,41 @@
+$R1_REPO/upstream/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[INFO] Loading environment: SuperMimic-GenCoord-G1
+[INFO] Using local motion file: $R1_REPO/data/npz/walk1_subject1.npz
+Setting seed: 0
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     $R1_REPO/.cache/warp/1.19.0
+[selected tail]
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)

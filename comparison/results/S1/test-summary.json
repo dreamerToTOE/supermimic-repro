@@ -1,0 +1,470 @@
+{
+  "stage": "R1-S1",
+  "status": "PASS",
+  "runs": {
+    "a-smoke": {
+      "run": "r1-s1-a-smoke-attempt2",
+      "physical_steps": 65536,
+      "training_wall_s": 56.52688231598586,
+      "stopped_at_wall_cap": false,
+      "torch_peak_allocated_bytes": 366566912,
+      "torch_peak_reserved_bytes": 666894336,
+      "policy_updates": 8,
+      "wm_optimizer_steps": 0,
+      "imagined_control_steps": 0,
+      "actor_optimizer_steps": 128,
+      "critic_optimizer_steps": 128,
+      "ppo_update_cuda_graph": false,
+      "first_policy_update_finish_s": 50.03901126002893,
+      "collector_wall_s": 23.64485979010351,
+      "policy_learner_wall_s": 11.00523624685593,
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 1226,
+      "process_peak_sampled_mib": 1216,
+      "mean_sampled_device_utilization_percent": 3.8870967741935485,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-000256",
+        "endpoint_sha256": {
+          "actor.pt": "841998b73058dbed664182950ba814ec6dd83881d1ff9785cf52da4c3e15ac69",
+          "critic.pt": "ca06f4833009640461787c2d3ea7f2c9b7da88b7818389b816d8c2e1804d6245",
+          "effective-config.json": "b2ffbcb3992a7a8c5dba4d3aa70ff873bb5828d62e6716490b5b6c6d83facc93",
+          "ppo-state.pt": "e950f8156503f87e5e04fa4f153566a17882dfa3af57af8af20ebdcc077209d8"
+        },
+        "payloads_rehashed": 10,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 47,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.0014696482672475388,
+        "wall_s": 32.8941013069998
+      }
+    },
+    "b-smoke": {
+      "run": "r1-s1-b-smoke",
+      "physical_steps": 61696,
+      "training_wall_s": 310.253373489948,
+      "stopped_at_wall_cap": false,
+      "torch_peak_allocated_bytes": 4639109632,
+      "torch_peak_reserved_bytes": 7254048768,
+      "policy_updates": 6,
+      "wm_optimizer_steps": 60,
+      "imagined_control_steps": 786432,
+      "actor_optimizer_steps": 96,
+      "critic_optimizer_steps": 96,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 3,
+        "PpoWorldModelLearner": 3
+      },
+      "first_policy_update_finish_s": 300.2350529039977,
+      "collector_wall_s": 21.13168144808151,
+      "policy_learner_wall_s": 192.65881609206554,
+      "wm_learner_wall_s": 72.75122710491996,
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 7612,
+      "process_peak_sampled_mib": 7602,
+      "mean_sampled_device_utilization_percent": 4.05993690851735,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-000240",
+        "endpoint_sha256": {
+          "actor.pt": "957d73983f2a3b16a0359fcc63d51c9aefa7508366e14313ca4cbff16d07e78c",
+          "critic.pt": "50f4711ee53191b40e8cb88047f2dfe33ac00360840bda7b5d24a425d8c52e15",
+          "effective-config.json": "1b60d58852fab1dcc4ae0a7648fc9c5cb17f1d0e04d7390f393418858cf45612",
+          "world_model.pt": "df9035600abbc6d2131ddfe3e30b90d6723bf06244116a06b41aee02a7fad102",
+          "ppo-policy.pt": "fc1e8ba70aed253f82e5454214c97f4b27941dd8f177ee9ff406739c8070fb5d"
+        },
+        "payloads_rehashed": 10,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 45,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.0013357729975492806,
+        "wall_s": 1.8393037929781713
+      }
+    },
+    "c-smoke": {
+      "run": "r1-s1-c-smoke",
+      "physical_steps": 61696,
+      "training_wall_s": 379.3122260540258,
+      "stopped_at_wall_cap": false,
+      "torch_peak_allocated_bytes": 8571371008,
+      "torch_peak_reserved_bytes": 10036969472,
+      "policy_updates": 6,
+      "wm_optimizer_steps": 60,
+      "imagined_control_steps": 786432,
+      "actor_optimizer_steps": 6,
+      "critic_optimizer_steps": 120,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 3,
+        "ActorCriticPolicyLearner": 3
+      },
+      "first_policy_update_finish_s": 368.26513877906837,
+      "collector_wall_s": 20.99782450357452,
+      "policy_learner_wall_s": 330.60597864026204,
+      "wm_learner_wall_s": 4.445213914033957,
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 10346,
+      "process_peak_sampled_mib": 10336,
+      "mean_sampled_device_utilization_percent": 4.106217616580311,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-000240",
+        "endpoint_sha256": {
+          "actor.pt": "08b5481a44829b7047d42441e49b664b953b1862780f0bce9f4701cd7824926e",
+          "critic.pt": "333053b490e76f256780d00529c32584e1bf307632e771833a5047c6faf028c9",
+          "effective-config.json": "e06fc1ea5b53f93f5247d010e23920651b182e43321739b819ee4dbbc75ff4d5",
+          "world_model.pt": "529b3f9274d9bb412e3761948af81b890f2ac53dec17438bffc899b70e8fc636"
+        },
+        "payloads_rehashed": 8,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 47,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.0013746302872103579,
+        "wall_s": 1.8740054419904482
+      }
+    },
+    "a-pilot": {
+      "run": "r1-s1-a-pilot",
+      "physical_steps": 1024000,
+      "training_wall_s": 152.9174364019418,
+      "stopped_at_wall_cap": false,
+      "torch_peak_allocated_bytes": 365878784,
+      "torch_peak_reserved_bytes": 778043392,
+      "policy_updates": 125,
+      "wm_optimizer_steps": 0,
+      "imagined_control_steps": 0,
+      "actor_optimizer_steps": 2000,
+      "critic_optimizer_steps": 2000,
+      "ppo_update_cuda_graph": false,
+      "first_policy_update_finish_s": 39.55213632795494,
+      "collector_wall_s": 110.14552683068905,
+      "policy_learner_wall_s": 20.932715537841432,
+      "steady_windows": [
+        {
+          "start_boundary": 1024,
+          "end_boundary": 1344,
+          "wall_s": 9.10978826903738,
+          "learner_updates": 10,
+          "physical_steps": 81920,
+          "physical_steps_per_s": 8992.52513677317
+        },
+        {
+          "start_boundary": 1344,
+          "end_boundary": 1664,
+          "wall_s": 9.064209070988,
+          "learner_updates": 10,
+          "physical_steps": 81920,
+          "physical_steps_per_s": 9037.74387356124
+        }
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 1332,
+      "process_peak_sampled_mib": 1322,
+      "mean_sampled_device_utilization_percent": 20.724358974358974,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-004000",
+        "endpoint_sha256": {
+          "actor.pt": "402123d00bbebc6e673271cd16fe157206435871cf8b083196cb48f3684eff5f",
+          "critic.pt": "3451251f754941b12456757201f20743c1997d82510463aabc0174e11723735d",
+          "effective-config.json": "e430f02eba924757b50c67dbb0106d1f5e5b88c9a27c111d613f4f1e6ee373fd",
+          "ppo-state.pt": "f690c3745ae874d41f8e265cd9df52b8e57272cefdca597e9a95c18fce9b7c30"
+        },
+        "payloads_rehashed": 10,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 47,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.0015740081344011382,
+        "wall_s": 1.9006040130043402
+      }
+    },
+    "b-pilot": {
+      "run": "r1-s1-b-pilot",
+      "physical_steps": 1024000,
+      "training_wall_s": 239.5988314669812,
+      "stopped_at_wall_cap": false,
+      "torch_peak_allocated_bytes": 4667062784,
+      "torch_peak_reserved_bytes": 7323254784,
+      "policy_updates": 99,
+      "wm_optimizer_steps": 990,
+      "imagined_control_steps": 12976128,
+      "actor_optimizer_steps": 1584,
+      "critic_optimizer_steps": 1584,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 96,
+        "PpoWorldModelLearner": 96
+      },
+      "first_policy_update_finish_s": 65.83119296596851,
+      "collector_wall_s": 112.14489135239273,
+      "policy_learner_wall_s": 85.95515385014005,
+      "wm_learner_wall_s": 14.882637486676686,
+      "steady_windows": [
+        {
+          "start_boundary": 1000,
+          "end_boundary": 1400,
+          "wall_s": 17.519996071932837,
+          "learner_updates": 10,
+          "physical_steps": 102400,
+          "physical_steps_per_s": 5844.75016886822
+        },
+        {
+          "start_boundary": 1400,
+          "end_boundary": 1800,
+          "wall_s": 17.480885625001974,
+          "learner_updates": 10,
+          "physical_steps": 102400,
+          "physical_steps_per_s": 5857.826782731348
+        }
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 7602,
+      "process_peak_sampled_mib": 7592,
+      "mean_sampled_device_utilization_percent": 39.97142857142857,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-003999",
+        "endpoint_sha256": {
+          "actor.pt": "5a82e0f92a37812c6752eb7631c9c5341f7fb3f489aaaba84c61af6a053842e4",
+          "critic.pt": "3af874b763622f5bdce88b8ba9eb7b33ff00375f92300b5b0cf30545c83d8244",
+          "effective-config.json": "7cf5ceaaa65fc37d072c28c75bcb52c78a1d4fb4b625bf68112e6e46f28520f7",
+          "world_model.pt": "96e83dbc6a61b4fe0930d3fa567647048120dd4c9f912cdd3089f4625c15b394",
+          "ppo-policy.pt": "83ac31fcfe6d4bd891044a05aed27a29068df13f5bf6a3c1dc86a3b7f6f9ba7c"
+        },
+        "payloads_rehashed": 10,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 59,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.002160931143498559,
+        "wall_s": 2.0296041230030823
+      }
+    },
+    "c-pilot": {
+      "run": "r1-s1-c-pilot",
+      "physical_steps": 1024000,
+      "training_wall_s": 196.54628459794912,
+      "stopped_at_wall_cap": false,
+      "torch_peak_allocated_bytes": 8530777088,
+      "torch_peak_reserved_bytes": 10049552384,
+      "policy_updates": 99,
+      "wm_optimizer_steps": 990,
+      "imagined_control_steps": 12976128,
+      "actor_optimizer_steps": 99,
+      "critic_optimizer_steps": 1980,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 96,
+        "ActorCriticPolicyLearner": 96
+      },
+      "first_policy_update_finish_s": 67.29430459893774,
+      "collector_wall_s": 113.09450779051986,
+      "policy_learner_wall_s": 42.11289443413261,
+      "wm_learner_wall_s": 14.992849253118038,
+      "steady_windows": [
+        {
+          "start_boundary": 1000,
+          "end_boundary": 1400,
+          "wall_s": 12.97766281303484,
+          "learner_updates": 10,
+          "physical_steps": 102400,
+          "physical_steps_per_s": 7890.480857396668
+        },
+        {
+          "start_boundary": 1400,
+          "end_boundary": 1800,
+          "wall_s": 12.941380664007738,
+          "learner_updates": 10,
+          "physical_steps": 102400,
+          "physical_steps_per_s": 7912.602423077814
+        }
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 10356,
+      "process_peak_sampled_mib": 10346,
+      "mean_sampled_device_utilization_percent": 25.628712871287128,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-003999",
+        "endpoint_sha256": {
+          "actor.pt": "d7a8d266b638bf2602474b58e86e3edba832f2de55d8e5951714c41df7bcc55f",
+          "critic.pt": "89aa83dbd485847b796e5f19593eaf21c47cd55e5817b5d946ef4f02c70ee610",
+          "effective-config.json": "237d00cf762c10345c6b603e223d4e4ac109f3952319842fde543038f55cde5d",
+          "world_model.pt": "1108d06b5e20ef3a59666d7a008cdc92ccb3a41ef7eb250cf58eb0ce61d62119"
+        },
+        "payloads_rehashed": 8,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 57,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.0019463440470343868,
+        "wall_s": 1.7907228310068604
+      }
+    },
+    "d-ppo": {
+      "run": "r1-s1-d-ppo",
+      "physical_steps": 0,
+      "source_capture_physical_steps": 4096,
+      "policy_updates": 5,
+      "imagined_control_steps": 655360,
+      "wm_optimizer_steps": 0,
+      "actor_optimizer_steps": 80,
+      "critic_optimizer_steps": 80,
+      "start": {
+        "event": "start",
+        "mode": "ppo",
+        "wall_seconds": 14.300983987981454,
+        "source_sha256": {
+          "world_model.pt": "529b3f9274d9bb412e3761948af81b890f2ac53dec17438bffc899b70e8fc636",
+          "actor.pt": "08b5481a44829b7047d42441e49b664b953b1862780f0bce9f4701cd7824926e",
+          "critic.pt": "333053b490e76f256780d00529c32584e1bf307632e771833a5047c6faf028c9",
+          "effective-config.json": "e06fc1ea5b53f93f5247d010e23920651b182e43321739b819ee4dbbc75ff4d5"
+        },
+        "pool_sha256": "aac163b80771dcd7b3e94bfbc0c6d9599ae91118882934b51998ad312c91e281",
+        "source_capture_real_steps": 4096,
+        "pool_rows": 4096,
+        "sample_seed": 0,
+        "wm_sha256": "acee7652e8370e6e7c04b0f213784c383a4f69dce0d1a8024fcdd5151b04374b",
+        "actor_sha256": "9ba92145663833a7033947f95d54b961b5eefc2a3f30f0ce107030b23cbf40cb",
+        "critic_sha256": "649b106795aa37dabf3cee85295ea8a4011545b91883139045cf5c7347181223",
+        "score_indices_sha256": "39dfdfec4854694d66bfb30c2a7d0294a8ae9008ea79dbb80465b43e51769a1f"
+      },
+      "sample_indices_sha256": [
+        "aa527ccbf4dbea10e0909ff4f7800029336705dd020b43dc35977e9df8a64eac",
+        "1bab7195d35458355387ae5b164f2c56f045af62f3a5e146cbfef16f688e04b9",
+        "c31d8d099fdd0bd4501e3a10db974a4ff1165ee42e864b85cd4ac651c3095a5a",
+        "5d809d7f07bd2194378f6fbbd0f79e238a8f3cf6244f959aa35e3904777d6b0c",
+        "c396061208bc1a4acc82da41716025a749e28cb375271109baff058ec27b51b5"
+      ],
+      "initial_outputs": {
+        "fixed_input_actor_sha256": "8d532a63f7f95c5b3d1f958cced5487f97379e796426fb7adbe6e3c9a6666879",
+        "fixed_input_critic_sha256": "5050c99847a2cb1f0e78be8fd18b4aa134ed0215e86fae7636dfa83b25f964b7"
+      },
+      "training_wall_s": 421.90316664404236,
+      "policy_learner_wall_s": 231.69939051708207,
+      "torch_peak_allocated_bytes": 4310453248,
+      "torch_peak_reserved_bytes": 6578765824,
+      "graph_captures": 1,
+      "graph_replays": 2,
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 6922,
+      "process_peak_sampled_mib": 6912,
+      "mean_sampled_device_utilization_percent": 1.8924485125858124,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-000005",
+        "endpoint_sha256": {
+          "actor.pt": "3d8aa98a77a37caa98219a9cc45545b699ce94a09756bb5832b5b6b00d33c457",
+          "critic.pt": "9d24a801fe34d26e69622cd8ea122553898c0be8161d363768ef9f42e4d663a1",
+          "effective-config.json": "c84b70e122a86c7d8d742217a134e5b6a1154ad487726bd4c6e98807531f337f",
+          "log_std.pt": "3684cc443c5dcf07df0492e22ec94762f2981cf78876c2b9f7ec9b33fa8c8947",
+          "frozen-source.json": "7e1032081a1189f6c3df9b28768812c07322d290e657fe3f8506baadcf22d6cb"
+        },
+        "payloads_rehashed": 10,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 40,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.0008847834183150933,
+        "wall_s": 1.763904460996855
+      }
+    },
+    "d-bptt": {
+      "run": "r1-s1-d-bptt",
+      "physical_steps": 0,
+      "source_capture_physical_steps": 4096,
+      "policy_updates": 5,
+      "imagined_control_steps": 655360,
+      "wm_optimizer_steps": 0,
+      "actor_optimizer_steps": 5,
+      "critic_optimizer_steps": 100,
+      "start": {
+        "event": "start",
+        "mode": "bptt",
+        "wall_seconds": 14.117532936972566,
+        "source_sha256": {
+          "world_model.pt": "529b3f9274d9bb412e3761948af81b890f2ac53dec17438bffc899b70e8fc636",
+          "actor.pt": "08b5481a44829b7047d42441e49b664b953b1862780f0bce9f4701cd7824926e",
+          "critic.pt": "333053b490e76f256780d00529c32584e1bf307632e771833a5047c6faf028c9",
+          "effective-config.json": "e06fc1ea5b53f93f5247d010e23920651b182e43321739b819ee4dbbc75ff4d5"
+        },
+        "pool_sha256": "aac163b80771dcd7b3e94bfbc0c6d9599ae91118882934b51998ad312c91e281",
+        "source_capture_real_steps": 4096,
+        "pool_rows": 4096,
+        "sample_seed": 0,
+        "wm_sha256": "acee7652e8370e6e7c04b0f213784c383a4f69dce0d1a8024fcdd5151b04374b",
+        "actor_sha256": "9ba92145663833a7033947f95d54b961b5eefc2a3f30f0ce107030b23cbf40cb",
+        "critic_sha256": "649b106795aa37dabf3cee85295ea8a4011545b91883139045cf5c7347181223",
+        "score_indices_sha256": "39dfdfec4854694d66bfb30c2a7d0294a8ae9008ea79dbb80465b43e51769a1f"
+      },
+      "sample_indices_sha256": [
+        "aa527ccbf4dbea10e0909ff4f7800029336705dd020b43dc35977e9df8a64eac",
+        "1bab7195d35458355387ae5b164f2c56f045af62f3a5e146cbfef16f688e04b9",
+        "c31d8d099fdd0bd4501e3a10db974a4ff1165ee42e864b85cd4ac651c3095a5a",
+        "5d809d7f07bd2194378f6fbbd0f79e238a8f3cf6244f959aa35e3904777d6b0c",
+        "c396061208bc1a4acc82da41716025a749e28cb375271109baff058ec27b51b5"
+      ],
+      "initial_outputs": {
+        "fixed_input_actor_sha256": "8d532a63f7f95c5b3d1f958cced5487f97379e796426fb7adbe6e3c9a6666879",
+        "fixed_input_critic_sha256": "5050c99847a2cb1f0e78be8fd18b4aa134ed0215e86fae7636dfa83b25f964b7"
+      },
+      "training_wall_s": 487.96870372991543,
+      "policy_learner_wall_s": 422.4917731198948,
+      "torch_peak_allocated_bytes": 8245859840,
+      "torch_peak_reserved_bytes": 9695133696,
+      "graph_captures": 1,
+      "graph_replays": 2,
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 9990,
+      "process_peak_sampled_mib": 9980,
+      "mean_sampled_device_utilization_percent": 2.8389662027833,
+      "checkpoint": {
+        "endpoint": "checkpoints/step-000005",
+        "endpoint_sha256": {
+          "actor.pt": "59eda1126ef6afbb517171109e9e5ea8980bb66929bf4f21fdc46da9d655b2c0",
+          "critic.pt": "f2733cd6c3990d61f97150a19259af9ff7f9fe36857daea393175f5c0ded5387",
+          "effective-config.json": "5c1e0f1ba3cae20469438924bae1533500133186702bb4cd5eaeb4be37e95f57",
+          "frozen-source.json": "7eea1639241235b462a3b8651da684fbbc31ff8c116e6d80006ffa84f630019d"
+        },
+        "payloads_rehashed": 8,
+        "manifest_only_entries": 0
+      },
+      "cpu_evaluation": {
+        "clip": "walk1_subject1",
+        "actual_control_steps": 46,
+        "expected_control_steps": 13066,
+        "outcome": "failed",
+        "failure_reason": "anchor_pos",
+        "normalized_return": 0.001422824217190462,
+        "wall_s": 1.8411042139923666
+      }
+    },
+    "d-pair": {
+      "matched_update_index_hashes": 5,
+      "pool_sha256": "aac163b80771dcd7b3e94bfbc0c6d9599ae91118882934b51998ad312c91e281"
+    }
+  },
+  "blockers": {}
+}

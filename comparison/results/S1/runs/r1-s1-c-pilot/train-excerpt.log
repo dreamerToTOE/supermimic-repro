@@ -1,0 +1,41 @@
+$R1_REPO/upstream/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[INFO] Loading environment: SuperMimic-GenCoord-G1
+[INFO] Using local motion file: $R1_REPO/data/npz/walk1_subject1.npz
+Setting seed: 0
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     $R1_REPO/.cache/warp/1.19.0
+[selected tail]
+wandb:         Episode_Reward/action_rate_l2 ▇▃▁▂▃▄▄▄▃▄▄▃▄▄▄▃▅▅▅▆█▇██████▇▇▇▇▆▇▆▆▆▆▆▅
+wandb:            Episode_Reward/joint_limit ▃▁▂▄▅▆▅▆▆▆▆▆▇▇▆▆▆▇▇▇▇▇▇▇▇▇▇███████▇▇███▇
+wandb:    Episode_Reward/motion_body_ang_vel ▁▄▅▅▄▅▅▄▄▅▅▅▄▄▅▅▅▅▅▅▆▆▇▇▆▆▆▆▇▆▆▇▇▇▆█▇█▇▇
+wandb:    Episode_Reward/motion_body_lin_vel ▂▁▃▂▂▂▃▃▂▃▁▂▂▂▂▃▄▃▄▄▃▄▃▄▃▆▄▃▃▅▅▅▄▆██▇▅▄█
+wandb:        Episode_Reward/motion_body_ori ▂▁▄▁▂▃▄▅█▇▄▇▄▄▃▂▅▅▅▅▆▆▆▅▄▄▄▃▆▅▄▄▆▅▄▂▄▅▆▅
+wandb:        Episode_Reward/motion_body_pos ▁▂▁▁▁▁▁▂▃▂▂▂▁▂▂▂▃▄▃▃▃▄▅▄▃▃▃▄▃▅▄▄▆▅▄▆▆▆▅█
+wandb: Episode_Reward/motion_global_root_ori ▁▃▃▃▂▂▃▃▃▃▃▄▃▄▄▄▄▄▃▄▃▃▆▅▅▄▆▅▆▆▅▆▇█▇▆▇▆▇▆
+wandb: Episode_Reward/motion_global_root_pos ▁▆▆▆▆▆▆▆▅▆▆▆▆▆▇▆▇▆▆█▇▆▆▇▆▇▇▇▆▇▆▇▇█▇█▇▇▇▇
+wandb:        Episode_Termination/anchor_ori █▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:        Episode_Termination/anchor_pos ▁▇▇▆█▇▇▇▇▇▇▇▇▇▆█▆▇▆▆▆▇▆▇▆▆▇▆▆▅▅▅▆▆▅▆▆▅▆▅
+wandb:                                   +30 ...
+wandb:
+wandb: Run summary:
+wandb:         Episode_Reward/action_rate_l2 -0.00603
+wandb:            Episode_Reward/joint_limit -0.00136
+wandb:    Episode_Reward/motion_body_ang_vel 0.03789
+wandb:    Episode_Reward/motion_body_lin_vel 0.0399
+wandb:        Episode_Reward/motion_body_ori 0.00996
+wandb:        Episode_Reward/motion_body_pos 0.06235
+wandb: Episode_Reward/motion_global_root_ori 0.02181
+wandb: Episode_Reward/motion_global_root_pos 0.02455
+wandb:        Episode_Termination/anchor_ori 0
+wandb:        Episode_Termination/anchor_pos 5.4
+wandb:                                   +30 ...
+wandb:
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync $R1_REPO/runs/r1-s1-c-pilot/wandb/offline-run-20261211_145813-m245u8q6
+wandb: Find logs at: ./wandb/offline-run-20261211_145813-m245u8q6/logs

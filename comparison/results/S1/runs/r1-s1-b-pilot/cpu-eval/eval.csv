@@ -1,0 +1,2 @@
+checkpoint,actor_sha256,clip,motion_sha256,seed,expected_control_steps,actual_control_steps,last_scored_reference_frame,outcome,failure_step,failure_reason,cumulative_reward,max_cumulative_reward,normalized_return,rollout_seconds
+$R1_REPO/evidence/r1-s1/remote-runs/r1-s1-b-pilot/checkpoints/step-003999/actor.pt,5a82e0f92a37812c6752eb7631c9c5341f7fb3f489aaaba84c61af6a053842e4,walk1_subject1,45585f94e0a47bc8ccb996c3a2fa0b6cbed8c4c503d023cb6247b10107aea242,0,13066,59,58,failed,59,anchor_pos,2.8234726320952177,1306.6000000000001,0.002160931143498559,0.8107372510130517

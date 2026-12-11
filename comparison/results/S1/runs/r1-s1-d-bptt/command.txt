@@ -1,0 +1,1 @@
+uv run --locked --project $R1_REPO/upstream/supermimic python $R1_REPO/scripts/record_train.py SuperMimic-GenCoord-G1 --device cuda:0 --env.seed 0 --runner.run-name r1-s1-d-bptt --motion-file $R1_REPO/data/npz/walk1_subject1.npz --num-envs 256 --runner.max-iterations 5 --runner.save-interval 5

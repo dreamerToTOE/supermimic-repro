@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "changed": [
+    {
+      "filename": "world_model.pt",
+      "checkpoint": "$R1_REPO/evidence/r1-s1/remote-runs/r1-s1-b-pilot/checkpoints/step-003999/world_model.pt",
+      "sha256": "96e83dbc6a61b4fe0930d3fa567647048120dd4c9f912cdd3089f4625c15b394",
+      "changed_parameter_tensors": 14,
+      "max_abs_parameter_delta": 0.054220590740442276
+    },
+    {
+      "filename": "actor.pt",
+      "checkpoint": "$R1_REPO/evidence/r1-s1/remote-runs/r1-s1-b-pilot/checkpoints/step-003999/actor.pt",
+      "sha256": "5a82e0f92a37812c6752eb7631c9c5341f7fb3f489aaaba84c61af6a053842e4",
+      "changed_parameter_tensors": 36,
+      "max_abs_parameter_delta": 0.05048675462603569
+    },
+    {
+      "filename": "critic.pt",
+      "checkpoint": "$R1_REPO/evidence/r1-s1/remote-runs/r1-s1-b-pilot/checkpoints/step-003999/critic.pt",
+      "sha256": "3af874b763622f5bdce88b8ba9eb7b33ff00375f92300b5b0cf30545c83d8244",
+      "changed_parameter_tensors": 10,
+      "max_abs_parameter_delta": 0.27118587493896484
+    }
+  ],
+  "missing_weight_pairs": []
+}

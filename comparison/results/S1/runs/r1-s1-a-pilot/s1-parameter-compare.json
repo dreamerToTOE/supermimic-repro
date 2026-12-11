@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "changed": [
+    {
+      "filename": "actor.pt",
+      "sha256": "402123d00bbebc6e673271cd16fe157206435871cf8b083196cb48f3684eff5f",
+      "changed_parameter_tensors": 36,
+      "max_abs_parameter_delta": 0.05466269701719284
+    },
+    {
+      "filename": "critic.pt",
+      "sha256": "3451251f754941b12456757201f20743c1997d82510463aabc0174e11723735d",
+      "changed_parameter_tensors": 10,
+      "max_abs_parameter_delta": 0.3427140414714813
+    }
+  ],
+  "missing_weight_pairs": []
+}
