@@ -25,7 +25,11 @@ def validate_run(run, method, scores):
             require(sha256(run / "checkpoints" / step / name) == digest, f"Corrupted {run.name}/{step}/{name}")
     relevant = [row for row in scores if row["run"] == run.name]
     run_scores = {row["checkpoint"]: row for row in relevant}
-    require(len(relevant) == len(run_scores) and run_scores.keys() == entries.keys(),
+    endpoint = max(snapshots, key=lambda step: int(step[5:]))
+    required = set(entries)
+    if method.startswith("D-"):
+        required = {step for step in entries if int(step[5:]) % 200 == 0} | {endpoint}
+    require(len(relevant) == len(run_scores) and required <= run_scores.keys() <= entries.keys(),
             f"Incomplete or duplicate CPU score coverage: {run.name}")
     for checkpoint, row in run_scores.items():
         snapshot = snapshots[checkpoint]
@@ -37,7 +41,6 @@ def validate_run(run, method, scores):
             and snapshot["train_imagined_steps"] == int(row["train_imagined_steps"]),
             f"Incorrect CPU score provenance for {run.name}/{checkpoint}",
         )
-    endpoint = max(snapshots, key=lambda step: int(step[5:]))
     final = snapshots[endpoint]
     captures = {}
     result = {
@@ -98,7 +101,13 @@ def validate(args):
     metadata = json.loads(pool.with_suffix(".pt.json").read_text())
     require(sha256(pool) == metadata["pool_sha256"] == ppo["fixed_start"]["pool_sha256"], "Pool digest mismatch")
     require(metadata["real_control_steps"] == 16384 and metadata["seed"] == 0, "Wrong fixed start acquisition")
-    require(len(metadata["prediction_diagnostic"]["motion_results"]) == 3, "No per-motion held-out WM test")
+    motion_errors = metadata["prediction_diagnostic"]["motion_results"]
+    require(len(motion_errors) == 3, "No per-motion held-out WM test")
+    for motion, horizons in motion_errors.items():
+        require(
+            set(horizons) == {"1", "7", "32"} and horizons["1"]["uninterrupted_windows"] > 0,
+            f"No held-out one-step comparison for {motion}",
+        )
     source = ppo["fixed_start"]["source_sha256"]
     require(source == metadata["source_sha256"]
             == {name: runs["C"]["endpoint_hashes"][name] for name in source},
@@ -120,6 +129,8 @@ def validate(args):
         require(row["status"] in {"PASS", "NA_OOM"}, f"M point failed: {row['batch']}/{row['mode']}")
         if row["status"] == "PASS":
             require(math.isfinite(row["median_control_steps_per_s"]) and row["median_control_steps_per_s"] > 0, "Invalid M rate")
+    require({row["mode"] for row in entries if row["batch"] == 256 and row["status"] == "PASS"} == modes,
+            "M did not cover all comparable paths at the main capacity")
     return {
         "status": "PASS", "runs": runs, "fixed_initial_and_shared_indices_match": shared_count,
         "cpu_checkpoint_count": len(scores), "cpu_clip_records": len(scores) * 3,
