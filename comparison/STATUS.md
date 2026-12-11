@@ -1,8 +1,8 @@
 # R1 当前状态
 
-状态：G0、S0、S1、S2 **PASS**，S3 **已通过启动门禁**。现有租赁总授权约 30 小时。
+状态：G0、S0、S1、S2 **PASS**，S3 **运行中**。现有租赁总授权约 30 小时。
 
-2026-12-12 03:22 KST 更新。S2 独立 CPU 网格和本机备份核验均通过。S3 已复查锁定上游、40 条动作哈希、RTX 4090 和可用磁盘。截至已核对的三笔实例账单，余额扣款 ¥3.20，另扣 1.98 SJB。总费用尚未结算，运行按 12 月 11 日 22:00 KST 的保守起点核算授权余量。 [4090 预检](results/S0/4090-preflight/README.md) · [实例账单与额度口径](results/S2/plan.md#实例账单与额度)
+2026-12-12 03:24 KST 更新。S2 独立 CPU 网格和本机备份核验均通过。S3 的全库 seed 0 A 已于 03:24:18 KST 启动，B、C 按同一队列依次开始。截至已核对的三笔实例账单，余额扣款 ¥3.20，另扣 1.98 SJB。总费用尚未结算，运行按 12 月 11 日 22:00 KST 的保守起点核算授权余量。 [4090 预检](results/S0/4090-preflight/README.md) · [实例账单与额度口径](results/S2/plan.md#实例账单与额度)
 
 | 阶段 | 当前 | 证据 | 下一步 |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | S0 | PASS | [实现审计](results/S0/report.md) · [13 项 CPU 测试及日志摘要](results/S0/test-summary.json) | 在 4090 上验证正式配置 |
 | S1 | PASS | [正式配置 smoke、D 两分支和三组 1.024M pilot](results/S1/report.md) · [8 个独立评分、计数与哈希校验](results/S1/test-summary.json) | 已同步本机并核验初始化、末份权重与固定池 |
 | S2 | PASS | [三动作机制实验](results/S2/report.md) · [严格验证](results/S2/test-summary.json) · [M 六条路径和八档批量](results/S2/M/README.md) | 云 CPU 30/30 个点，90 条逐动作结果；M 48/48；原始权重共 273 项已在本机验 SHA。 |
-| S3 | READY | [G2 预算与公共网格](results/S3/G2-budget.md) · [锁定资产与硬件复核](results/S3/preflight.txt) | 串行执行全库 seed 0 的 A/B/C，统一本机 CPU 评分。 |
+| S3 | IN_PROGRESS | [G2 预算与公共网格](results/S3/G2-budget.md) · [锁定资产与硬件复核](results/S3/preflight.txt) · [运行命令与启动证据](results/S3/startup.md) | 逐次验证全库 seed 0 的 A/B/C，流式同步合法 checkpoint 并统一本机 CPU 评分。 |
 | S4 | NOT_STARTED | — | seed1/2 |
 | S5 | NOT_STARTED | — | 汇总与交接 |
 
