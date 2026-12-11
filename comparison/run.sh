@@ -29,17 +29,15 @@ if [[ ! "$run" =~ ^[[:alnum:]][[:alnum:]_.-]*$ ]]; then
 fi
 source "$(dirname -- "${BASH_SOURCE[0]}")/../scripts/environment.sh"
 if [[ "${R1_DEVICE:-cuda}" == cuda ]]; then
-    exec 9>"$R0_ROOT/runs/.r1-gpu.lock"
-    if ! flock -n 9; then
-        printf '%s\n' 'Another R1 launch owns this worktree GPU lock.' >&2
-        exit 75
-    fi
-    compute_pids="$(nvidia-smi --id="${SUPER_MIMIC_GPU:-0}" --query-compute-apps=pid --format=csv,noheader,nounits)"
-    if [[ -n "$compute_pids" ]]; then
-        printf '%s\n' 'GPU reports existing compute processes. The run did not start.' >&2
-        exit 75
-    fi
-    exec "$R0_ROOT/scripts/run-train.sh" "$run" "$@"
+    # The flock parent owns the lock. Samplers must not inherit its descriptor.
+    exec flock --nonblock --conflict-exit-code 75 --close "$R0_ROOT/runs/.r1-gpu.lock" +        bash -euc '
+            pids="$(nvidia-smi --id="${SUPER_MIMIC_GPU:-0}" --query-compute-apps=pid --format=csv,noheader,nounits)"
+            if [[ -n "$pids" ]]; then
+                printf "%s\n" "GPU reports existing compute processes. The run did not start." >&2
+                exit 75
+            fi
+            exec "$@"
+        ' r1-gpu "$R0_ROOT/scripts/run-train.sh" "$run" "$@"
 fi
 if [[ "${R1_DEVICE}" != cpu ]]; then
     printf '%s\n' 'R1_DEVICE must be cuda or cpu.' >&2

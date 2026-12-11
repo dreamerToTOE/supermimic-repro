@@ -1,0 +1,11 @@
+2026-12-11T14:30:31Z complete r1-s1-c-smoke
+2026-12-11T14:30:31Z begin r1-s1-d-pool
+2026-12-11T14:31:04Z complete r1-s1-d-pool
+2026-12-11T14:31:04Z begin r1-s1-d-ppo
+Another R1 launch owns this worktree GPU lock.
+queue_exit=75
+OBSERVED=2026-12-11T14:31:57Z
+FREE_LOCK
+visible_gpu_compute_processes=0
+aac163b80771dcd7b3e94bfbc0c6d9599ae91118882934b51998ad312c91e281  r1-s1-d-shared-pool.pt
+7f88f5ba6eed2cdcbe121a4da80280d1e6516f32b446050d8a7c1a38d12aa50b  r1-s1-d-shared-pool.pt.json
