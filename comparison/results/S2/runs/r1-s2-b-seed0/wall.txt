@@ -1,0 +1,23 @@
+	Command being timed: "uv run --locked --project $R1_REPO/upstream/supermimic python $R1_REPO/scripts/record_train.py SuperMimic-GenCoord-G1 --device cuda:0 --env.seed 0 --runner.run-name r1-s2-b-seed0 --num-envs 256 --env.seed 0 --motion-file $R1_REPO/data/npz/walk1_subject1.npz,$R1_REPO/data/npz/run1_subject5.npz,$R1_REPO/data/npz/sprint1_subject2.npz --runner.max-iterations 40001 --runner.save-interval 8000 --runner.log-interval 20"
+	User time (seconds): 1991.87
+	System time (seconds): 14.60
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 32:40.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3870748
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 3795606
+	Voluntary context switches: 281406
+	Involuntary context switches: 173603
+	Swaps: 0
+	File system inputs: 208
+	File system outputs: 2869536
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

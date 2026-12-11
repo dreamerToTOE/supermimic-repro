@@ -1,0 +1,10 @@
+scope	received_bytes	elapsed_active_sessions_s	resumes	net_KiB_s	proof
+SFTP early resumed sample	983040	34.078546024	0	28.17	one attempt with 64 KiB local prefix, whole file SHA verified
+D-BPTT endpoint gzip	36357413	873	4	40.67	five bounded sessions, between-session gaps excluded, archive and original Actor/config hashes verified
+D-BPTT step 200 Actor	39378253	515	2	74.67	three bounded sessions, between-session gaps excluded, original SHA verified
+D-BPTT step 400 Actor	39378253	199	1	193.24	two bounded sessions, between-session gap excluded, original SHA verified
+D-BPTT step 600 Actor	39378253	42	0	915.6	one session, original SHA verified
+D-BPTT step 800 Actor	39378253	22	0	1747.97	one session, original SHA verified
+A and B endpoint Actors/configs	78839278	54	0	1425.77	one batch, 4 original files SHA verified
+D-BPTT original full tar	849141760	70	0	11846.29	one session, full archive SHA and 84 original payloads verified
+A and B remaining native payloads	907459640	148	0	5987.78	one batch, 56 additional original files, 60 original SHA verified total

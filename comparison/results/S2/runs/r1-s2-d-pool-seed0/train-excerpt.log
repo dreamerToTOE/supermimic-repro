@@ -1,0 +1,41 @@
+$R1_REPO/upstream/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[INFO] Loading environment: SuperMimic-GenCoord-G1
+[INFO] Using local motion file: $R1_REPO/data/npz/walk1_subject1.npz,$R1_REPO/data/npz/run1_subject5.npz,$R1_REPO/data/npz/sprint1_subject2.npz
+Setting seed: 0
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     $R1_REPO/.cache/warp/1.19.0
+Module mujoco_warp._src.smooth 368b5b3 load on device 'cuda:0' took 1.19 ms  (cached)
+Module _joint_tendon__locals__kernel_a3fb0007 a3fb000 load on device 'cuda:0' took 0.71 ms  (cached)
+Module _tendon_armature__locals__kernel_6be7c6c8 6be7c6c load on device 'cuda:0' took 0.65 ms  (cached)
+[selected tail]
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+solver iterations limit reached - please increase iterations beyond 10
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+{"event": "captured_frozen_start_pool", "source_sha256": {"world_model.pt": "6f9902b928db0aa633403130266e3156f60848c70d887433cd4628aafa77a2e0", "actor.pt": "4e5b8751a4141ce051e639446a7931f9b97049d5c44971d995ebf3420d8c4b5a", "critic.pt": "3655504ff649d62dd0272d879409b2bd8b0c6121bebe7549de01f88f2b8a3d34", "effective-config.json": "41d0b1e0639788d79134a95a7b1d643b0f7cfce35fdbf48b7a6549ede7faaabf"}, "motions": [{"file": "walk1_subject1.npz", "sha256": "45585f94e0a47bc8ccb996c3a2fa0b6cbed8c4c503d023cb6247b10107aea242"}, {"file": "run1_subject5.npz", "sha256": "c7d4fb078b129cbdbc05198c9dcafde4df02df1a02612e1289583a77884850a1"}, {"file": "sprint1_subject2.npz", "sha256": "abb4f589315409c18d669057440537a7d294aaff28dcb20f9a0cadae66ae1b4a"}], "pool_sha256": "8cdfa4b74c2fc8ea37920a082e57719e7e94942a7705ba6a1c4b28c53e919736", "rows": 16384, "real_control_steps": 16384, "physical_envs": 256, "seed": 0, "reset_sampling": "uniform", "behavior": "C checkpoint mean actor", "mean_physical_step_reward": 0.07142948359251022, "physical_capture_seconds": 8.521402942948043, "wall_seconds": 30.008098172023892, "prediction_diagnostic": {"motion_results": {"walk1_subject1": {"1": {"uninterrupted_windows": 512, "block_mse": {"root_pos": 1.5977772704900417e-07, "root_ori": 3.024562147402321e-06, "joint_pos": 5.030618194723502e-05, "joint_vel": 0.1661587357521057}, "normalized_mse": 0.010106512831452875}, "7": {"uninterrupted_windows": 512, "block_mse": {"root_pos": 2.4141769245034084e-05, "root_ori": 8.643571345601231e-05, "joint_pos": 0.00028955924790352583, "joint_vel": 0.12339650839567184}, "normalized_mse": 0.055310344000547254}, "32": {"uninterrupted_windows": 512, "block_mse": {"root_pos": 0.00679159676656127, "root_ori": 0.0049179778434336185, "joint_pos": 0.00311395525932312, "joint_vel": 0.2983464300632477}, "normalized_mse": 4.633005711795901}}, "run1_subject5": {"1": {"uninterrupted_windows": 512, "block_mse": {"root_pos": 1.6644854383685015e-07, "root_ori": 3.3701514894346474e-06, "joint_pos": 7.866106170695275e-05, "joint_vel": 0.39520686864852905}, "normalized_mse": 0.021019417769594324}, "7": {"uninterrupted_windows": 512, "block_mse": {"root_pos": 2.971565118059516e-05, "root_ori": 0.0001727508206386119, "joint_pos": 0.0006070772651582956, "joint_vel": 0.4424155056476593}, "normalized_mse": 0.11200231334621953}, "32": {"uninterrupted_windows": 507, "block_mse": {"root_pos": 0.007532702758908272, "root_ori": 0.009693190455436707, "joint_pos": 0.006021297071129084, "joint_vel": 1.0505379438400269}, "normalized_mse": 6.63756531936259}}, "sprint1_subject2": {"1": {"uninterrupted_windows": 512, "block_mse": {"root_pos": 1.9292900788059342e-07, "root_ori": 3.552424914232688e-06, "joint_pos": 5.924692959524691e-05, "joint_vel": 0.20788857340812683}, "normalized_mse": 0.01241421875709985}, "7": {"uninterrupted_windows": 509, "block_mse": {"root_pos": 2.4854794901330024e-05, "root_ori": 9.610618144506589e-05, "joint_pos": 0.0003502469335217029, "joint_vel": 0.27782773971557617}, "normalized_mse": 0.06772746569646097}, "32": {"uninterrupted_windows": 503, "block_mse": {"root_pos": 0.006405307445675135, "root_ori": 0.004699781071394682, "joint_pos": 0.00341071467846632, "joint_vel": 0.5589818954467773}, "normalized_mse": 4.420564302022713}}}, "max_windows_per_motion": 512, "test_depths": [1, 7, 32], "no_fit_or_extra_physical_steps": true, "elapsed_seconds": 0.3319516530027613}}

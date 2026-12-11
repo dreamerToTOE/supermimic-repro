@@ -1,0 +1,29 @@
+[
+  {
+    "payload": "actor.pt",
+    "initial": "step-000000",
+    "final": "step-040000",
+    "sha256": "e95f8dd6718e5946ebd890beeed88289360949c0aaa60742bbf44ce00a641eec",
+    "finite": true,
+    "changed_parameter_tensors": 36,
+    "max_abs_parameter_delta": 0.13475915789604187
+  },
+  {
+    "payload": "critic.pt",
+    "initial": "step-000000",
+    "final": "step-040000",
+    "sha256": "5ffff2afcd707f09fba74faf9e76311474848a563f21e3d0682ea53b8d133706",
+    "finite": true,
+    "changed_parameter_tensors": 10,
+    "max_abs_parameter_delta": 1.2962230443954468
+  },
+  {
+    "payload": "world_model.pt",
+    "initial": "step-000000",
+    "final": "step-040000",
+    "sha256": "500da2ebf66389b0fb31f0b39f9d12bff801a5c95f7b7787b72a915fe534ba64",
+    "finite": true,
+    "changed_parameter_tensors": 14,
+    "max_abs_parameter_delta": 0.7699525356292725
+  }
+]

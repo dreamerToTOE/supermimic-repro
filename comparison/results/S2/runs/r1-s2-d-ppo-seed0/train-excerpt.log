@@ -1,0 +1,41 @@
+$R1_REPO/upstream/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[INFO] Loading environment: SuperMimic-GenCoord-G1
+[INFO] Using local motion file: $R1_REPO/data/npz/walk1_subject1.npz,$R1_REPO/data/npz/run1_subject5.npz,$R1_REPO/data/npz/sprint1_subject2.npz
+Setting seed: 0
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     $R1_REPO/.cache/warp/1.19.0
+Module mujoco_warp._src.smooth 368b5b3 load on device 'cuda:0' took 1.36 ms  (cached)
+Module _joint_tendon__locals__kernel_a3fb0007 a3fb000 load on device 'cuda:0' took 0.69 ms  (cached)
+Module _tendon_armature__locals__kernel_6be7c6c8 6be7c6c load on device 'cuda:0' took 0.64 ms  (cached)
+[selected tail]
+| Index | Name                   | Weight |
++-------+------------------------+--------+
+|   0   | motion_global_root_pos |    0.5 |
+|   1   | motion_global_root_ori |    0.5 |
+|   2   | motion_body_pos        |    1.0 |
+|   3   | motion_body_ori        |    1.0 |
+|   4   | motion_body_lin_vel    |    1.0 |
+|   5   | motion_body_ang_vel    |    1.0 |
+|   6   | action_rate_l2         |   -0.1 |
+|   7   | joint_limit            |   -2.0 |
++-------+------------------------+--------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <NullMetricsManager> (inactive)
+[INFO] <NullRecorderManager> (inactive)
+Module mujoco_warp._src.set_const 7e4804e load on device 'cuda:0' took 0.99 ms  (cached)
+Module _tile_cholesky_factorize_block__locals__kernel_ee8124af 55d647c load on device 'cuda:0' took 29.29 ms  (cached)
+Module _tile_cholesky_solve_block__locals__kernel_e27bf8d9 238074d load on device 'cuda:0' took 33.28 ms  (cached)
+[INFO] State Dim: 71, Goal Dim: 670
+[INFO] Sim Context: 33 dim (['foot_friction', 'base_com', 'encoder_bias'])
+[INFO] Representation: gencoord (full=71, rep=68, pred=35)
+[INFO] Sim slot ranges:
+  motion: [0, 256) — goal_dim=640
+  velocity: [256, 256) — goal_dim=3
+[INFO] Logging to logs/SuperMimic-GenCoord-G1/2026-12-11_15-37-50

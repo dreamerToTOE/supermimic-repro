@@ -1,0 +1,20 @@
+[
+  {
+    "payload": "actor.pt",
+    "initial": "step-000000",
+    "final": "step-040000",
+    "sha256": "89e8a1bb8d2d0addcc3841eb143e2d9fa8fd6630225536ceaa002382868cce61",
+    "finite": true,
+    "changed_parameter_tensors": 36,
+    "max_abs_parameter_delta": 0.18914681673049927
+  },
+  {
+    "payload": "critic.pt",
+    "initial": "step-000000",
+    "final": "step-040000",
+    "sha256": "e9667c0a7a970b53efed2eae4b864dee53ca2ac8d04e2821e8552a98aab5eef9",
+    "finite": true,
+    "changed_parameter_tensors": 10,
+    "max_abs_parameter_delta": 1.941454291343689
+  }
+]
