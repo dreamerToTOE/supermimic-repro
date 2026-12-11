@@ -9,3 +9,8 @@ FREE_LOCK
 visible_gpu_compute_processes=0
 aac163b80771dcd7b3e94bfbc0c6d9599ae91118882934b51998ad312c91e281  r1-s1-d-shared-pool.pt
 7f88f5ba6eed2cdcbe121a4da80280d1e6516f32b446050d8a7c1a38d12aa50b  r1-s1-d-shared-pool.pt.json
+2026-12-11T14:33:09Z begin r1-s1-d-ppo
+flock: failed to execute +: No such file or directory
+queue_exit=69
+The launcher contained an extra shell token in the command after the lock options.
+The corrected full launcher passed an isolated stub-worker test, including sequential relaunch and existing compute exit 75.
