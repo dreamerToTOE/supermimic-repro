@@ -1,0 +1,47 @@
+{
+  "name": "r1-s3-a-seed0",
+  "final_checkpoint": "step-239616",
+  "actual_physical_steps": 61341696,
+  "stop_triggers": [
+    "wall_interval",
+    "wall_limit"
+  ],
+  "gpu": "RTX 4090",
+  "device_peak_sampled_mib": 1448,
+  "process_peak_sampled_mib": 1438,
+  "mean_sampled_device_utilization_percent": 27.855239417071477,
+  "process_wall_s": 7204.0,
+  "python_wall_s": 7200.281475387979,
+  "start_utc": "2026-12-11T18:24:18.432655+00:00",
+  "end_utc": "2026-12-11T20:24:18.713920+00:00",
+  "torch_peak_allocated_bytes": 488510464,
+  "torch_peak_reserved_bytes": 899678208,
+  "policy_updates": 7488,
+  "wm_optimizer_steps": 0,
+  "actor_optimizer_steps": 119808,
+  "critic_optimizer_steps": 119808,
+  "imagined_control_steps": 0,
+  "graph_replays_including_first": {},
+  "stopped_at_wall_cap": true,
+  "policy_learner_wall_s": 1142.8035131820943,
+  "collection_wall_s": 6031.684909427888,
+  "number_of_raw_files_rehashed": 60,
+  "changed_parameter_tensors_at_end": {
+    "actor.pt": 36,
+    "critic.pt": 10
+  },
+  "endpoint_checkpoint_sha256": {
+    "actor.pt": "e88ca8ad16655b3e78a0e83aea69448674a13d9205ceb83daf6a84d57331053d",
+    "critic.pt": "0749e34ce610eb51e448c2557fcad46fb3886c3ee1b94e895965cdebb8c59cd0",
+    "effective-config.json": "2eb02b7860ae9b0bb09291a4a9e974a2e50f4024abd2a9f9e3e0aaa184c1de68",
+    "ppo-state.pt": "e7bc57b03038663880d66578b16e1ffc34ab48e222bd282b8783e1644aeab76b",
+    "sampling-distribution.pt": "f06e62f5bf0463f1f1772333e53cc392ec39c47f57116a0997e78158473488b2"
+  },
+  "raw_training_evidence_sha256": {
+    "checkpoint-sha256.txt": "bbe2ffd96db130798bac890c67e50cecfd62d707c72b34c1253df1cc23c540ef",
+    "effective-config.json": "2eb02b7860ae9b0bb09291a4a9e974a2e50f4024abd2a9f9e3e0aaa184c1de68",
+    "phases.jsonl": "98e02faf379b4524def196f4c9b646b81d5cebcc3022d74dca4a92e491d3b13e",
+    "command.txt": "1a0bf2d67d930b29f7b40c7620ab92869575e5c196f7a2f19e22d76b0a8326ee",
+    "wall.txt": "fb1659d8af470199c110a630562ab191295ba77156aa962483f0a2fd6b79b334"
+  }
+}
