@@ -1,0 +1,13 @@
+setup/s3-formal-overlay.tar.gz: OK
+upstream/supermimic/uv.lock: OK
+upstream/mjlab_research/uv.lock: OK
+40 CSV and 40 NPZ SHA-256 values verified
+comparison/run_formal.sh: OK
+comparison/run.sh: OK
+comparison/src/ppo_sim.py: OK
+comparison/score_tracking_errors.py: OK
+scripts/record_train.py: OK
+NVIDIA GeForce RTX 4090, 580.105.08, 0 %, 1 MiB, 24080 MiB
+Filesystem          1B-blocks        Used   Available Use% Mounted on
+/dev/mapper/vg-lv 53687091200 33055547392 20631543808  62% [persistent volume]
+S3_PREFLIGHT=2026-12-11T18:21:56Z
