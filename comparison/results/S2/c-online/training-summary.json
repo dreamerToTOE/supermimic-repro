@@ -1,0 +1,150 @@
+{
+  "run": "r1-s2-c-seed0",
+  "phase_clock_utc_start": "2026-12-11T15:10:14.555182+00:00",
+  "phase_clock_utc_complete": "2026-12-11T15:36:31.308361+00:00",
+  "python_training_wall_s": 1576.7533747310517,
+  "launcher_training_wall_s": 1583.07,
+  "counts": {
+    "motion_asset_load": 1,
+    "assets_and_env": 1,
+    "replay_allocation": 1,
+    "runner_reset_replay_wm": 1,
+    "policy_construction": 1,
+    "wandb_init": 1,
+    "physical_env_step": 40001,
+    "real_control_steps": 10240256,
+    "scheduled_pairs": 1001,
+    "logger_blocking": 2001,
+    "replay_sample": 11000,
+    "wm_updates": 1000,
+    "wm_minibatches": 10000,
+    "critic_eager": 4,
+    "actor_bptt_updates": 1000,
+    "actor_bptt_minibatches": 1000,
+    "critic_minibatches": 20000,
+    "imagined_control_steps": 131072000,
+    "WorldModelLearner_graph_replays": 997,
+    "ActorCriticPolicyLearner_graph_replays": 997,
+    "checkpoint_upload_wait": 5,
+    "checkpoint_uploader_shutdown": 1,
+    "cleanup": 1
+  },
+  "phase_host_seconds": {
+    "motion_asset_load": 0.02872311300598085,
+    "assets_and_env": 12.43406443495769,
+    "replay_allocation": 0.0021276409970596433,
+    "runner_reset_replay_wm": 0.9089964560698718,
+    "policy_construction": 0.0789792420109734,
+    "wandb_init": 0.5359456619480625,
+    "physical_env_step": 732.3095371710369,
+    "collection": 921.6128977106418,
+    "logger_blocking": 23.314244233304635,
+    "checkpoint_serialization": 1.2273758249357343,
+    "local_archive_copy": 0.22140334697905928,
+    "replay_sample": 10.41944790398702,
+    "wm": 120.44632029533386,
+    "critic_eager": 0.29909087996929884,
+    "actor_bptt": 484.69060097890906,
+    "checkpoint_upload_wait": 0.004621430998668075,
+    "checkpoint_uploader_shutdown": 0.1964469380909577,
+    "cleanup": 0.014159196056425571
+  },
+  "first_wm_update": {
+    "iteration": 40,
+    "elapsed_s": 42.15942503104452,
+    "wall_s": 3.3906434749951586,
+    "metrics": {
+      "Loss/state": 3.903674364089966,
+      "Loss/root_pos": 0.003288000589236617,
+      "Loss/root_ori": 0.0032401797361671925,
+      "Loss/joint_pos": 0.02896094135940075,
+      "Loss/joint_vel": 6.026741027832031
+    }
+  },
+  "first_actor_bptt_update": {
+    "iteration": 40,
+    "elapsed_s": 362.6661610280862,
+    "wall_s": 320.50493099493906,
+    "metrics": {
+      "Policy/reward": -0.6224117279052734,
+      "Policy/grad_norm": 12.138260841369629,
+      "Policy/value_function": 0.33989453315734863,
+      "Policy/bc_loss": 0.0
+    }
+  },
+  "graph_capture_begins": [
+    {
+      "learner": "WorldModelLearner",
+      "iteration": 160,
+      "elapsed_s": 368.8837746960344
+    },
+    {
+      "learner": "ActorCriticPolicyLearner",
+      "iteration": 160,
+      "elapsed_s": 369.3721398380585
+    }
+  ],
+  "graph_capture_and_first_replay": [
+    {
+      "learner": "WorldModelLearner",
+      "iteration": 160,
+      "elapsed_s": 369.36758856801316
+    },
+    {
+      "learner": "ActorCriticPolicyLearner",
+      "iteration": 160,
+      "elapsed_s": 370.03331736300606
+    }
+  ],
+  "memory": {
+    "torch_peak_allocated_bytes": 8522396160,
+    "torch_peak_reserved_bytes": 10072621056,
+    "device_peak_used_sampled_mib": 10378,
+    "process_peak_used_sampled_mib": 10368,
+    "device_sample_rows": 1583,
+    "process_sample_rows": 1570
+  },
+  "train_warning_log_line_counts": {
+    "broadphase overflow": 0,
+    "narrowphase overflow": 0,
+    "ccd overflow": 0,
+    "constraint overflow": 0,
+    "linesearch iterations limit reached": 106677,
+    "solver iterations limit reached": 5383
+  },
+  "eval_checkpoint_process_wall_s_sum": 1945.6725596400502,
+  "eval_latest_scoring_batch_wall_s": 518.1378167789953,
+  "source_checkpoint_payloads_rehashed": 24,
+  "frozen_pool": {
+    "source_sha256": {
+      "world_model.pt": "6f9902b928db0aa633403130266e3156f60848c70d887433cd4628aafa77a2e0",
+      "actor.pt": "4e5b8751a4141ce051e639446a7931f9b97049d5c44971d995ebf3420d8c4b5a",
+      "critic.pt": "3655504ff649d62dd0272d879409b2bd8b0c6121bebe7549de01f88f2b8a3d34",
+      "effective-config.json": "41d0b1e0639788d79134a95a7b1d643b0f7cfce35fdbf48b7a6549ede7faaabf"
+    },
+    "motions": [
+      {
+        "file": "walk1_subject1.npz",
+        "sha256": "45585f94e0a47bc8ccb996c3a2fa0b6cbed8c4c503d023cb6247b10107aea242"
+      },
+      {
+        "file": "run1_subject5.npz",
+        "sha256": "c7d4fb078b129cbdbc05198c9dcafde4df02df1a02612e1289583a77884850a1"
+      },
+      {
+        "file": "sprint1_subject2.npz",
+        "sha256": "abb4f589315409c18d669057440537a7d294aaff28dcb20f9a0cadae66ae1b4a"
+      }
+    ],
+    "pool_sha256": "8cdfa4b74c2fc8ea37920a082e57719e7e94942a7705ba6a1c4b28c53e919736",
+    "rows": 16384,
+    "real_control_steps": 16384,
+    "physical_envs": 256,
+    "seed": 0,
+    "reset_sampling": "uniform",
+    "behavior": "C checkpoint mean actor",
+    "physical_capture_seconds": 8.521402942948043,
+    "diagnostic_elapsed_s": 0.3319516530027613,
+    "diagnostic_no_fit_or_extra_physical_steps": true
+  }
+}

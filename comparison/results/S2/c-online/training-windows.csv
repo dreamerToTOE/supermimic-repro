@@ -1,0 +1,3 @@
+start_iter,end_iter_exclusive,utc,wall_s,real_control_steps,real_control_steps_per_s,wm_updates,actor_bptt_updates,critic_minibatches,imagined_control_steps,WorldModelLearner_graph_replays,ActorCriticPolicyLearner_graph_replays,collection_wall_s,wm_wall_s,actor_bptt_wall_s
+1000,1400,2026-12-11T15:17:04.204290+00:00,12.878704566974193,102400,7951.110258604102,10,10,200,1310720,10,10,9.76154068892356,1.1327792259398848,1.61084774218034
+1400,1800,2026-12-11T15:17:17.058062+00:00,12.854527901974507,102400,7966.064625700564,10,10,200,1310720,10,10,9.732538174721412,1.132447762065567,1.6115701399976388
