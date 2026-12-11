@@ -85,6 +85,7 @@ class PpoSimRunner:
         out: Path | None = None,
         max_train_seconds: float | None = None,
         started_at: float | None = None,
+        record_checkpoint_boundaries: bool = False,
     ):
         self.started = time.perf_counter() if started_at is None else started_at
         self.env = env
@@ -96,6 +97,7 @@ class PpoSimRunner:
         self.emit = emit or (lambda _event, **_fields: None)
         self.out = Path(out or os.environ["R0_RUN"])
         self.max_train_seconds = max_train_seconds
+        self.record_checkpoint_boundaries = record_checkpoint_boundaries
         if registry_name is not None:
             raise ValueError("PPO-Sim requires the fixed local motion input")
         self._validate_config()
@@ -373,7 +375,7 @@ class PpoSimRunner:
 
     def effective_config(self) -> dict:
         sim = self.raw_env.sim
-        return {
+        config = {
             "algorithm": "A",
             "task": self.task_id,
             "device": str(self.device),
@@ -397,12 +399,21 @@ class PpoSimRunner:
             "equivalent_resume_supported": False,
             "resume_limit": "Simulator state, motion/episode counters and sampler history not saved.",
         }
+        if self.record_checkpoint_boundaries:
+            config["checkpoint_schedule"] = {
+                "wall_interval_s": self.ppo_cfg.save_wall_interval_s,
+                "wall_limit_s": self.max_train_seconds,
+                "step_interval": self.cfg.save_interval,
+                "step_label": "completed_outer_steps",
+                "physical_interval_boundary": "completed_ppo_rollout",
+            }
+        return config
 
     @property
     def physical_steps(self) -> int:
         return self.outer_steps * self.env.num_envs
 
-    def save_checkpoint(self, effective_config: str, reason: str) -> None:
+    def save_checkpoint(self, effective_config: str, reason: str) -> Path:
         checkpoint_dir = self.out / "checkpoints"
         checkpoint_dir.mkdir(parents=True, exist_ok=True)
         destination = checkpoint_dir / f"step-{self.outer_steps:06d}"
@@ -439,6 +450,7 @@ class PpoSimRunner:
             "checkpoint_archived", iteration=self.outer_steps, physical_steps=self.physical_steps,
             path=str(destination), reason=reason, wall_s=time.perf_counter() - start,
         )
+        return destination
 
     def synchronize(self) -> None:
         if self.device.type == "cuda":
@@ -458,10 +470,35 @@ class PpoSimRunner:
         next_step_save = self.cfg.save_interval
         next_wall_save = cfg.save_wall_interval_s or math.inf
         wall_stop = False
+
+        def archive(reason, triggers, boundary_s, step_target=None):
+            nonlocal next_wall_save, wall_stop
+            target = self.save_checkpoint(config, reason)
+            elapsed = time.perf_counter() - self.started
+            if not self.record_checkpoint_boundaries:
+                elapsed = boundary_s
+            wall_targets = []
+            while elapsed >= next_wall_save:
+                wall_targets.append(next_wall_save)
+                next_wall_save += cfg.save_wall_interval_s
+            if self.record_checkpoint_boundaries:
+                if wall_targets:
+                    triggers.append("wall_interval")
+                wall_stop = self.max_train_seconds is not None and elapsed >= self.max_train_seconds
+                if wall_stop:
+                    triggers.append("wall_limit")
+                self.emit(
+                    "checkpoint_boundary", iteration=self.outer_steps, path=str(target),
+                    outer_steps=self.outer_steps, physical_steps=self.physical_steps,
+                    boundary_elapsed_s=boundary_s, triggers=triggers,
+                    step_target_physical_steps=step_target, wall_targets_s=wall_targets,
+                    policy_updates=self.updates, wm_updates=0, imagined_steps=0,
+                )
+
         try:
             self.obs, _ = self.env.reset()
-            self.save_checkpoint(config, "initial")
-            while self.outer_steps + cfg.horizon <= self.cfg.max_iterations:
+            archive("initial", ["initial"], time.perf_counter() - self.started, step_target=0)
+            while not wall_stop and self.outer_steps + cfg.horizon <= self.cfg.max_iterations:
                 begin = time.perf_counter()
                 self.emit("ppo_collect_begin", iteration=self.outer_steps, physical_steps=self.physical_steps)
                 rollout = self.collect()
@@ -491,15 +528,16 @@ class PpoSimRunner:
                     )
                 endpoint = self.outer_steps + cfg.horizon > self.cfg.max_iterations
                 wall_stop = self.max_train_seconds is not None and train_elapsed >= self.max_train_seconds
-                if endpoint or wall_stop or self.outer_steps >= next_step_save or train_elapsed >= next_wall_save:
+                step_due = self.outer_steps >= next_step_save
+                if endpoint or wall_stop or step_due or train_elapsed >= next_wall_save:
                     reason = "iteration_limit" if endpoint else "wall_limit" if wall_stop else "interval"
-                    self.save_checkpoint(config, reason)
-                    if self.outer_steps >= next_step_save:
+                    triggers = ["step_interval"] if step_due else []
+                    if endpoint:
+                        triggers.append("iteration_limit")
+                    step_target = next_step_save * self.env.num_envs if step_due else None
+                    archive(reason, triggers, train_elapsed, step_target=step_target)
+                    if step_due:
                         next_step_save = (self.outer_steps // self.cfg.save_interval + 1) * self.cfg.save_interval
-                    if train_elapsed >= next_wall_save:
-                        next_wall_save = (int(train_elapsed // cfg.save_wall_interval_s) + 1) * cfg.save_wall_interval_s
-                if wall_stop:
-                    break
         finally:
             self.raw_env.recorder_manager.record_pre_reset = self._pre_reset_recorder
             self.env.close()

@@ -5,6 +5,7 @@ import math
 import os
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -14,6 +15,7 @@ from supermimic.runners.supermimic_runner import SuperMimicRunner, SuperMimicRun
 from supermimic.scripts.train import TrainConfig
 from supermimic.scripts.train_utils import create_env, setup_device
 
+from comparison.src import ppo_sim
 from comparison.src.ppo_sim import PpoSimCfg, PpoSimRunner, integrated_full_state
 
 
@@ -218,3 +220,39 @@ def test_updates_checkpoints_and_independent_cpu_evaluator(motion_path, tmp_path
     assert result["clips_evaluated"] == 1
     assert result["total_control_steps"] > 0
     assert math.isfinite(result["mean_clip_normalized_return"])
+
+
+def test_wall_cap_at_completed_update_deduplicates_step_and_wall_saves(
+    motion_path, tmp_path, monkeypatch
+):
+    env = make_env(motion_path, num_envs=2)
+    events = []
+    runner = make_runner(env, tmp_path, emit=lambda name, **fields: events.append((name, fields)))
+    runner.ppo_cfg = replace(runner.ppo_cfg, save_wall_interval_s=5.0)
+    runner.record_checkpoint_boundaries = True
+    runner.max_train_seconds = 10.0
+    runner.started = 0.0
+    now = 0.0
+    real_update = runner.update
+
+    def update(rollout):
+        nonlocal now
+        result = real_update(rollout)
+        now += 10.5
+        return result
+
+    monkeypatch.setattr(ppo_sim, "time", SimpleNamespace(perf_counter=lambda: now))
+    monkeypatch.setattr(runner, "update", update)
+    runner.run()
+
+    checkpoints = [fields for name, fields in events if name == "checkpoint_boundary"]
+    assert [point["physical_steps"] for point in checkpoints] == [0, 8]
+    assert checkpoints[0]["triggers"] == ["initial"]
+    assert set(checkpoints[1]["triggers"]) == {"step_interval", "wall_interval", "wall_limit"}
+    assert checkpoints[1]["step_target_physical_steps"] == 8
+    assert checkpoints[1]["wall_targets_s"] == [5.0, 10.0]
+    assert checkpoints[1]["boundary_elapsed_s"] == 10.5
+    assert checkpoints[1]["policy_updates"] == 1
+    assert [path.name for path in sorted((tmp_path / "checkpoints").iterdir())] == [
+        "step-000000", "step-000004",
+    ]

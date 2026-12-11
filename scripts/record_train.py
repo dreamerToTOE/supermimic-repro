@@ -23,6 +23,11 @@ phase_seconds: Counter[str] = Counter()
 step = -1
 r1_method = os.environ.get("R1_METHOD")
 r1_limit_s = float(os.environ.get("R1_LIMIT_SECONDS", "0"))
+r1_wall_option = os.environ.get("R1_SAVE_WALL_SECONDS")
+r1_wall_s = float(r1_wall_option) if r1_wall_option is not None else None
+if r1_wall_s is not None and (not math.isfinite(r1_wall_s) or r1_wall_s <= 0):
+    raise ValueError("R1_SAVE_WALL_SECONDS must be positive and finite")
+r1_online_wall_saves = r1_wall_s is not None and r1_method in {"A", "B", "C"}
 
 
 def record(event, **fields):
@@ -232,6 +237,14 @@ def create_log_dir(self):
     }
     if r1_method:
         config["comparison_method"] = r1_method
+        if r1_online_wall_saves:
+            config["checkpoint_schedule"] = {
+                "wall_interval_s": r1_wall_s,
+                "wall_limit_s": r1_limit_s or None,
+                "step_interval": self.cfg.save_interval,
+                "step_label": "completed_outer_steps",
+                "physical_interval_boundary": "native_post_learner_plus_one_step",
+            }
         if hasattr(self.policy_learner, "ppo"):
             config["ppo_cfg"] = asdict(self.policy_learner.ppo)
             config["ppo_actor_critic_dtype"] = "float32"
@@ -427,9 +440,11 @@ def save(state, destination, *args, **kwargs):
     wall = time.perf_counter() - start
     phase_seconds["checkpoint_serialization"] += wall
     record("checkpoint_file", filename=path.name, wall_s=wall, **memory())
-    if path.name == "critic.pt":
+    # At formal step zero the genuine pre-collection state is already archived.
+    if path.name == "critic.pt" and not (r1_online_wall_saves and step == 0):
         start = time.perf_counter()
-        target = out / "checkpoints" / f"step-{step:06d}"
+        label = step + 1 if r1_online_wall_saves else step
+        target = out / "checkpoints" / f"step-{label:06d}"
         snapshot = target.with_name(target.name + ".partial") if r1_method else target
         snapshot.mkdir(parents=True)
         for file in ("world_model.pt", "actor.pt", "critic.pt"):
@@ -437,6 +452,8 @@ def save(state, destination, *args, **kwargs):
         shutil.copyfile(out / "effective-config.json", snapshot / "effective-config.json")
         if r1_method == "B":
             save_r1_ppo_policy(snapshot)
+        if r1_online_wall_saves:
+            save_r1_sampler(snapshot)
         if snapshot != target:
             snapshot.rename(target)
         wall = time.perf_counter() - start
@@ -452,11 +469,23 @@ def save_r1_ppo_policy(target):
     original_save({"log_std": runner.policy_learner.log_std.detach()}, target / "ppo-policy.pt")
 
 
-def archive_r1_endpoint():
-    if runner is None or r1_method not in {"B", "C"}:
-        return
-    target = out / "checkpoints" / f"step-{step:06d}"
+def save_r1_sampler(target):
+    sampler = runner._sampler
+    if sampler is not None:
+        original_save(
+            {
+                "probabilities": runner.motion_cmd._external_probs,
+                "value": sampler.value,
+                "count": sampler.count,
+            },
+            target / "sampling-distribution.pt",
+        )
+
+
+def archive_r1_checkpoint(label, *, endpoint=False):
+    target = out / "checkpoints" / f"step-{label:06d}"
     if not target.exists():
+        began = time.perf_counter()
         stage = target.with_name(target.name + ".partial")
         stage.mkdir(parents=True)
         original_save(runner._wm.bundle(), stage / "world_model.pt")
@@ -465,8 +494,70 @@ def archive_r1_endpoint():
         shutil.copyfile(out / "effective-config.json", stage / "effective-config.json")
         if r1_method == "B":
             save_r1_ppo_policy(stage)
+        if r1_online_wall_saves:
+            save_r1_sampler(stage)
         stage.rename(target)
-        record("checkpoint_archived", path=str(target), endpoint=True, **memory())
+        wall = time.perf_counter() - began
+        phase_seconds["checkpoint_serialization"] += wall
+        record("checkpoint_archived", path=str(target), endpoint=endpoint, wall_s=wall, **memory())
+    return target
+
+
+def archive_r1_endpoint():
+    if runner is not None and r1_method in {"B", "C"} and not r1_online_wall_saves:
+        archive_r1_checkpoint(step, endpoint=True)
+
+
+def formal_r1_iterations(count):
+    """Observe completed boundaries of the pinned native B/C loop."""
+    next_wall = r1_wall_s
+    policy = "ppo_wm" if r1_method == "B" else "actor_bptt"
+
+    def checkpoint(label, triggers, boundary_s, step_target=None):
+        nonlocal next_wall
+        target = archive_r1_checkpoint(label)
+        elapsed = time.perf_counter() - started
+        wall_targets = []
+        while elapsed >= next_wall:
+            wall_targets.append(next_wall)
+            next_wall += r1_wall_s
+        if wall_targets:
+            triggers.append("wall_interval")
+        stopped = bool(r1_limit_s and elapsed >= r1_limit_s)
+        if stopped:
+            triggers.append("wall_limit")
+        record(
+            "checkpoint_boundary",
+            path=str(target),
+            outer_steps=label,
+            physical_steps=counts["real_control_steps"],
+            boundary_elapsed_s=boundary_s,
+            triggers=triggers,
+            step_target_physical_steps=step_target,
+            wall_targets_s=wall_targets,
+            policy_updates=counts[policy + "_updates"],
+            wm_updates=counts["wm_updates"],
+            imagined_steps=counts["imagined_control_steps"],
+        )
+        if stopped:
+            record("wall_budget_reached", real_control_steps=counts["real_control_steps"])
+        return stopped
+
+    if checkpoint(0, ["initial"], time.perf_counter() - started, step_target=0):
+        return
+    for iteration in range(count):
+        yield iteration
+        elapsed = time.perf_counter() - started
+        step_due = iteration > 0 and iteration % runner.cfg.save_interval == 0
+        final = iteration + 1 == count
+        wall_stop = r1_limit_s and elapsed >= r1_limit_s
+        if step_due or final or wall_stop or elapsed >= next_wall:
+            triggers = ["step_interval"] if step_due else []
+            if final:
+                triggers.append("iteration_limit")
+            step_target = iteration * runner.env.num_envs if step_due else None
+            if checkpoint(iteration + 1, triggers, elapsed, step_target=step_target):
+                break
 
 
 if r1_method:
@@ -474,12 +565,17 @@ if r1_method:
     sys.path.insert(0, str(root))
     record("comparison_method", method=r1_method, wall_limit_s=r1_limit_s or None)
     if r1_method == "A":
-        from comparison.src.ppo_sim import PpoSimRunner
+        from comparison.src.ppo_sim import PpoSimCfg, PpoSimRunner
 
         train.SuperMimicRunner = functools.partial(
             PpoSimRunner, emit=record, out=out, max_train_seconds=r1_limit_s or None,
             started_at=started,
         )
+        if r1_online_wall_saves:
+            train.SuperMimicRunner = functools.partial(
+                train.SuperMimicRunner, ppo_cfg=PpoSimCfg(save_wall_interval_s=r1_wall_s),
+                record_checkpoint_boundaries=True,
+            )
     elif r1_method == "B":
         from comparison.src.ppo_wm import PpoWorldModelLearner
 
@@ -499,7 +595,7 @@ if r1_method:
     elif r1_method != "C":
         raise ValueError(f"Unknown comparison method {r1_method!r}")
 
-    if r1_method in {"B", "C"} and r1_limit_s:
+    if r1_method in {"B", "C"} and (r1_limit_s or r1_online_wall_saves):
         # Stop only between complete iterations, including the last optimizer and save.
         def bounded_range(count):
             for iteration in range(count):
@@ -510,6 +606,8 @@ if r1_method:
 
         def capped_range(count):
             if runner is not None and step == -1 and count == runner.cfg.max_iterations:
+                if r1_online_wall_saves:
+                    return formal_r1_iterations(count)
                 return bounded_range(count)
             return range(count)
 
