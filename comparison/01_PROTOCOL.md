@@ -11,7 +11,7 @@ D: 使用相同的已训练且可加载 WM checkpoint、normalization buffers、
 - 训练仿真参数、DR 范围与频率、初态扰动、reset 机制/采样分布、motion time 对齐、截断/终止 bootstrap 一致或显式记录。原版 return-adaptive reset 随策略成绩自然变化；记录每方法采样分布；D 使用固定分布。不要误把参考时间结束与物理失败混为一谈。
 - B/C 同 WM 模型、训练损失、监督 8 帧/7 转移、2048 x10 批、replay 每环境1000、replay ratio16、策略起点采样与 H=32，原则上每 10,240 真实控制步配对 learner 一轮（以实际 runner 调度为准），B 的 PPO rollout 4096x32；PPO 的更新 epochs、minibatch、clip/std/entropy/LR 可合理调优。A 的 PPO rollout 长度默认32，batch 随 env 数，合理调优后冻结；不强迫相同 optimizer 更新次数，另行报告。
 - PPO 的 hard done/timeout 与 WM 的 soft survival 必须有数学说明与单元测试。建议 PPO-WM 用同一软终止概率对应的 survival-weighted 回报/GAE（例如奖励权重与未来 discount 的严格等价约定），或声明采用 hard/sampled termination 并用小型敏感性实验验证结论；不能悄悄换目标。检查奖励是否含 dt、是否按动作前参考帧评分、critic bootstrap、优势归一化、动作裁剪与 logprob 一致性。尤其避免 PPO 在裁剪后的动作上错误计算高斯 logprob。
-- 使用相同独占 GPU 型号、驱动/软件、计时协议，优先 RTX4080；固定256个物理环境为主比较，D 无物理采集。若 PPO 适合更大并行数，另给同硬件各自合理吞吐配置的补充对照（不混入固定配置主结果）。所有方法记录实际编译与 CUDA graph 状态，避免故意禁用 PPO 加速。原版 C 保持精度设置；记录各方法实际精度。
+- 使用相同独占 GPU 型号、驱动/软件、计时协议，统一使用用户已租用的独占 RTX4090（参见 [4090执行手册](04_RTX4090_RUNBOOK.md)；尽量同一实例）；固定256个物理环境为主比较，D 无物理采集。若 PPO 适合更大并行数，另给同硬件各自合理吞吐配置的补充对照（不混入固定配置主结果）。所有方法记录实际编译与 CUDA graph 状态，避免故意禁用 PPO 加速。原版 C 保持精度设置；记录各方法实际精度。历史 RTX4080 结果不进入4090主对照的墙钟倍率或多种子统计。统一独立CPU评估环境，迁移时先验证同 checkpoint 回归。
 - 每组从头训练，正式 seed 0/1/2；初始可行性和小预算超参筛选独立于正式结论，候选表和预算事先记录，不反复挑选最好 seed。若预算不足，只能标注 pilot/partial，不称多种子验证。所有正式运行使用相同评估 seed0、确定性策略（PPO 取均值）、冻结 CPU 物理评估，原生碰撞候选容量35；容量502仅可做补充敏感性对照。
 
 ## 3. 计量定义（各轴不得混淆）
