@@ -1,0 +1,46 @@
+{
+  "task": "SuperMimic-GenCoord-G1",
+  "batches": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "modes": [
+    "physics",
+    "sim",
+    "dynamics",
+    "wm",
+    "actor_sim",
+    "actor_wm"
+  ],
+  "seed": 0,
+  "device": "cuda:0",
+  "minimum_repeat_seconds": 1.0,
+  "repeats": 3,
+  "horizon": 32,
+  "point_timeout": 600,
+  "checkpoint_sha256": {
+    "world_model.pt": "6f9902b928db0aa633403130266e3156f60848c70d887433cd4628aafa77a2e0",
+    "actor.pt": "4e5b8751a4141ce051e639446a7931f9b97049d5c44971d995ebf3420d8c4b5a",
+    "effective-config.json": "41d0b1e0639788d79134a95a7b1d643b0f7cfce35fdbf48b7a6549ede7faaabf"
+  },
+  "motions": [
+    {
+      "file": "walk1_subject1.npz",
+      "sha256": "45585f94e0a47bc8ccb996c3a2fa0b6cbed8c4c503d023cb6247b10107aea242"
+    },
+    {
+      "file": "run1_subject5.npz",
+      "sha256": "c7d4fb078b129cbdbc05198c9dcafde4df02df1a02612e1289583a77884850a1"
+    },
+    {
+      "file": "sprint1_subject2.npz",
+      "sha256": "abb4f589315409c18d669057440537a7d294aaff28dcb20f9a0cadae66ae1b4a"
+    }
+  ]
+}
