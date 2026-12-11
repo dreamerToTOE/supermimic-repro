@@ -1,0 +1,562 @@
+inherited_mujoco_gl=unset
+headless_mujoco_gl=disable
+start_utc=2026-12-11T14:04:53Z
+NVIDIA GeForce RTX 4090, 0 %, 24080 MiB
+imports begin 2026-12-11T14:04:53Z
+stage=imports python=3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ] executable=$WORKTREE/upstream/supermimic/.venv/bin/python
+supermimic==0.1.0 $WORKTREE/upstream/supermimic/src/supermimic/__init__.py
+mjlab==1.6.0 $WORKTREE/upstream/mjlab_research/src/mjlab/__init__.py
+torch==2.15.0 $WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/torch/__init__.py
+mujoco-core==4.0.1 $WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/mujoco/__init__.py
+mujoco-warp==4.0.1 $WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/mujoco_warp/__init__.py
+warp-lang==1.19.0 $WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/warp/__init__.py
+wandb==0.24.2 $WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/wandb/__init__.py
+triton==3.9.0 $WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/triton/__init__.py
+cuda-bindings==13.5.0
+cuda-pathfinder==1.9.0
+cuda-toolkit==13.2.2
+nvidia-cublas==13.4.1.3
+nvidia-cuda-cccl==13.3.5.0.6
+nvidia-cuda-cupti==13.2.86
+nvidia-cuda-nvrtc==13.2.86
+nvidia-cuda-runtime==13.2.86
+nvidia-cudnn-cu13==9.26.0.51
+nvidia-cufft==12.2.0.57
+nvidia-cufile==1.17.1.22
+nvidia-cusolver==12.2.0.11
+nvidia-cusparse==12.7.10.12
+nvidia-cusparselt-cu13==0.8.1
+nvidia-nccl-cu13==2.30.7
+nvidia-nvjitlink==13.5.37
+nvidia-nvshmem-cu13==3.7.2
+nvidia-nvtx==13.2.86
+wall_seconds=7.861
+imports end 2026-12-11T14:05:00Z
+torch begin 2026-12-11T14:05:00Z
+stage=torch python=3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ] executable=$WORKTREE/upstream/supermimic/.venv/bin/python
+torch=2.15.0+cu132 runtime=13.2
+gpu=NVIDIA GeForce RTX 4090 capability=(8, 9) free,total=(24836374528, 25250627584)
+torch GPU probe passed
+wall_seconds=2.444
+torch end 2026-12-11T14:05:03Z
+bf16 begin 2026-12-11T14:05:03Z
+CUDA BF16 matmul passed, runtime 13.2
+wall_seconds=2.356
+bf16 end 2026-12-11T14:05:05Z
+warp begin 2026-12-11T14:05:05Z
+stage=warp python=3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ] executable=$WORKTREE/upstream/supermimic/.venv/bin/python
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     $WORKTREE/.cache/warp/1.19.0
+Module __main__ 3ed7500 load on device 'cuda:0' took 665.05 ms  (compiled)
+Warp GPU kernel passed
+wall_seconds=2.109
+warp end 2026-12-11T14:05:07Z
+inductor begin 2026-12-11T14:05:07Z
+stage=inductor python=3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ] executable=$WORKTREE/upstream/supermimic/.venv/bin/python
+torch=2.15.0+cu132 runtime=13.2
+gpu=NVIDIA GeForce RTX 4090 capability=(8, 9) free,total=(24836374528, 25250627584)
+$WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+inductor GPU probe passed
+wall_seconds=16.584
+inductor end 2026-12-11T14:05:24Z
+graph begin 2026-12-11T14:05:24Z
+stage=graph python=3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ] executable=$WORKTREE/upstream/supermimic/.venv/bin/python
+torch=2.15.0+cu132 runtime=13.2
+gpu=NVIDIA GeForce RTX 4090 capability=(8, 9) free,total=(24836374528, 25250627584)
+graph GPU probe passed
+wall_seconds=2.182
+graph end 2026-12-11T14:05:26Z
+g1 begin 2026-12-11T14:05:26Z
+stage=g1 python=3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ] executable=$WORKTREE/upstream/supermimic/.venv/bin/python
+torch=2.15.0+cu132 runtime=13.2
+gpu=NVIDIA GeForce RTX 4090 capability=(8, 9) free,total=(24836374528, 25250627584)
+$WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Setting seed: 0
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4090" (24 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     $WORKTREE/.cache/warp/1.19.0
+Module mujoco_warp._src.smooth 368b5b3 load on device 'cuda:0' took 6933.44 ms  (compiled)
+Module _joint_tendon__locals__kernel_a3fb0007 a3fb000 load on device 'cuda:0' took 152.34 ms  (compiled)
+Module _tendon_armature__locals__kernel_6be7c6c8 6be7c6c load on device 'cuda:0' took 271.83 ms  (compiled)
+Module _nxn_broadphase__locals__kernel_9b43d028 9b43d02 load on device 'cuda:0' took 597.24 ms  (compiled)
+Module _nxn_broadphase__locals__kernel_9b43d028 8a73436 load on device 'cuda:0' took 1017.51 ms  (compiled)
+Module _primitive_narrowphase__locals__primitive_narrowphase_51608116 5160811 load on device 'cuda:0' took 1489.74 ms  (compiled)
+Module mujoco_warp._src.constraint 9feb269 load on device 'cuda:0' took 94.44 ms  (compiled)
+Module _friction_dof__locals__kernel_7e779d29 7e779d2 load on device 'cuda:0' took 313.41 ms  (compiled)
+Module _friction_tendon__locals__kernel_a45560a5 a45560a load on device 'cuda:0' took 365.66 ms  (compiled)
+Module _limit_slide_hinge__locals__kernel_4a7dd5a3 4a7dd5a load on device 'cuda:0' took 339.89 ms  (compiled)
+Module _limit_tendon__locals__kernel_e08d02bf e08d02b load on device 'cuda:0' took 387.96 ms  (compiled)
+Module _efc_contact_init__locals__kernel_de8450d9 de8450d load on device 'cuda:0' took 267.13 ms  (compiled)
+Module _efc_contact_jac_sparse__locals__kernel_5f4fcfa3 5f4fcfa load on device 'cuda:0' took 475.22 ms  (compiled)
+Module _efc_contact_update__locals__kernel_4bc19592 4bc1959 load on device 'cuda:0' took 340.15 ms  (compiled)
+Module _efc_nnz_overflow__locals__kernel_d038a7ab d038a7a load on device 'cuda:0' took 100.50 ms  (compiled)
+Module _transmission__locals__kernel_dea7390e dea7390 load on device 'cuda:0' took 1168.96 ms  (compiled)
+Module mujoco_warp._src.sensor 1d54d75 load on device 'cuda:0' took 5763.14 ms  (compiled)
+Module _contact_match_builder__locals___contact_match_59c1d3f7 59c1d3f load on device 'cuda:0' took 492.29 ms  (compiled)
+Module _contact_sort__locals__contact_sort_1dbb9fb1 e520e9c load on device 'cuda:0' took 754.59 ms  (compiled)
+Module mujoco_warp._src.forward 3460a44 load on device 'cuda:0' took 11093.50 ms  (compiled)
+Module mujoco_warp._src.passive f8d2cbe load on device 'cuda:0' took 5415.22 ms  (compiled)
+Module _spring_damper_tendon_passive__locals__kernel_e3fbb01d e3fbb01 load on device 'cuda:0' took 312.28 ms  (compiled)
+Module _qfrc_passive_kernel__locals__kernel_b4e42e33 b4e42e3 load on device 'cuda:0' took 125.90 ms  (compiled)
+Module _tendon_bias_coef__locals__kernel_5a0aa533 5a0aa53 load on device 'cuda:0' took 237.18 ms  (compiled)
+Module _tendon_bias_qfrc__locals__kernel_b80384a8 b80384a load on device 'cuda:0' took 239.42 ms  (compiled)
+Module _tendon_actuator_force__locals__kernel_5af12e9b 5af12e9 load on device 'cuda:0' took 130.89 ms  (compiled)
+Module _qfrc_actuator__locals__kernel_cc8a1793 cc8a179 load on device 'cuda:0' took 159.71 ms  (compiled)
+Module _qfrc_smooth__locals__kernel_4258d405 4258d40 load on device 'cuda:0' took 118.00 ms  (compiled)
+Module _apply_ft_scatter__locals__kernel_7fdf9176 7fdf917 load on device 'cuda:0' took 163.21 ms  (compiled)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_6eff0cf4 6dc3426 load on device 'cuda:0' took 10417.97 ms  (compiled)
+Module _solve_init_dof__locals__kernel_bb27588a bb27588 load on device 'cuda:0' took 113.44 ms  (compiled)
+Module mujoco_warp._src.solver 9038ac5 load on device 'cuda:0' took 1003.96 ms  (compiled)
+Module _solve_init_jaref_kernel__locals__kernel_d609bf0f d609bf0 load on device 'cuda:0' took 204.08 ms  (compiled)
+Module mul_m_kernel__locals___mul_m_9ad4deba 9ad4deb load on device 'cuda:0' took 139.31 ms  (compiled)
+Module _update_constraint_efc__locals__kernel_c81c55ec c81c55e load on device 'cuda:0' took 232.31 ms  (compiled)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_6aed0c06 6aed0c0 load on device 'cuda:0' took 177.17 ms  (compiled)
+Module _update_gradient_zero_grad_dot__locals__kernel_ac53feb7 ac53feb load on device 'cuda:0' took 97.91 ms  (compiled)
+Module _update_gradient_grad__locals__kernel_6b3af6f7 6b3af6f load on device 'cuda:0' took 108.04 ms  (compiled)
+Module _update_gradient_init_h_sparse__locals__kernel_2449c1fe 2449c1f load on device 'cuda:0' took 197.75 ms  (compiled)
+Module _JTDACJ_sparse__locals__kernel_eeee9e0d eeee9e0 load on device 'cuda:0' took 269.89 ms  (compiled)
+Module _update_gradient_cholesky__locals__kernel_301cabbc b408725 load on device 'cuda:0' took 8759.94 ms  (compiled)
+Module _linesearch_jv_fused_kernel__locals__kernel_ecae6320 ecae632 load on device 'cuda:0' took 146.52 ms  (compiled)
+Module _linesearch_iterative_kernel__locals__kernel_b3f62e43 bf31875 load on device 'cuda:0' took 1611.44 ms  (compiled)
+Module _update_constraint_efc__locals__kernel_00702e1f 00702e1 load on device 'cuda:0' took 247.79 ms  (compiled)
+Module _update_gradient_zero_grad_dot__locals__kernel_d748dfc6 d748dfc load on device 'cuda:0' took 122.37 ms  (compiled)
+Module _update_gradient_grad__locals__kernel_1403d5a7 1403d5a load on device 'cuda:0' took 114.23 ms  (compiled)
+Module _update_gradient_h_incremental_sparse__locals__kernel_363025d8 363025d load on device 'cuda:0' took 189.32 ms  (compiled)
+Module _update_gradient_cholesky__locals__kernel_cb19598f d7426cc load on device 'cuda:0' took 3963.99 ms  (compiled)
+Module _solve_done__locals__kernel_3c8d4e70 3c8d4e7 load on device 'cuda:0' took 155.99 ms  (compiled)
+Module _cfrc_ext_contact__locals__kernel_b7525636 b752563 load on device 'cuda:0' took 353.34 ms  (compiled)
+Module _cfrc_ext_tendon_constraint__locals__kernel_0405d60f 0405d60 load on device 'cuda:0' took 207.33 ms  (compiled)
+Module _cfrc_ext_tendon_actuator__locals__kernel_880d605f 880d605 load on device 'cuda:0' took 149.77 ms  (compiled)
+Module _cfrc_ext_spatial_tendon__locals__kernel_84b9138b 84b9138 load on device 'cuda:0' took 755.27 ms  (compiled)
+Module mujoco_warp._src.derivative ec9c82d load on device 'cuda:0' took 2710.98 ms  (compiled)
+Module _qderiv_actuator_passive_actuation_sparse__locals__kernel_5819db2b 5819db2 load on device 'cuda:0' took 168.68 ms  (compiled)
+Module _next_time_builder__locals___next_time_362dd14b 362dd14 load on device 'cuda:0' took 149.99 ms  (compiled)
+Module reset_data__locals__reset_xfrc_applied_fa66aaf1 fa66aaf load on device 'cuda:0' took 105.27 ms  (compiled)
+Module reset_data__locals__reset_M_a63080fa a63080f load on device 'cuda:0' took 98.31 ms  (compiled)
+Module reset_data__locals__reset_mocap_3106e936 3106e93 load on device 'cuda:0' took 122.12 ms  (compiled)
+Module reset_data__locals__reset_contact_960ffeb8 960ffeb load on device 'cuda:0' took 182.75 ms  (compiled)
+Module reset_data__locals__reset_sleep_f1d78fb1 f1d78fb load on device 'cuda:0' took 122.01 ms  (compiled)
+Module reset_data__locals__reset_nworld_95181980 9518198 load on device 'cuda:0' took 275.34 ms  (compiled)
+
++---------------------------------+
+|         Base Environment        |
++------------------------+--------+
+| Property               | Value  |
++------------------------+--------+
+| Number of environments | 64     |
+| Environment device     | cuda:0 |
+| Environment seed       | 0      |
+| Physics step-size      | 0.005  |
+| Environment step-size  | 0.02   |
++------------------------+--------+
+
+[INFO] <EventManager> contains 1 active terms.
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++-----------+---------------------------+
+|   Index   | Name                      |
++-----------+---------------------------+
+|     0     | base_com                  |
+|     1     | encoder_bias              |
+|     2     | foot_friction             |
++-----------+---------------------------+
++-----------------------------+
+| Domain Randomization Fields |
++-------+---------------------+
+| Index | Field Name          |
++-------+---------------------+
+|   0   | body_ipos           |
+|   1   | tendon_length0      |
+|   2   | eq_data             |
+|   3   | cam_pos0            |
+|   4   | cam_poscom0         |
+|   5   | cam_mat0            |
+|   6   | light_pos0          |
+|   7   | light_poscom0       |
+|   8   | light_dir0          |
+|   9   | dof_invweight0      |
+|   10  | body_invweight0     |
+|   11  | tendon_invweight0   |
+|   12  | actuator_acc0       |
+|   13  | geom_friction       |
++-------+---------------------+
+$WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+
+Module repeat_array_kernel_bf2974d2 5bebf3d load on device 'cuda:0' took 104.96 ms  (compiled)
+Module repeat_array_kernel_bf2974d2 ce66a27 load on device 'cuda:0' took 129.79 ms  (compiled)
+Module repeat_array_kernel_bf2974d2 7df1082 load on device 'cuda:0' took 154.76 ms  (compiled)
+Module repeat_array_kernel_bf2974d2 cd301b0 load on device 'cuda:0' took 187.90 ms  (compiled)
+[INFO] <CommandManager> contains 1 active terms.
++--------------------------------+
+|      Active Command Terms      |
++-------+--------+---------------+
+| Index | Name   |      Type     |
++-------+--------+---------------+
+|   0   | motion | MotionCommand |
++-------+--------+---------------+
+
+[INFO] <ActionManager> contains 1 active terms.
++---------------------------------+
+| Active Action Terms (shape: 29) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          29 |
++-------+-----------+-------------+
+
+[INFO] <ObservationManager> contains 4 groups.
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (93,)) |
++-----------+----------------------------------+------------+
+|   Index   | Name                             |   Shape    |
++-----------+----------------------------------+------------+
+|     0     | projected_gravity                |    (3,)    |
+|     1     | base_ang_vel                     |    (3,)    |
+|     2     | joint_pos                        |   (29,)    |
+|     3     | joint_vel                        |   (29,)    |
+|     4     | actions                          |   (29,)    |
++-----------+----------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (286,)) |
++-----------+------------------------------------+------------+
+|   Index   | Name                               |   Shape    |
++-----------+------------------------------------+------------+
+|     0     | command                            |   (58,)    |
+|     1     | motion_anchor_pos_b                |    (3,)    |
+|     2     | motion_anchor_ori_b                |    (6,)    |
+|     3     | body_pos                           |   (42,)    |
+|     4     | body_ori                           |   (84,)    |
+|     5     | base_lin_vel                       |    (3,)    |
+|     6     | base_ang_vel                       |    (3,)    |
+|     7     | joint_pos                          |   (29,)    |
+|     8     | joint_vel                          |   (29,)    |
+|     9     | actions                            |   (29,)    |
++-----------+------------------------------------+------------+
++----------------------------------------------------------------+
+| Active Observation Terms in Group: 'full_state' (shape: (71,)) |
++--------------+--------------------------------+----------------+
+|    Index     | Name                           |     Shape      |
++--------------+--------------------------------+----------------+
+|      0       | root_pos                       |      (3,)      |
+|      1       | root_ori                       |      (4,)      |
+|      2       | joint_pos                      |     (29,)      |
+|      3       | root_lin_vel                   |      (3,)      |
+|      4       | root_ang_vel                   |      (3,)      |
+|      5       | joint_vel                      |     (29,)      |
++--------------+--------------------------------+----------------+
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'goal' (shape: (670,)) |
++----------+----------------------------------+-------------+
+|  Index   | Name                             |    Shape    |
++----------+----------------------------------+-------------+
+|    0     | command                          |    (580,)   |
+|    1     | motion_anchor_pos_b              |    (30,)    |
+|    2     | motion_anchor_ori_b              |    (60,)    |
++----------+----------------------------------+-------------+
+
+[INFO] <TerminationManager> contains 4 active terms.
++-------------------------------+
+|    Active Termination Terms   |
++-------+------------+----------+
+| Index | Name       | Time Out |
++-------+------------+----------+
+|   0   | time_out   |   True   |
+|   1   | motion_end |   True   |
+|   2   | anchor_pos |  False   |
+|   3   | anchor_ori |  False   |
++-------+------------+----------+
+
+[INFO] <RewardManager> contains 8 active terms.
++-----------------------------------------+
+|           Active Reward Terms           |
++-------+------------------------+--------+
+| Index | Name                   | Weight |
++-------+------------------------+--------+
+|   0   | motion_global_root_pos |    0.5 |
+|   1   | motion_global_root_ori |    0.5 |
+|   2   | motion_body_pos        |    1.0 |
+|   3   | motion_body_ori        |    1.0 |
+|   4   | motion_body_lin_vel    |    1.0 |
+|   5   | motion_body_ang_vel    |    1.0 |
+|   6   | action_rate_l2         |   -0.1 |
+|   7   | joint_limit            |   -2.0 |
++-------+------------------------+--------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <NullMetricsManager> (inactive)
+[INFO] <NullRecorderManager> (inactive)
+Module mujoco_warp._src.set_const 7e4804e load on device 'cuda:0' took 1183.30 ms  (compiled)
+Module _tile_cholesky_factorize_block__locals__kernel_ee8124af 55d647c load on device 'cuda:0' took 3285.42 ms  (compiled)
+Module _tile_cholesky_solve_block__locals__kernel_e27bf8d9 238074d load on device 'cuda:0' took 5030.62 ms  (compiled)
+G1 dofs=29 envs=64 dt=0.02 state=(64, 71)
+g1 GPU probe passed
+wall_seconds=273.887
+g1 end 2026-12-11T14:10:00Z
+cpu-eval begin 2026-12-11T14:10:00Z
+$WORKTREE/upstream/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)
+Setting seed: 0
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "x86_64"
+   Kernel cache:
+     $WORKTREE/.cache/warp/1.19.0
+Module mujoco_warp._src.smooth 4af3d3c load on device 'cpu' took 7211.38 ms  (compiled)
+Module _joint_tendon__locals__kernel_a3fb0007 6f87788 load on device 'cpu' took 186.34 ms  (compiled)
+Module _tendon_armature__locals__kernel_6be7c6c8 00735f2 load on device 'cpu' took 276.84 ms  (compiled)
+Module _nxn_broadphase__locals__kernel_9b43d028 caa84c5 load on device 'cpu' took 569.97 ms  (compiled)
+Module _primitive_narrowphase__locals__primitive_narrowphase_51608116 20d5c08 load on device 'cpu' took 1416.35 ms  (compiled)
+Module mujoco_warp._src.constraint 3c4bce4 load on device 'cpu' took 139.81 ms  (compiled)
+Module _friction_dof__locals__kernel_7e779d29 c884334 load on device 'cpu' took 346.47 ms  (compiled)
+Module _friction_tendon__locals__kernel_a45560a5 6b7206e load on device 'cpu' took 376.66 ms  (compiled)
+Module _limit_slide_hinge__locals__kernel_4a7dd5a3 5065606 load on device 'cpu' took 375.15 ms  (compiled)
+Module _limit_tendon__locals__kernel_e08d02bf 4baff7a load on device 'cpu' took 394.34 ms  (compiled)
+Module _efc_contact_init__locals__kernel_de8450d9 ed4aab6 load on device 'cpu' took 263.19 ms  (compiled)
+Module _efc_contact_jac_sparse__locals__kernel_5f4fcfa3 f51ee43 load on device 'cpu' took 520.07 ms  (compiled)
+Module _efc_contact_update__locals__kernel_4bc19592 0609aff load on device 'cpu' took 340.64 ms  (compiled)
+Module _efc_nnz_overflow__locals__kernel_d038a7ab cd9b622 load on device 'cpu' took 132.22 ms  (compiled)
+Module _transmission__locals__kernel_dea7390e 32b9206 load on device 'cpu' took 936.19 ms  (compiled)
+Module mujoco_warp._src.sensor 6b9f021 load on device 'cpu' took 5236.41 ms  (compiled)
+Module _contact_match_builder__locals___contact_match_59c1d3f7 78090be load on device 'cpu' took 514.78 ms  (compiled)
+Module _contact_sort__locals__contact_sort_1dbb9fb1 ca87df8 load on device 'cpu' took 306.76 ms  (compiled)
+Module mujoco_warp._src.forward 07e27c4 load on device 'cpu' took 6864.79 ms  (compiled)
+Module mujoco_warp._src.passive 9ff28a6 load on device 'cpu' took 3676.78 ms  (compiled)
+Module _spring_damper_tendon_passive__locals__kernel_e3fbb01d 87b2c48 load on device 'cpu' took 356.54 ms  (compiled)
+Module _qfrc_passive_kernel__locals__kernel_b4e42e33 89408cb load on device 'cpu' took 137.45 ms  (compiled)
+Module _tendon_bias_coef__locals__kernel_5a0aa533 6f31c0d load on device 'cpu' took 252.67 ms  (compiled)
+Module _tendon_bias_qfrc__locals__kernel_b80384a8 7e00856 load on device 'cpu' took 250.14 ms  (compiled)
+Module _tendon_actuator_force__locals__kernel_5af12e9b cfc5600 load on device 'cpu' took 154.90 ms  (compiled)
+Module _qfrc_actuator__locals__kernel_cc8a1793 47e4b6e load on device 'cpu' took 167.75 ms  (compiled)
+Module _qfrc_smooth__locals__kernel_4258d405 0767af0 load on device 'cpu' took 128.99 ms  (compiled)
+Module _apply_ft_scatter__locals__kernel_7fdf9176 b9a89a0 load on device 'cpu' took 204.94 ms  (compiled)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_6eff0cf4 796ab22 load on device 'cpu' took 525.79 ms  (compiled)
+Module _solve_init_dof__locals__kernel_bb27588a 5cd2991 load on device 'cpu' took 133.96 ms  (compiled)
+Module mujoco_warp._src.solver d2d4383 load on device 'cpu' took 808.23 ms  (compiled)
+Module _solve_init_jaref_kernel__locals__kernel_d609bf0f 2b8aa0b load on device 'cpu' took 168.92 ms  (compiled)
+Module mul_m_kernel__locals___mul_m_9ad4deba a9a3ba3 load on device 'cpu' took 152.73 ms  (compiled)
+Module _update_constraint_efc__locals__kernel_c81c55ec 26287bc load on device 'cpu' took 283.98 ms  (compiled)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_6aed0c06 2768d8e load on device 'cpu' took 193.58 ms  (compiled)
+Module _update_gradient_zero_grad_dot__locals__kernel_ac53feb7 920e870 load on device 'cpu' took 146.74 ms  (compiled)
+Module _update_gradient_grad__locals__kernel_6b3af6f7 687b0e3 load on device 'cpu' took 137.93 ms  (compiled)
+Module _update_gradient_init_h_sparse__locals__kernel_2449c1fe 2824038 load on device 'cpu' took 199.29 ms  (compiled)
+Module _JTDACJ_sparse__locals__kernel_eeee9e0d d5f2fd6 load on device 'cpu' took 257.72 ms  (compiled)
+Module _update_gradient_cholesky__locals__kernel_301cabbc 6d99b26 load on device 'cpu' took 761.49 ms  (compiled)
+Module _linesearch_jv_fused_kernel__locals__kernel_ecae6320 100e4d9 load on device 'cpu' took 171.31 ms  (compiled)
+Module _linesearch_iterative_kernel__locals__kernel_b3f62e43 6fb91f8 load on device 'cpu' took 802.10 ms  (compiled)
+Module _update_constraint_efc__locals__kernel_00702e1f 3020009 load on device 'cpu' took 303.06 ms  (compiled)
+Module _update_gradient_zero_grad_dot__locals__kernel_d748dfc6 30ea189 load on device 'cpu' took 178.98 ms  (compiled)
+Module _update_gradient_grad__locals__kernel_1403d5a7 c9dd45f load on device 'cpu' took 144.99 ms  (compiled)
+Module _update_gradient_h_incremental_sparse__locals__kernel_363025d8 f892dfc load on device 'cpu' took 232.46 ms  (compiled)
+Module _update_gradient_cholesky__locals__kernel_cb19598f 68ac87b load on device 'cpu' took 769.26 ms  (compiled)
+Module _solve_done__locals__kernel_3c8d4e70 72808ff load on device 'cpu' took 211.18 ms  (compiled)
+Module _cfrc_ext_contact__locals__kernel_b7525636 353e3f3 load on device 'cpu' took 374.00 ms  (compiled)
+Module _cfrc_ext_tendon_constraint__locals__kernel_0405d60f 89855d1 load on device 'cpu' took 235.92 ms  (compiled)
+Module _cfrc_ext_tendon_actuator__locals__kernel_880d605f 3340c17 load on device 'cpu' took 172.69 ms  (compiled)
+Module _cfrc_ext_spatial_tendon__locals__kernel_84b9138b 8663237 load on device 'cpu' took 649.62 ms  (compiled)
+Module mujoco_warp._src.derivative 66b5b17 load on device 'cpu' took 2523.49 ms  (compiled)
+Module _qderiv_actuator_passive_actuation_sparse__locals__kernel_5819db2b b0dc363 load on device 'cpu' took 188.68 ms  (compiled)
+Module _next_time_builder__locals___next_time_362dd14b d7be3b9 load on device 'cpu' took 198.44 ms  (compiled)
+Module reset_data__locals__reset_xfrc_applied_fa66aaf1 e2707f6 load on device 'cpu' took 127.45 ms  (compiled)
+Module reset_data__locals__reset_M_a63080fa 48f1e81 load on device 'cpu' took 122.00 ms  (compiled)
+Module reset_data__locals__reset_mocap_3106e936 2cbff8b load on device 'cpu' took 157.30 ms  (compiled)
+Module reset_data__locals__reset_contact_960ffeb8 f9ce78d load on device 'cpu' took 226.48 ms  (compiled)
+Module reset_data__locals__reset_sleep_f1d78fb1 752994d load on device 'cpu' took 148.86 ms  (compiled)
+Module reset_data__locals__reset_nworld_95181980 fadded4 load on device 'cpu' took 265.06 ms  (compiled)
+
++--------------------------------+
+|        Base Environment        |
++------------------------+-------+
+| Property               | Value |
++------------------------+-------+
+| Number of environments | 1     |
+| Environment device     | cpu   |
+| Environment seed       | 0     |
+| Physics step-size      | 0.005 |
+| Environment step-size  | 0.02  |
++------------------------+-------+
+
+[INFO] <EventManager> contains 1 active terms.
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++-----------+---------------------------+
+|   Index   | Name                      |
++-----------+---------------------------+
+|     0     | base_com                  |
+|     1     | encoder_bias              |
+|     2     | foot_friction             |
++-----------+---------------------------+
++-----------------------------+
+| Domain Randomization Fields |
++-------+---------------------+
+| Index | Field Name          |
++-------+---------------------+
+|   0   | body_ipos           |
+|   1   | tendon_length0      |
+|   2   | eq_data             |
+|   3   | cam_pos0            |
+|   4   | cam_poscom0         |
+|   5   | cam_mat0            |
+|   6   | light_pos0          |
+|   7   | light_poscom0       |
+|   8   | light_dir0          |
+|   9   | dof_invweight0      |
+|   10  | body_invweight0     |
+|   11  | tendon_invweight0   |
+|   12  | actuator_acc0       |
+|   13  | geom_friction       |
++-------+---------------------+
+
+[INFO] <CommandManager> contains 1 active terms.
++------------------------------------+
+|        Active Command Terms        |
++-------+--------+-------------------+
+| Index | Name   |        Type       |
++-------+--------+-------------------+
+|   0   | motion | EvalMotionCommand |
++-------+--------+-------------------+
+
+[INFO] <ActionManager> contains 1 active terms.
++---------------------------------+
+| Active Action Terms (shape: 29) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          29 |
++-------+-----------+-------------+
+
+[INFO] <ObservationManager> contains 4 groups.
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (93,)) |
++-----------+----------------------------------+------------+
+|   Index   | Name                             |   Shape    |
++-----------+----------------------------------+------------+
+|     0     | projected_gravity                |    (3,)    |
+|     1     | base_ang_vel                     |    (3,)    |
+|     2     | joint_pos                        |   (29,)    |
+|     3     | joint_vel                        |   (29,)    |
+|     4     | actions                          |   (29,)    |
++-----------+----------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (286,)) |
++-----------+------------------------------------+------------+
+|   Index   | Name                               |   Shape    |
++-----------+------------------------------------+------------+
+|     0     | command                            |   (58,)    |
+|     1     | motion_anchor_pos_b                |    (3,)    |
+|     2     | motion_anchor_ori_b                |    (6,)    |
+|     3     | body_pos                           |   (42,)    |
+|     4     | body_ori                           |   (84,)    |
+|     5     | base_lin_vel                       |    (3,)    |
+|     6     | base_ang_vel                       |    (3,)    |
+|     7     | joint_pos                          |   (29,)    |
+|     8     | joint_vel                          |   (29,)    |
+|     9     | actions                            |   (29,)    |
++-----------+------------------------------------+------------+
++----------------------------------------------------------------+
+| Active Observation Terms in Group: 'full_state' (shape: (71,)) |
++--------------+--------------------------------+----------------+
+|    Index     | Name                           |     Shape      |
++--------------+--------------------------------+----------------+
+|      0       | root_pos                       |      (3,)      |
+|      1       | root_ori                       |      (4,)      |
+|      2       | joint_pos                      |     (29,)      |
+|      3       | root_lin_vel                   |      (3,)      |
+|      4       | root_ang_vel                   |      (3,)      |
+|      5       | joint_vel                      |     (29,)      |
++--------------+--------------------------------+----------------+
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'goal' (shape: (670,)) |
++----------+----------------------------------+-------------+
+|  Index   | Name                             |    Shape    |
++----------+----------------------------------+-------------+
+|    0     | command                          |    (580,)   |
+|    1     | motion_anchor_pos_b              |    (30,)    |
+|    2     | motion_anchor_ori_b              |    (60,)    |
++----------+----------------------------------+-------------+
+
+[INFO] <TerminationManager> contains 3 active terms.
++-------------------------------+
+|    Active Termination Terms   |
++-------+------------+----------+
+| Index | Name       | Time Out |
++-------+------------+----------+
+|   0   | motion_end |   True   |
+|   1   | anchor_pos |  False   |
+|   2   | anchor_ori |  False   |
++-------+------------+----------+
+
+[INFO] <RewardManager> contains 8 active terms.
++-----------------------------------------+
+|           Active Reward Terms           |
++-------+------------------------+--------+
+| Index | Name                   | Weight |
++-------+------------------------+--------+
+|   0   | motion_global_root_pos |    0.5 |
+|   1   | motion_global_root_ori |    0.5 |
+|   2   | motion_body_pos        |    1.0 |
+|   3   | motion_body_ori        |    1.0 |
+|   4   | motion_body_lin_vel    |    1.0 |
+|   5   | motion_body_ang_vel    |    1.0 |
+|   6   | action_rate_l2         |   -0.1 |
+|   7   | joint_limit            |   -2.0 |
++-------+------------------------+--------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <NullMetricsManager> (inactive)
+[INFO] <NullRecorderManager> (inactive)
+Module mujoco_warp._src.set_const d151a8e load on device 'cpu' took 1124.82 ms  (compiled)
+Module _tile_cholesky_factorize_block__locals__kernel_ee8124af 0cd6834 load on device 'cpu' took 368.52 ms  (compiled)
+Module _tile_cholesky_solve_block__locals__kernel_e27bf8d9 44bf04a load on device 'cpu' took 358.26 ms  (compiled)
+[INFO] State Dim: 71, Goal Dim: 670
+[INFO] Sim Context: 33 dim (['foot_friction', 'base_com', 'encoder_bias'])
+[INFO] Representation: gencoord (full=71, rep=68, pred=35)
+[eval] 1/1 run1_subject5 failed 43/11891 return=0.001368
+{
+  "task": "SuperMimic-GenCoord-G1",
+  "checkpoint": "$PERSISTENT_PROJECT/setup/r0-probe-actor/actor.pt",
+  "actor_sha256": "33b9bf4b761da446a1810f45f133ecdc5526e12e475a9462cc182c74ec6ec8eb",
+  "runner_config_sha256": "5bb2bb25747d4454cd0f2280c1b093204d940f7d0de3d39fe1296bb655c91bff",
+  "actor_obs": "rep_state",
+  "history_length": 1,
+  "clips_evaluated": 1,
+  "clips_expected": 1,
+  "completed": 0,
+  "failed": 1,
+  "mean_clip_normalized_return": 0.001368028812029596,
+  "total_control_steps": 43,
+  "reference_control_steps": 11891,
+  "max_step_reward": 0.1,
+  "physics_dt": 0.005,
+  "control_dt": 0.02,
+  "foot_tangential_friction": 1.0,
+  "asset_load_seconds": 47.275603826972656,
+  "checkpoint_load_seconds": 0.38294647401198745,
+  "rollout_seconds": 1.0650248490273952,
+  "device": "cpu",
+  "seed": 0,
+  "wall_seconds": 48.935834696982056
+}
+wall_seconds=59.762
+cpu-eval end 2026-12-11T14:11:00Z
+NVIDIA GeForce RTX 4090, 0 %, 24080 MiB
+end_utc=2026-12-11T14:11:00Z

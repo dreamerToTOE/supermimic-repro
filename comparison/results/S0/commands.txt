@@ -21,6 +21,7 @@ R1_DEVICE=cpu bash comparison/run.sh B r1-local-b-check3 "${small_args[@]}"
 R1_DEVICE=cpu bash comparison/run.sh C r1-local-c-check2 "${small_args[@]}"
 
 # Planned S1 GPU commands. Use after G0 and S0 pass on the authorized 4090.
+export UV_OFFLINE=1 MUJOCO_GL=disable SUPER_MIMIC_GPU=0
 R1_LIMIT_SECONDS=600 bash comparison/run.sh A r1-s1-a-smoke --motion-file "$motion" \
   --num-envs 256 --runner.log-interval 20 --runner.max-iterations 256 --runner.save-interval 256
 for method in B C; do

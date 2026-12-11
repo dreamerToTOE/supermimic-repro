@@ -1,0 +1,30 @@
+field	value
+sample_time_utc	2026-12-11T13:33:50Z
+sample_time_kst	2026-12-11T22:33:50+09:00
+gpu	NVIDIA GeForce RTX 4090
+gpu_visible_count	1
+gpu_uuid	GPU-33df6a4f-8184-f96a-0ff4-a9c98e53028c
+gpu_compute_capability	8.9
+gpu_driver	580.105.08
+driver_reported_cuda	13.0
+gpu_power_limit_w	450
+gpu_total_mib	24564
+gpu_used_mib	1
+gpu_free_mib	24080
+gpu_utilization_percent	0
+visible_gpu_compute_processes	0
+cpu	Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz
+cpu_affinity_count	16
+cgroup_cpu_quota	unlimited within affinity
+cgroup_memory_limit_bytes	96636764160
+os	Ubuntu 22.04.4 LTS
+kernel	5.4.0-196-generic x86_64
+system_disk_available_at_entry	30G
+persistent_disk_available_at_entry	50G
+git_preinstalled	2.34.1
+uv_preinstalled	no
+python_preinstalled	no
+rental_sku	UNKNOWN
+rental_actual_unit_price	UNKNOWN
+rental_remaining_time	UNKNOWN
+rental_authorized_cost_ceiling	UNKNOWN

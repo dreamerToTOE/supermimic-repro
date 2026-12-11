@@ -1,0 +1,24 @@
+timestamp_utc=2026-12-11T14:00:50Z
+/usr/bin/cc
+cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+/usr/bin/gcc
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+/usr/bin/g++
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0
+/usr/bin/ld
+GNU ld (GNU Binutils for Ubuntu) 2.38
+/usr/bin/make
+GNU Make 4.3
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.8) 2.35
+Filesystem         Size  Used Avail Use% Mounted on
+/dev/mapper/vg-lv   50G  5.5G   45G  11% /root/sj-tmp
+Filesystem           Inodes   IUsed     IFree IUse% Mounted on
+/dev/mapper/vg-lv 382889152 7797588 375091564    3% /root/sj-tmp
+compiler_and_linker_smoke=pass
+recorder_tools:
+/usr/bin/flock
+flock from util-linux 2.37.2
+sha256sum (GNU coreutils) 8.32
+sha256_empty_input=pass
+time (GNU Time) UNKNOWN
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.00

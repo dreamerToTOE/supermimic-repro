@@ -1,0 +1,53 @@
+start_utc=2026-12-11T13:40:34Z
+incoming/mjlab_research.bundle: OK
+Note: switching to '379c55e88b1dec73f93943e524a879b2ebbf45c5'.
+repro-base.tgz: OK
+uv.gz: OK
+python313.tgz: OK
+motions.tgz: OK
+data-manifest.csv: OK
+g1-actuators.csv: OK
+upstream/supermimic/uv.lock: OK
+upstream/mjlab_research/uv.lock: OK
+upstream/mjlab_research/src/mjlab/asset_zoo/robots/unitree_g1/xmls/g1.xml: OK
+3.13.15 (main, Sep  1 2026, 14:18:08) [Clang 22.1.3 ]
+csv: 40 SHA-256 values verified
+npz: 40 SHA-256 values verified
+lock_check_start=2026-12-11T13:40:42Z
+sync_start=2026-12-11T13:40:43Z
+
+Online artifact network and exit
+ Downloaded warp-lang
+Terminated
+Reconstructed the canceled online uv status from the observed SIGTERM and stopped owned process; original exit-file trap used the checkout directory.
+
+Original cached transfer and first offline sync
+r0-uv-cache.part0026: OK
+cache_source=verified_serial_parts
+cache_archive_sha256=268309a2360c59eedf609b91c884fef7279377f9c61d3f7993fbe87db98e09b4
+cache_verified_utc=2026-12-11T14:02:29Z
+Stopping the verified slow online uv sync before installing from staged R0 cache.
+lock_check_utc=2026-12-11T14:02:49Z
+Resolved 143 packages in 4ms
+offline_sync_utc=2026-12-11T14:02:49Z
+Resolved 143 packages in 3ms
+   Building supermimic @ file://$WORKTREE/upstream/supermimic
+   Building mjlab @ file://$WORKTREE/upstream/mjlab_research
+error: Failed to download `warp-lang==1.19.0`
+  cause: Network connectivity is disabled, but the requested data wasn't found in the cache for: `https://pypi.nvidia.com/warp-lang/warp_lang-1.19.0-py3-none-manylinux_2_28_x86_64.whl`
+
+hint: `warp-lang` (v1.19.0) was included because `supermimic` (v0.1.0) depends on `mjlab` (v1.6.0) which depends on `warp-lang`
+
+Rechecked synced NVIDIA Warp wheel cache record and retried
+retry_start_utc=2026-12-11T14:04:11Z
+Resolved 143 packages in 2ms
+   Building supermimic @ file://$WORKTREE/upstream/supermimic
+   Building mjlab @ file://$WORKTREE/upstream/mjlab_research
+      Built mjlab @ file://$WORKTREE/upstream/mjlab_research
+      Built supermimic @ file://$WORKTREE/upstream/supermimic
+Prepared 3 packages in 224ms
+Installed 141 packages in 939ms
+ + absl-py==2.4.0
+sync_success_utc=2026-12-11T14:04:13Z
+    raw_eglQueryString = _p.PLATFORM.EGL.eglQueryString
+AttributeError: 'NoneType' object has no attribute 'eglQueryString'
