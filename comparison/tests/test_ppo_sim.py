@@ -181,6 +181,7 @@ def test_updates_checkpoints_and_independent_cpu_evaluator(motion_path, tmp_path
     updates = [fields for name, fields in events if name == "ppo_update_end"]
     assert [fields["physical_steps"] for fields in updates] == [8, 16]
     assert updates[0]["metrics"]["initial_ratio_max_abs_error"] <= 1e-6
+    assert updates[0]["metrics"]["first_minibatch_ratio_max_abs_error"] <= 1e-5
     assert all(0 < row["metrics"]["gradient_l2"] and math.isfinite(row["metrics"]["loss"]) for row in updates)
     assert all(row["wm_optimizer_steps"] == row["imagined_steps"] == 0 for row in updates)
 

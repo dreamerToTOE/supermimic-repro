@@ -184,5 +184,10 @@
     "shared_start_index_hashes_match": true,
     "model_and_sim_context_unchanged": true,
     "finite_actor_and_critic_update": true
+  },
+  "optimizer_path_regression": {
+    "passed": 13,
+    "failed": 0,
+    "wall_seconds": 22.14
   }
 }

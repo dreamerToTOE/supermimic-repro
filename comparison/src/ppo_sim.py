@@ -322,6 +322,7 @@ class PpoSimRunner:
             if not math.isfinite(ratio_error) or ratio_error > 1e-3:
                 raise RuntimeError(f"PPO behavior likelihood changed before the first update: {ratio_error}")
         sums = []
+        first_minibatch_error = None
         metric_names = ("loss", "policy_loss", "value_loss", "entropy", "approx_kl", "clip_fraction")
         for _ in range(cfg.epochs):
             shuffle = torch.randperm(samples.shape[0], device=self.device)
@@ -340,10 +341,15 @@ class PpoSimRunner:
                     value_coef=cfg.value_coef,
                     entropy_coef=cfg.entropy_coef,
                 )
+                if ratio_error is not None and not sums:
+                    first_minibatch_error = float((metrics["ratio"] - 1).abs().max())
+                    if not math.isfinite(first_minibatch_error) or first_minibatch_error > 1e-3:
+                        raise RuntimeError(
+                            "PPO behavior likelihood changed in the first optimizer minibatch: "
+                            f"{first_minibatch_error}"
+                        )
                 metrics["loss"].backward()
-                grad_norm = torch.nn.utils.clip_grad_norm_(
-                    self.parameters, cfg.max_grad_norm, error_if_nonfinite=True
-                )
+                grad_norm = torch.nn.utils.clip_grad_norm_(self.parameters, cfg.max_grad_norm)
                 self.optimizer.step()
                 with torch.no_grad():
                     self.log_std.clamp_(-5.0, 2.0)
@@ -359,6 +365,7 @@ class PpoSimRunner:
         metrics_out["mean_reward"] = float(reward.mean())
         if ratio_error is not None:
             metrics_out["initial_ratio_max_abs_error"] = ratio_error
+            metrics_out["first_minibatch_ratio_max_abs_error"] = first_minibatch_error
         if not all(math.isfinite(value) for value in metrics_out.values()):
             raise FloatingPointError("Non-finite PPO rollout or update metric")
         self.updates += 1

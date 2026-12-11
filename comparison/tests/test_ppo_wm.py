@@ -13,7 +13,7 @@ class ToyActor(nn.Module):
         self.decoder = nn.Sequential(nn.Linear(2, 1))
 
     def forward(self, obs):
-        return self.decoder(obs["critic"])
+        return self.decoder(obs["history"])
 
 
 class ToyWorldModel:
@@ -26,14 +26,17 @@ class ToyWorldModel:
 
     def reset(self, start):
         self.state = start["state"]
-        return TensorDict({"critic": self.state}, device=self.state.device, batch_size=[len(start)])
+        return self.observations()
+
+    def observations(self):
+        return TensorDict(
+            {"critic": self.state, "history": self.state, "goal_motion": self.state},
+            device=self.state.device, batch_size=[len(self.state)],
+        )
 
     def step(self, action):
         self.state = self.dynamics(torch.cat((self.state, action), dim=-1))
-        obs = TensorDict(
-            {"critic": self.state}, device=self.state.device, batch_size=[len(action)]
-        )
-        return obs, 0.1 * (-self.state.square().sum(-1)).exp(), self.state[:, 0].sigmoid()
+        return self.observations(), 0.1 * (-self.state.square().sum(-1)).exp(), self.state[:, 0].sigmoid()
 
 
 def test_fixed_model_ppo_updates_only_policy_and_critic():

@@ -15,7 +15,7 @@ Fig. 4(a) 在 LAFAN1 全库评估上比较 PPO-Sim 与 SuperMimic。作者给 PP
 | C SuperMimic-online | 官方物理、Replay、采样 | 官方 WM 与可微 BPTT，原版 Critic、bootstrap 和优化器 | 原生 WM 与策略 learner 图 |
 | D 固定 WM | 先用预定 C checkpoint 的均值 Actor 在单独进程采集固定物理起点；优化阶段真实步为 0 | 从同一 C Actor、Critic 初始化，复用同一 WM、上下文及起点索引流，分支用 PPO 或原版 BPTT | 独立记录两个策略图，初始策略映射与固定模型分数另表 |
 
-S1 预注册 PPO 配置为 4 epochs × 4 minibatches、clip 0.2、初始逐维 std 0.5 并可学习、Adam 2e−4、value 系数 0.5、entropy 系数 0、最大梯度范数 1、γ=0.99、λ=0.95。A 的环境观测归一化在批间更新。B 使用官方物理采集的归一化更新，想象 rollout 和全部 PPO epochs 期间固定。C 保留原始优化器与单次 BPTT Actor 更新。A 的初始化按同 seed 从头生成，省去 WM 构造会改变随机数消费。D 在两分支加载同一份 Actor 和 Critic 权重。 [A 适配](../../src/ppo_sim.py) · [B 适配](../../src/ppo_wm.py) · [D 适配](../../src/frozen_wm.py)
+S1 预注册 PPO 配置为 4 epochs × 4 minibatches、clip 0.2、初始逐维 std 0.5 并可学习、log std 限制在 [−5, 2]、Adam 2e−4、value 系数 0.5、entropy 系数 0、最大梯度范数 1、γ=0.99、λ=0.95。PPO 的采样与损失使用相同 float32 Actor 前向，保留上游 CUDA matmul 设置，在第一个实际优化小批复核旧概率比。A 的环境观测归一化在批间更新。B 使用官方物理采集的归一化更新，想象 rollout 和全部 PPO epochs 期间固定。C 保留原始优化器与单次 BPTT Actor 更新。A 的初始化按同 seed 从头生成，省去 WM 构造会改变随机数消费。D 在两分支加载同一份 Actor 和 Critic 权重。 [A 适配](../../src/ppo_sim.py) · [B 适配](../../src/ppo_wm.py) · [D 适配](../../src/frozen_wm.py)
 
 ## 奖励、GAE 与记录口径
 
@@ -31,7 +31,7 @@ Gaussian PPO 使用写入 rollout 的原始样本及固定 old logprob，仿真�
 
 ## S1 执行口径
 
-单动作固定 `walk1_subject1`，seed 0，256 个物理环境。A smoke 为 256 个采集迭代，B/C 为 241 个迭代，额外覆盖官方 graph 首放后的下一次 replay。各组另用新目录从头做 4,000 个采集迭代或 600 秒墙钟的 pilot。计数和终止点以实际完成的 learner 边界为准。B/C 从 1,000 行 Replay 之后测两段各 400 个迭代的窗口，A 从同一物理量级取两个各 10 个 PPO 更新的窗口。D 在固定的 C smoke 端点采集共享池，两个分支各更新两次。阶段通过以计数、有限更新、可重放权重和 CPU 评分为准，吞吐、显存和费用等待 4090 实测。 [本机测试与预定命令](commands.txt) · [阶段状态](../../STATUS.md)
+单动作固定 `walk1_subject1`，seed 0，256 个物理环境。A smoke 为 256 个采集迭代，B/C 为 241 个迭代，额外覆盖官方 graph 首放后的下一次 replay。各组另用新目录从头做 4,000 个采集迭代或 600 秒墙钟的 pilot。计数和终止点以实际完成的 learner 边界为准。B/C 从 1,000 行 Replay 之后测两段各 400 个迭代的窗口，A 从同一物理量级取两个各 10 个 PPO 更新的窗口。D 在固定的 C smoke 端点采集共享池，两个分支各更新五次，以覆盖三次 eager 预热、捕获与首次重放、后续重放。阶段通过以计数、有限更新、可重放权重和 CPU 评分为准，吞吐、显存和费用等待 4090 实测。 [本机测试与预定命令](commands.txt) · [S1 证据校验器](../../validate_s1.py) · [阶段状态](../../STATUS.md)
 
 ## 本机 CPU 证据
 

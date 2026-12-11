@@ -11,7 +11,7 @@ from supermimic.envs.world_model_env import WorldModelEnv
 from supermimic.learners.learner_utils import CapturedUpdate, graph_state
 from supermimic.learners.policy_learner import ActorCriticPolicyLearnerCfg
 
-from .ppo import gae, normal_logprob, normalize_advantages, ppo_loss, sample_action, survival_weights
+from .ppo import gae, normalize_advantages, ppo_loss, sample_action, survival_weights
 
 
 @dataclass(frozen=True)
@@ -55,11 +55,14 @@ class PpoWorldModelLearner:
         self.optimizer = torch.optim.Adam(
             self.parameters, lr=ppo.lr, fused=self.cuda, capturable=self.cuda
         )
-        self.rollout_actor = torch.compile(actor) if self.cuda else actor
+        self.policy_forward = torch.compile(actor) if self.cuda else actor
         self.captured_update = CapturedUpdate(self._optimize, self._graph_state)
         self.updates = 0
         self.imagined_steps = 0
         self.optimizer_steps = 0
+
+    def policy_mean(self, obs: TensorDict) -> torch.Tensor:
+        return self.policy_forward(obs.select("history", "goal_motion"))
 
     @torch.no_grad()
     def collect_rollout(self, start: TensorDict) -> TensorDict:
@@ -67,9 +70,7 @@ class PpoWorldModelLearner:
         obs = self.wm_env.reset(start.detach())
         steps = []
         for _ in range(self.cfg.horizon):
-            with torch.autocast("cuda", torch.bfloat16, enabled=self.cuda):
-                mean = self.rollout_actor(obs).float()
-            raw_action, old_logprob = sample_action(mean, self.log_std)
+            raw_action, old_logprob = sample_action(self.policy_mean(obs), self.log_std)
             value = self.critic(obs["critic"]).squeeze(-1)
             next_obs, reward, term_prob = self.wm_env.step(raw_action)
             steps.append(
@@ -104,21 +105,11 @@ class PpoWorldModelLearner:
         metrics = []
         for start in starts:
             rollout = self.collect_rollout(start)
-            with torch.no_grad():
-                first = rollout[0]
-                with torch.autocast("cuda", torch.bfloat16, enabled=self.cuda):
-                    old_mean = self.rollout_actor(first).float()
-                ratio = (
-                    normal_logprob(old_mean, self.log_std, first["raw_action"])
-                    - first["old_logprob"]
-                ).exp()
-                ratio_error = (ratio - 1.0).abs().max()
-                reward = (rollout["reward"] * rollout["weight"]).sum(0).mean()
+            reward = (rollout["reward"] * rollout["weight"]).sum(0).mean()
             stats = self.captured_update(rollout.flatten(0, 1))
             row = {name: value.clone() for name, value in stats.items()}
             row.update(
                 reward=reward / self.cfg.horizon / self.wm_env.representation.dt,
-                old_ratio_max_error=ratio_error,
                 discounted_survival_mass=rollout["weight"].sum(),
             )
             metrics.append(row)
@@ -135,27 +126,31 @@ class PpoWorldModelLearner:
 
     def _optimize(self, rollout: TensorDict) -> dict[str, torch.Tensor]:
         totals = {}
+        ratio_error = None
         for _ in range(self.ppo.epochs):
             order = torch.randperm(len(rollout), device=rollout.device)
             for indices in order.view(self.ppo.minibatches, -1):
                 batch = rollout[indices]
-                with torch.autocast("cuda", torch.bfloat16, enabled=self.cuda):
-                    mean = self.actor(batch).float()
                 result = ppo_loss(
-                    mean, self.log_std, batch["raw_action"], batch["old_logprob"],
+                    self.policy_mean(batch), self.log_std, batch["raw_action"], batch["old_logprob"],
                     batch["advantage"], self.critic(batch["critic"]).squeeze(-1),
                     batch["return"], clip_range=self.ppo.clip_range,
                     value_coef=self.ppo.value_coef, entropy_coef=self.ppo.entropy_coef,
                     weights=batch["weight"],
                 )
+                if ratio_error is None:
+                    ratio_error = (result["ratio"] - 1.0).abs().max()
                 self.optimizer.zero_grad(set_to_none=True)
                 result["loss"].backward()
                 grad_norm = nn.utils.clip_grad_norm_(self.parameters, self.ppo.max_grad_norm)
                 self.optimizer.step()
+                with torch.no_grad():
+                    self.log_std.clamp_(-5.0, 2.0)
                 for name in ("policy_loss", "value_loss", "entropy", "approx_kl", "clip_fraction"):
                     totals[name] = totals.get(name, 0.0) + result[name].detach()
                 totals["grad_norm"] = totals.get("grad_norm", 0.0) + grad_norm.detach()
-        return {
+        means = {
             name: total / (self.ppo.epochs * self.ppo.minibatches)
             for name, total in totals.items()
         }
+        return {**means, "old_ratio_max_error": ratio_error}

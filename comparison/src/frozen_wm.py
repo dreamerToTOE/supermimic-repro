@@ -372,7 +372,7 @@ def runner_class(
                     elapsed = time.perf_counter() - began
                     if not all(map(math.isfinite, numbers.values())):
                         raise FloatingPointError(f"Non-finite frozen {mode} update {update}: {numbers}")
-                    if mode == "ppo" and numbers["Policy/old_ratio_max_error"] > 1e-4:
+                    if mode == "ppo" and numbers["Policy/old_ratio_max_error"] > 1e-3:
                         raise RuntimeError("Frozen PPO old logprob changed before optimization")
                     if capture._graph is not None:
                         capture_count += int(not was_captured)

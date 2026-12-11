@@ -43,7 +43,7 @@ R1_POOL_STEPS=16 bash comparison/run.sh D-pool r1-s1-d-pool --motion-file "$moti
   --num-envs 256 --runner.sampling-mode uniform
 for method in D-PPO D-BPTT; do
   bash comparison/run.sh "$method" "r1-s1-${method,,}" --motion-file "$motion" \
-    --num-envs 256 --runner.max-iterations 2 --runner.save-interval 2
+    --num-envs 256 --runner.max-iterations 5 --runner.save-interval 5
 done
 
 # Independent CPU physical scoring. Point 'checkpoint' to the actual verified
