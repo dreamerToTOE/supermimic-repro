@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checkpoints": 10,
+  "passed": 10,
+  "clips_per_checkpoint": 40,
+  "batch_wall_s": 1.1473331739834975,
+  "failed": [],
+  "runtime": {
+    "python": "3.13.15",
+    "packages": {
+      "mjlab": "1.6.0",
+      "mujoco-core": "4.0.1",
+      "mujoco-warp": "4.0.1",
+      "supermimic": "0.1.0",
+      "torch": "2.15.0",
+      "warp-lang": "1.19.0"
+    },
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "upstream": {
+      "supermimic": "5fb92297ab4fe3d86629d9f0c635334791bb0d5f",
+      "mjlab_research": "379c55e88b1dec73f93943e524a879b2ebbf45c5"
+    },
+    "evaluator_sha256": "2832cae79ca01e08c0e3508875f3b23601f07a2115a38829a5dd66548f5c20ad",
+    "eval_seed": 0,
+    "eval_device": "cpu",
+    "native_candidate_capacity": 35,
+    "omp_threads": 1,
+    "cpu_model": "Intel(R) Core(TM) i7-10700F CPU @ 2.90GHz"
+  }
+}
