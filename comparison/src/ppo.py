@@ -6,6 +6,19 @@ import torch
 from torch import Tensor
 
 
+def actor_mean(actor, inputs):
+    """Use the same IEEE FP32 actor math for behavior and PPO minibatches."""
+    if not inputs["history"].is_cuda:
+        return actor(inputs)
+    matmul = torch.backends.cuda.matmul
+    precision = matmul.fp32_precision
+    matmul.fp32_precision = "ieee"
+    try:
+        return actor(inputs)
+    finally:
+        matmul.fp32_precision = precision
+
+
 def normal_logprob(mean: Tensor, log_std: Tensor, raw_action: Tensor) -> Tensor:
     """Joint Gaussian log density of the sampled action before env processing."""
     residual = (raw_action.detach() - mean) * torch.exp(-log_std)

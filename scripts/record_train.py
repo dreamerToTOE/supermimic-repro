@@ -235,6 +235,7 @@ def create_log_dir(self):
         if hasattr(self.policy_learner, "ppo"):
             config["ppo_cfg"] = asdict(self.policy_learner.ppo)
             config["ppo_actor_critic_dtype"] = "float32"
+            config["ppo_actor_matmul_precision"] = "ieee"
             config["ppo_log_std_bounds"] = [-5.0, 2.0]
     (out / "effective-config.json").write_text(
         json.dumps(config, indent=2, default=repr) + "\n"

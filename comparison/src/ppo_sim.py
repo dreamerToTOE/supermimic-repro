@@ -24,7 +24,7 @@ from supermimic.sim_context import SimContext
 from supermimic.tasks.task_spec import build_actor_obs_td
 from supermimic.utils.helpers import unpack_obs_dims
 
-from .ppo import gae, normal_logprob, normalize_advantages, ppo_loss, sample_action
+from .ppo import actor_mean, gae, normal_logprob, normalize_advantages, ppo_loss, sample_action
 
 
 @dataclass(frozen=True)
@@ -217,7 +217,7 @@ class PpoSimRunner:
         )
 
     def policy_mean(self, inputs: TensorDict) -> torch.Tensor:
-        return self.actor_forward(inputs.select("history", "goal_motion"))
+        return actor_mean(self.actor_forward, inputs.select("history", "goal_motion"))
 
     def _record_pre_reset(self, env_ids: torch.Tensor) -> None:
         self._pre_reset_recorder(env_ids)
@@ -383,6 +383,7 @@ class PpoSimRunner:
             "max_train_seconds": self.max_train_seconds,
             "actor_critic_dtype": "float32",
             "cuda_float32_matmul_precision": torch.backends.cuda.matmul.fp32_precision,
+            "ppo_actor_matmul_precision": "ieee",
             "ppo_inductor_enabled": self.compile_ppo,
             "ppo_update_cuda_graph": False,
             "simulation_step_cuda_graph": sim.use_cuda_graph and sim.step_graph is not None,

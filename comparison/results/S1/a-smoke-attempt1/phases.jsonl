@@ -1,0 +1,4 @@
+{"event": "comparison_method", "utc": "2026-12-11T14:11:50.385536+00:00", "elapsed_s": 7.810657272930257, "iteration": -1, "method": "A", "wall_limit_s": 600.0}
+{"event": "ppo_collect_begin", "utc": "2026-12-11T14:12:04.348883+00:00", "elapsed_s": 21.774002342950553, "iteration": 0, "physical_steps": 0}
+{"event": "ppo_update_begin", "utc": "2026-12-11T14:13:56.417885+00:00", "elapsed_s": 133.84301893191878, "iteration": 32, "physical_steps": 8192}
+{"event": "failed", "utc": "2026-12-11T14:14:26.622883+00:00", "elapsed_s": 164.04801925795618, "iteration": -1, "phase": "import", "type": "RuntimeError", "error": "PPO behavior likelihood changed in the first optimizer minibatch: 0.006742537021636963", "counts": {"motion_asset_load": 1, "assets_and_env": 1, "physical_env_step": 32}}

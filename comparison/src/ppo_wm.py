@@ -11,7 +11,7 @@ from supermimic.envs.world_model_env import WorldModelEnv
 from supermimic.learners.learner_utils import CapturedUpdate, graph_state
 from supermimic.learners.policy_learner import ActorCriticPolicyLearnerCfg
 
-from .ppo import gae, normalize_advantages, ppo_loss, sample_action, survival_weights
+from .ppo import actor_mean, gae, normalize_advantages, ppo_loss, sample_action, survival_weights
 
 
 @dataclass(frozen=True)
@@ -62,7 +62,7 @@ class PpoWorldModelLearner:
         self.optimizer_steps = 0
 
     def policy_mean(self, obs: TensorDict) -> torch.Tensor:
-        return self.policy_forward(obs.select("history", "goal_motion"))
+        return actor_mean(self.policy_forward, obs.select("history", "goal_motion"))
 
     @torch.no_grad()
     def collect_rollout(self, start: TensorDict) -> TensorDict:

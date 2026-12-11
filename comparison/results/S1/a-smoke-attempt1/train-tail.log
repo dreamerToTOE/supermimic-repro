@@ -1,0 +1,19 @@
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+linesearch iterations limit reached - please increase ls_iterations beyond 20
+To disable the print warning: m.opt.warn_overflow &= ~mjw.OverflowType.LS_ITERATIONS (or = 0 for all)
+Traceback (most recent call last):
+  File "$R1_REPO/scripts/record_train.py", line 518, in <module>
+    train.main()
+    ~~~~~~~~~~^^
+  File "$R1_REPO/upstream/supermimic/src/supermimic/scripts/train.py", line 96, in main
+    runner.run()
+    ~~~~~~~~~~^^
+  File "$R1_REPO/comparison/src/ppo_sim.py", line 470, in run
+    metrics = self.update(rollout)
+  File "$R1_REPO/comparison/src/ppo_sim.py", line 347, in update
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: PPO behavior likelihood changed in the first optimizer minibatch: 0.006742537021636963

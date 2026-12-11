@@ -1,0 +1,9 @@
+{
+  "first_failure_s": 164.04801925795618,
+  "first_ppo_batch_physical_steps": 8192,
+  "completed_ppo_updates": 0,
+  "device_peak_used_mib": 986,
+  "gpu_samples": 170,
+  "process_peak_used_mib": 976,
+  "verified_raw_evidence_sha256": "c440ae1cd12c3a7fd1d69cede837cf1b5460cff254cf56de0715cc9c464bfd7e"
+}
