@@ -99,7 +99,7 @@ def test_frozen_branches_on_locked_g1_cpu(tmp_path, monkeypatch):
         monkeypatch.chdir(work)
         sampling = "uniform" if mode == "capture" else "return"
         factory = runner_class(
-            mode, checkpoint=source, pool=pool, pool_steps=3, sample_seed=3,
+            mode, checkpoint=source, pool=pool, pool_steps=35, sample_seed=3,
             ppo=PpoWorldModelCfg(epochs=1, minibatches=1),
         )
         branch_env = make_env(sampling)
@@ -110,7 +110,13 @@ def test_frozen_branches_on_locked_g1_cpu(tmp_path, monkeypatch):
             monkeypatch.setattr(branch_env, "step", reject_physical_step)
         factory(branch_env, config(sampling), task, device="cpu").run()
         if mode == "capture":
-            assert json.loads(pool.with_suffix(".pt.json").read_text())["real_control_steps"] == 6
+            metadata = json.loads(pool.with_suffix(".pt.json").read_text())
+            assert metadata["real_control_steps"] == 70
+            diagnostic = metadata["prediction_diagnostic"]
+            assert diagnostic["test_depths"] == [1, 7, 32]
+            first_motion = next(iter(diagnostic["motion_results"].values()))
+            assert first_motion["1"]["uninterrupted_windows"] > 0
+            assert first_motion["1"]["normalized_mse"] >= 0
             continue
 
         rows = [json.loads(line) for line in Path("frozen-wm.jsonl").read_text().splitlines()]

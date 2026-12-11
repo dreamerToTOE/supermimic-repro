@@ -190,6 +190,8 @@ def runner_class(
             self.env.reset()
             rows = []
             rewards = []
+            actions = []
+            resets = []
             began = time.perf_counter()
             for _ in range(pool_steps):
                 obs = self.env.get_observations()
@@ -210,8 +212,12 @@ def runner_class(
                 )
                 # The simulator mutates action/history buffers in place.
                 rows.append(batch.to("cpu").clone())
-                _, reward, _, _ = self.env.step(actor(actor_obs))
+                action = actor(actor_obs)
+                _, reward, done, _ = self.env.step(action)
                 rewards.append(reward.to("cpu").clone())
+                if pool_steps >= 33:
+                    actions.append(action.cpu().clone())
+                    resets.append(done.bool().cpu().clone())
             starts = torch.cat(rows)
             if not all(torch.isfinite(starts[key]).all() for key in POOL_FIELDS):
                 raise FloatingPointError("Non-finite physical start state")
@@ -237,10 +243,80 @@ def runner_class(
                     "physical_capture_seconds": time.perf_counter() - began,
                     "wall_seconds": time.perf_counter() - started,
                 }
+                if actions:
+                    metadata["prediction_diagnostic"] = self._prediction_diagnostic(
+                        rows, torch.stack(actions), torch.stack(resets)
+                    )
+                    metadata["wall_seconds"] = time.perf_counter() - started
                 _write_json(json_file, metadata)
                 data_file.rename(pool)
                 json_file.rename(metadata_path)
             print(json.dumps({"event": "captured_frozen_start_pool", **metadata}, allow_nan=False), flush=True)
+
+        def _prediction_diagnostic(self, rows, actions, resets) -> dict:
+            """Compare open-loop WM states with held-out actions and simulator states."""
+            started = time.perf_counter()
+            elapsed = {}
+            depths = (1, 7, 32)
+            available = len(rows) - depths[-1]
+            next_frame = torch.stack([row["motion_time"] for row in rows])
+            clip = torch.searchsorted(self.motion.motion_ends.cpu(), next_frame[:available], right=True)
+            states = torch.stack([row["state"] for row in rows])
+            contexts = torch.stack([row["sim_ctx"] for row in rows])
+            device = self.device
+            self._dynamics.eval()
+            config = self.cfg.wm
+            generator = torch.Generator(device="cpu").manual_seed(sample_seed)
+            for motion_index, motion in enumerate(self.motion.motion_names):
+                match = (clip == motion_index).nonzero()
+                match = match[torch.randperm(len(match), generator=generator)[:512]]
+                if not len(match):
+                    elapsed[motion] = {}
+                    continue
+                tick, env = match.unbind(-1)
+                initial = states[tick, env].to(device)
+                auxiliary = self._representation.extract_aux_state(initial)
+                representation = self._representation.represent(initial)
+                context = contexts[tick, env].to(device)
+                alive = torch.ones(len(match), dtype=torch.bool)
+                by_depth = {}
+                for offset in range(depths[-1]):
+                    auxiliary, representation = self._dynamics(
+                        representation, actions[tick + offset, env].to(device), auxiliary, context,
+                    )
+                    alive &= ~resets[tick + offset, env]
+                    depth = offset + 1
+                    if depth not in depths:
+                        continue
+                    actual = states[tick + depth, env].to(device)
+                    predicted = self._representation.loss_blocks(representation, auxiliary)
+                    truth = self._representation.loss_blocks(
+                        self._representation.represent(actual),
+                        self._representation.extract_aux_state(actual),
+                    )
+                    total = int(alive.sum())
+                    block_mse = {}
+                    weighted = channels = 0
+                    if total:
+                        valid = alive.to(device)
+                        for name, estimate in predicted.items():
+                            error = (estimate[valid] - truth[name][valid]).square()
+                            block_mse[name] = float(error.mean())
+                            width = estimate.shape[-1]
+                            normalizer = getattr(config, self._representation.LOSS_WEIGHT_CONFIG[name])
+                            weighted += block_mse[name] * width / normalizer**2
+                            channels += width
+                    by_depth[str(depth)] = {
+                        "uninterrupted_windows": total,
+                        "block_mse": block_mse,
+                        "normalized_mse": weighted / channels if channels else None,
+                    }
+                elapsed[motion] = by_depth
+            return {
+                "motion_results": elapsed, "max_windows_per_motion": 512,
+                "test_depths": list(depths), "no_fit_or_extra_physical_steps": True,
+                "elapsed_seconds": time.perf_counter() - started,
+            }
 
         def _wm_digest(self) -> str:
             return _tensor_digest(
