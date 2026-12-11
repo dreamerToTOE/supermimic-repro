@@ -1,0 +1,53 @@
+{
+  "name": "r1-s3-b-seed0",
+  "final_checkpoint": "step-156201",
+  "actual_physical_steps": 39987456,
+  "stop_triggers": [
+    "wall_interval",
+    "wall_limit"
+  ],
+  "gpu": "RTX 4090",
+  "device_peak_sampled_mib": 7696,
+  "process_peak_sampled_mib": 7686,
+  "mean_sampled_device_utilization_percent": 54.558811276211635,
+  "process_wall_s": 7206.0,
+  "python_wall_s": 7200.600956512033,
+  "start_utc": "2026-12-11T20:24:36.563819+00:00",
+  "end_utc": "2026-12-11T22:24:37.164557+00:00",
+  "torch_peak_allocated_bytes": 4760470528,
+  "torch_peak_reserved_bytes": 7421820928,
+  "policy_updates": 3905,
+  "wm_optimizer_steps": 39050,
+  "actor_optimizer_steps": 62480,
+  "critic_optimizer_steps": 62480,
+  "imagined_control_steps": 511836160,
+  "graph_replays_including_first": {
+    "WorldModelLearner": 3902,
+    "PpoWorldModelLearner": 3902
+  },
+  "stopped_at_wall_cap": true,
+  "policy_learner_wall_s": 2666.2561825098237,
+  "collection_wall_s": 3932.488138703746,
+  "wm_learner_wall_s": 454.0984669732861,
+  "number_of_raw_files_rehashed": 60,
+  "changed_parameter_tensors_at_end": {
+    "actor.pt": 36,
+    "critic.pt": 10,
+    "world_model.pt": 14
+  },
+  "endpoint_checkpoint_sha256": {
+    "actor.pt": "0c03fd5b104a5a66aa5add271dd107d3f0445a88c26ee833c0b1456f1471eaa2",
+    "critic.pt": "ec58dca04b975dc1807bae576f637488a2e246ee32329a87823a8a9058cdcf2d",
+    "effective-config.json": "e3a5127500b305cf97e360768da41432c467e647094004dc5f156e0aa97bde4d",
+    "ppo-policy.pt": "8a40649cad453ea1b3296343338b6d3552931214871a510de8f1cbd05a3bdf20",
+    "sampling-distribution.pt": "b41bde01014c2a7841b12b9eb66ea24d48265152a569417ab4b7953a0975aa5a",
+    "world_model.pt": "db85813cde77c79022a8b7cb1ace84efae806f6315bd88f877e1b664f184f53c"
+  },
+  "raw_training_evidence_sha256": {
+    "checkpoint-sha256.txt": "128741dd3f1a5f5b44205bb999bf874dfefd85fc1f4318fc838b76b3a27d4d88",
+    "effective-config.json": "e3a5127500b305cf97e360768da41432c467e647094004dc5f156e0aa97bde4d",
+    "phases.jsonl": "d21f73408ab8397e5fa8a38d54964f54540cdf26f555c87e070a341ade5d9cca",
+    "command.txt": "f190f66f2679cf41290c4686326278efe07d49c4bc6e3f6be1d9f755b76c9518",
+    "wall.txt": "6c3d0245f2cf4dbb87e567e39a5543f241125c673e5e69f7bd2ddfa1490d1d94"
+  }
+}
