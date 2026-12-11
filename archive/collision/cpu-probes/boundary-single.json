@@ -1,0 +1,12 @@
+{
+  "mode": "reference-assisted boundary diagnostic only",
+  "clip": "run1_subject5",
+  "reference_frames": 11891,
+  "training_limit_control_steps": 500,
+  "consecutive_live_steps_without_timeout": 501,
+  "explicit_final_frame": 11890,
+  "terminal_reference_frame_preserved": true,
+  "device": "cpu",
+  "seed": 0,
+  "wall_seconds": 40.90520731500146
+}

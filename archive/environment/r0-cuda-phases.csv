@@ -1,0 +1,6 @@
+run,phase,samples,mean_ms,min_ms,max_ms,total_ms,control_steps_per_s
+r0-full-64-diagnostic,physical_env_step,10,38.7678,14.6084,239.4877,387.678,1650.85
+r0-full-64-diagnostic,replay_sample,11,1.2914,0.7684,5.5409,14.2059,
+r0-full-64-diagnostic,WorldModelLearner_eager_update,1,2383.0537,2383.0537,2383.0537,2383.0537,
+r0-full-64-diagnostic,ActorCriticPolicyLearner_eager_update_incomplete,1,169173.75,169173.75,169173.75,169173.75,
+r0-full-64-diagnostic,imagination_forward_incomplete,1,169173.3906,169173.3906,169173.3906,169173.3906,

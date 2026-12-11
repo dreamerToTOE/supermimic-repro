@@ -1,0 +1,21 @@
+{
+  "version": "4.0.1",
+  "patch_sha256": "9ead1c8891bdb8d0dfd417a65beb13423933a038f280c43007b0460953b70d2e",
+  "unchanged_files": 283,
+  "changed_files": {
+    "_src/collision_driver.py": {
+      "original": "8f5f347ddd4bf239bdc03d223cb27eeca6271c32b7d04e4c18be7b705362375b"
+    },
+    "_src/collision_primitive.py": {
+      "original": "d823a471580621c20110d78dac2bfc9c727eee9833c7a2a25a4c42c9ee7786b2"
+    },
+    "_src/forward.py": {
+      "original": "7a3a345f5ee23143bbf31d734ddf0fb7a9db4b20fd4693c7665ece1f101150c6"
+    }
+  },
+  "candidate_capacity_options": [
+    35,
+    502
+  ],
+  "contact_capacity": 35
+}

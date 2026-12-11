@@ -1,0 +1,10 @@
+{
+  "original_event_count": 24067,
+  "excerpt_event_count": 32,
+  "learner_end_event_count": {
+    "wm_end": 6000,
+    "actor_bptt_end": 6000
+  },
+  "last_iteration": 240000,
+  "last_event": "complete"
+}

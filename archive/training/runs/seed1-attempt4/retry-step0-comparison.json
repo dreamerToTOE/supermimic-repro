@@ -1,0 +1,17 @@
+{
+  "world_model.pt": {
+    "parameters": 14,
+    "changed_tensors": 0,
+    "max_abs_difference": 0.0
+  },
+  "actor.pt": {
+    "parameters": 54,
+    "changed_tensors": 0,
+    "max_abs_difference": 0.0
+  },
+  "critic.pt": {
+    "parameters": 10,
+    "changed_tensors": 0,
+    "max_abs_difference": 0.0
+  }
+}

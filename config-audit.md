@@ -36,8 +36,8 @@
 ## 作者配置与权重溯源
 
 - `origin/main` 的公开 Git 历史可定位 `proprio` 开关和历史支持、CUDA Graph、Muon、取消采集噪声、BF16 和最后的速度重锚变更。锁定 README 的训练、回放命令只给任务与 `<RUN_PATH>` 占位。`git log --all` 和 GitHub Releases / Tags 公开 API 未返回与 Fig. 4 对应的 run/配置。历史 `deab63f` 的 demo 模式调用 mjlab 的 `ensure_default_checkpoint()`，这个入口早于论文，未提供 Fig. 4 SuperMimic lineage。 [README L24–43][readme] · [proprio 历史提交][histcommit] · [CUDA Graph 提交][graphcommit] · [Muon 提交][muoncommit] · [采集噪声提交][noisecommit] · [BF16 提交][bfcommit] · [速度提交][velcommit] · [旧 mjlab demo 提交][olddemo] · [Releases API][releases] · [Tags API][tags]
-- 训练入口默认的 registry alias 是 `supermimic/wandb-registry-motions/lafan_run1_subject5:latest`。匿名 GraphQL 对 `organization(name: "supermimic")` 的请求返回 HTTP 403，响应及 HTTP headers 保存在 `evidence/sources/wandb-registry-anonymous.*`。Issue #28 有外部帐号组织解析失败记录，回复给出 G1 `run1_subject5.csv` 的 30→50 Hz 本地转换替代。未取得可固定的作者 artifact 版本或 digest。Issue #29 提议评估脚本并提及独立复现权重，公开讨论中无作者 run 或作者附件。 [训练默认 L28–31][train] · [默认 alias L23–31][trainutils] · [Issue #28][motionissue] · [转换回复][motioncomment] · [Issue #29][evalissue]
-- 作者项目页公开浏览器演示，HTTP 可取得 `demo/weights.bin`，文件 33,014,908 bytes，SHA-256 `f1d923a3084955869c75f5bc06fc25e64d854dbeecd33d139b689eb62f73d87f`，ETag `"6b10c3ae-1f7c47c"`，Last-Modified `2026-12-03 01:19:42 UTC`。worker 把它作为 `loading world model` 的输入传给 WASM 运行时，`constants.json` 列出 36 条 demo motion 和 0.02 s 控制周期。作者未标注训练 run、代码提交、序列化模型架构或绑定数据版本；这个包无法作为当前官方 CLI 要求的 `actor.pt`/`world_model.pt` 使用。文件与 HTTP headers 留在 `evidence/sources/`。 [项目页][project] · [浏览器演示][demo] · [演示 worker][demoworker] · [演示元数据][demometa] · [官方回放依赖 L54–99][play]
+- 训练入口默认的 registry alias 是 `supermimic/wandb-registry-motions/lafan_run1_subject5:latest`。匿名 GraphQL 对 `organization(name: "supermimic")` 的请求返回 HTTP 403。Issue #28 有外部帐号组织解析失败记录，回复给出 G1 `run1_subject5.csv` 的 30→50 Hz 本地转换替代。未取得可固定的作者 artifact 版本或 digest。Issue #29 提议评估脚本并提及独立复现权重，公开讨论中无作者 run 或作者附件。 [训练默认 L28–31][train] · [默认 alias L23–31][trainutils] · [Issue #28][motionissue] · [转换回复][motioncomment] · [Issue #29][evalissue]
+- 作者项目页公开浏览器演示，HTTP 可取得 `demo/weights.bin`，文件 33,014,908 bytes，SHA-256 `f1d923a3084955869c75f5bc06fc25e64d854dbeecd33d139b689eb62f73d87f`，ETag `"6b10c3ae-1f7c47c"`，Last-Modified `2026-12-03 01:19:42 UTC`。worker 把它作为 `loading world model` 的输入传给 WASM 运行时，`constants.json` 列出 36 条 demo motion 和 0.02 s 控制周期。作者未标注训练 run、代码提交、序列化模型架构或绑定数据版本；这个包无法作为当前官方 CLI 要求的 `actor.pt`/`world_model.pt` 使用。原始文件和响应头保留于本地。 [项目页][project] · [浏览器演示][demo] · [演示 worker][demoworker] · [演示元数据][demometa] · [官方回放依赖 L54–99][play]
 - **S3 N/A（公开训练 checkpoint）**。未发现有作者 provenance、可用官方入口加载的 `.pt` 或 W&B run。以本地短训 checkpoint 验证本项目的复现链路。第三方权重明确是独立训练，适用其配套代码及数据。 [第三方 HF 模型卡][thirdparty] · [公开评估入口 Issue #29][evalissue]
 
 ## 入口与保存的运行核对点
@@ -46,7 +46,7 @@
 - 单次 checkpoint 写出 `world_model.pt`（dynamics、sim context）、`actor.pt`、有值函数时的 `critic.pt`。模型状态字典含归一化 buffers，runner config 写在 W&B config。`--runner.wandb-run-path` warm-start 只加载 `world_model.pt`，没有现成完整恢复路径。保存中无 optimizer、replay、RNG、回报采样器或下一步索引。默认 `rep_state` 不走小数据的 proprio ONNX 出口。 [bundle L89–109、L196–202][bundle] · [配置 L395–407][logcfg] · [保存 L650–680][save]
 - 两个 CUDA 更新图各有三次 eager warmup，第 4 次成功调用进行 capture 后 replay。`Ratio` 已发出的请求次数、成功进入 learner 的成对次数，以及每次实际 WM/Actor/Critic minibatch 次数分别记录。训练日志区分 W&B log row 与 runner step，`Policy/reward` 来自想象轨迹并按时域和 dt 缩放，`Train/mean_reward` 是真实训练环境的近期回合累计原始奖励。 [捕获 L96–136][optimizer] · [调度及记录 L583–648][rloop] · [policy L90–97][policyact] · [logger L25–66、L146–180][logger]
 
-本地论文 PDF SHA-256 `a9786a045ba2d0b102f68b7d8095666ce96e2daaf84aa81206fbf92afa82f0d0`。`evidence/sources/` 保存 PDF、检索响应及浏览器模型包校验材料。Graphify AST 核对训练源码 31 文件，666 节点、1,335 边，使用零语义模型 token，配置解释回查下面的固定版本原始代码。
+本地论文 PDF SHA-256 `a9786a045ba2d0b102f68b7d8095666ce96e2daaf84aa81206fbf92afa82f0d0`。论文 PDF、检索响应及浏览器模型包校验材料保留于本地。Graphify AST 核对训练源码 31 文件，666 节点、1,335 边，使用零语义模型 token，配置解释回查下面的固定版本原始代码。
 
 [paper4]: https://arxiv.org/pdf/2610.28480v3#page=4
 [paper5]: https://arxiv.org/pdf/2610.28480v3#page=5

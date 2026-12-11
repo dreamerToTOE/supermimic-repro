@@ -1,0 +1,12 @@
+{
+  "mode": "reference-assisted boundary diagnostic only",
+  "clip": "fallAndGetUp3_subject1",
+  "reference_frames": 5109,
+  "training_limit_control_steps": 500,
+  "consecutive_live_steps_without_timeout": 501,
+  "explicit_final_frame": 5108,
+  "terminal_reference_frame_preserved": true,
+  "device": "cpu",
+  "seed": 0,
+  "wall_seconds": 8.023052755001117
+}

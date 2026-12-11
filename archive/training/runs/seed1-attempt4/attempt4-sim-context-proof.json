@@ -1,0 +1,82 @@
+{
+  "000000": {
+    "checkpoint": "evidence/r0-seed1-4080/remote/r0-4080-seed1-256-attempt4/checkpoints/step-000000/world_model.pt",
+    "sha256": "7142b43ae357e3f0a870fb4ccb67de230608d7e30080fbc5a17d5ef1861e703c",
+    "sim_context": {
+      "mean": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "scale": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      }
+    }
+  },
+  "160000": {
+    "checkpoint": "evidence/r0-seed1-4080/remote/r0-4080-seed1-256-attempt4/checkpoints/step-160000/world_model.pt",
+    "sha256": "0f25e66a1587ca3dc03995c82ec3ffe8187cae4258a3a3b412fd1ef594410778",
+    "sim_context": {
+      "mean": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "scale": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      }
+    }
+  },
+  "200000": {
+    "checkpoint": "evidence/r0-seed1-4080/remote/r0-4080-seed1-256-attempt4/checkpoints/step-200000/world_model.pt",
+    "sha256": "8cd29e6db6f00ae181a13499e3bcca5822ab24138753b34ff9581ab0903d0fdd",
+    "sim_context": {
+      "mean": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "scale": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      }
+    }
+  },
+  "240000": {
+    "checkpoint": "evidence/r0-seed1-4080/remote/r0-4080-seed1-256-attempt4/checkpoints/step-240000/world_model.pt",
+    "sha256": "8024a9394d6e4def22b4e9398d53b3b054d3d33cdb398cd63a7139cfe9bfa8a7",
+    "sim_context": {
+      "mean": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "scale": {
+        "shape": [
+          33
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      }
+    }
+  }
+}

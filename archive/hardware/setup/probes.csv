@@ -1,0 +1,11 @@
+gpu,probe,result,process_wall,selected_output
+RTX 3070,torch,pass,,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 3070 capability=(8, 6) free,total=(6594166784, 8197373952) | torch GPU probe passed"
+RTX 3070,warp,pass,,Warp 1.19.0 initialized: | Warp GPU kernel passed
+RTX 3070,inductor,pass,,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 3070 capability=(8, 6) free,total=(6603210752, 8197373952) | inductor GPU probe passed"
+RTX 3070,graph,pass,,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 3070 capability=(8, 6) free,total=(6601244672, 8197373952) | graph GPU probe passed"
+RTX 3070,g1,pass,2:56.16,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 3070 capability=(8, 6) free,total=(6600982528, 8197373952) | Warp 1.19.0 initialized: | G1 dofs=29 envs=64 dt=0.02 state=(64, 71) | g1 GPU probe passed"
+RTX 4080,torch,pass,0:04.38,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 4080 capability=(8, 9) free,total=(15765078016, 16709255168) | torch GPU probe passed"
+RTX 4080,warp,pass,0:05.01,Warp 1.19.0 initialized: | Warp GPU kernel passed
+RTX 4080,inductor,pass,0:19.90,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 4080 capability=(8, 9) free,total=(15746007040, 16709255168) | inductor GPU probe passed"
+RTX 4080,graph,pass,0:01.10,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 4080 capability=(8, 9) free,total=(15748890624, 16709255168) | graph GPU probe passed"
+RTX 4080,g1,pass,1:57.52,"torch=2.15.0+cu132 runtime=13.2 | gpu=NVIDIA GeForce RTX 4080 capability=(8, 9) free,total=(15748890624, 16709255168) | Warp 1.19.0 initialized: | G1 dofs=29 envs=64 dt=0.02 state=(64, 71) | g1 GPU probe passed"

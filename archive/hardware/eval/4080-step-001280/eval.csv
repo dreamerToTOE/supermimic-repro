@@ -1,0 +1,2 @@
+checkpoint,actor_sha256,clip,motion_sha256,seed,expected_control_steps,actual_control_steps,last_scored_reference_frame,outcome,failure_step,failure_reason,cumulative_reward,max_cumulative_reward,normalized_return,rollout_seconds
+runs/r0-4080-smoke-8/checkpoints/step-001280/actor.pt,11cdab47e3d6409620afb266398d6e0fdfcf58eefd1c4435eb9a11bbaa30079b,run1_subject5,c7d4fb078b129cbdbc05198c9dcafde4df02df1a02612e1289583a77884850a1,0,11891,44,43,failed,44,anchor_pos,1.5877032775897533,1189.1000000000001,0.0013352142608609478,0.2595785339944996

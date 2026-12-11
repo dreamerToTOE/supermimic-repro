@@ -1,0 +1,28 @@
+{
+  "native-35": {
+    "clip": "run1_subject5",
+    "actor_sha256": "420e753d5046c6af5581877988f1ca67ce55148b040155fe1c0bb9287a0cf8f5",
+    "actual_control_steps": "41",
+    "expected_control_steps": "11891",
+    "outcome": "failed",
+    "normalized_return": "0.0012250575549871082"
+  },
+  "isolated-35": {
+    "clip": "run1_subject5",
+    "actor_sha256": "420e753d5046c6af5581877988f1ca67ce55148b040155fe1c0bb9287a0cf8f5",
+    "actual_control_steps": "41",
+    "expected_control_steps": "11891",
+    "outcome": "failed",
+    "normalized_return": "0.0012250575549871082",
+    "sampled_physics_substeps": 164
+  },
+  "isolated-502": {
+    "clip": "run1_subject5",
+    "actor_sha256": "420e753d5046c6af5581877988f1ca67ce55148b040155fe1c0bb9287a0cf8f5",
+    "actual_control_steps": "41",
+    "expected_control_steps": "11891",
+    "outcome": "failed",
+    "normalized_return": "0.0012250575549871082",
+    "sampled_physics_substeps": 164
+  }
+}

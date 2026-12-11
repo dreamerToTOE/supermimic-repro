@@ -2,7 +2,7 @@
 
 R0 的动作源为 `lvhaidong/LAFAN1_Retargeting_Dataset` 固定版本 `ce1572906efe6157840e8474d5a0d7aa87481e74`。作者默认 registry `supermimic/wandb-registry-motions/lafan_run1_subject5:latest` 的匿名元数据查询返回 HTTP 403，未取得 artifact 版本和 digest。公开 issue 记录了外部账号解析组织失败，并给出相同 Hugging Face clip 的本地转换路径。锚定数据文件已逐条核实为固定 revision 树中的 Git blob。 [训练调用](https://github.com/HybridRobotics/supermimic/blob/5fb92297ab4fe3d86629d9f0c635334791bb0d5f/src/supermimic/scripts/train_utils.py#L14-L34) · [issue #28](https://github.com/HybridRobotics/supermimic/issues/28) · [固定 G1 列表](https://huggingface.co/api/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/tree/ce1572906efe6157840e8474d5a0d7aa87481e74/g1)
 
-数据卡将基础 LAFAN1 动捕标注为 CC BY-NC-ND 4.0。该 Hugging Face revision 根目录另有 Unitree 版权所有的 BSD-3-Clause 文本，数据卡没有解释它对 G1 CSV 的适用范围。本地仓库提交哈希、路径和生成脚本。 [固定数据卡](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/raw/ce1572906efe6157840e8474d5a0d7aa87481e74/README.md) · [固定 LICENSE](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/raw/ce1572906efe6157840e8474d5a0d7aa87481e74/LICENSE) · [Ubisoft 原始数据说明](https://github.com/ubisoft/ubisoft-laforge-animation-dataset#ubisoft-la-forge-animation-dataset-lafan1)
+数据卡将基础 LAFAN1 动捕标注为 CC BY-NC-ND 4.0。该 Hugging Face revision 根目录另有 Unitree 版权所有的 BSD-3-Clause 文本，数据卡没有解释它对 G1 CSV 的适用范围。复现仓归档来源、哈希和生成脚本。 [固定数据卡](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/raw/ce1572906efe6157840e8474d5a0d7aa87481e74/README.md) · [固定 LICENSE](https://huggingface.co/datasets/lvhaidong/LAFAN1_Retargeting_Dataset/raw/ce1572906efe6157840e8474d5a0d7aa87481e74/LICENSE) · [Ubisoft 原始数据说明](https://github.com/ubisoft/ubisoft-laforge-animation-dataset#ubisoft-la-forge-animation-dataset-lafan1)
 
 ## 转换与边界
 
@@ -31,7 +31,7 @@ CUDA_VISIBLE_DEVICES= upstream/supermimic/.venv/bin/python scripts/check_g1_asse
 
 ## 实机资产验收与参考姿态抽查
 
-锁定任务配置的 MuJoCo CPU 模型实际编译为 `nq=36`、`nv=35`、`nu=29`、30 个关节、32 个 body（含 world）。动作目标顺序与 NPZ 的 29 关节顺序相同。官方 MotionLoader 一次加载完整 40 条并核对关节顺序、帧率及所有片段长度。441,140 帧的关节角均在编译模型的逐关节硬限位之内，最接近限位的样本仍留约 `4.0e-6 rad`。脚本从六类动作各选前 101 帧和均匀覆盖全片的 51 帧，去重后共 906 帧。每个姿态用官方参考 FK 和 MuJoCo `mj_fwdPosition` 双算 14 个跟踪体，位置和旋转的逐帧交叉检查通过。原始记录见 `evidence/asset-check.log` 和 `evidence/g1-reference-samples.csv`。
+锁定任务配置的 MuJoCo CPU 模型实际编译为 `nq=36`、`nv=35`、`nu=29`、30 个关节、32 个 body（含 world）。动作目标顺序与 NPZ 的 29 关节顺序相同。官方 MotionLoader 一次加载完整 40 条并核对关节顺序、帧率及所有片段长度。441,140 帧的关节角均在编译模型的逐关节硬限位之内，最接近限位的样本仍留约 `4.0e-6 rad`。脚本从六类动作各选前 101 帧和均匀覆盖全片的 51 帧，去重后共 906 帧。每个姿态用官方参考 FK 和 MuJoCo `mj_fwdPosition` 双算 14 个跟踪体，位置和旋转的逐帧交叉检查通过。编译资产与参考姿态结果见脱敏的运行输出。 [资产检查摘录](archive/environment/asset-check-extract.log)
 
 | 片段 | pelvis 高度范围（m） | 至少一只足最低点 ≤ 2 cm | 至少一只足有地面几何接触 | 最深穿透（mm） |
 | --- | ---: | ---: | ---: | ---: |

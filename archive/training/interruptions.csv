@@ -1,0 +1,4 @@
+run,start_kst,end_kst,occupancy_window_seconds,status,exit_code,guard_reason_class,last_proven_control_steps,last_complete_wm_iteration,last_complete_policy_iteration,wm_complete_updates,actor_critic_complete_updates,confirmed_wm_replays,confirmed_actor_critic_replays,last_complete_archive_step,last_complete_archive_control_steps,gpu_device_sample_peak_mib,gpu_training_process_sample_peak_mib
+seed1-attempt1,2026-12-10T21:32:46+09:00,2026-12-10T22:37:48+09:00,3902.0,interrupted,75,external_compute,44160256,172480,172480,4312,4312,4309,4309,160000,40960256,11371,10282
+seed1-attempt2,2026-12-10T22:49:12+09:00,2026-12-10T23:17:18+09:00,1686.0,interrupted,75,external_compute,18529536,72360,72360,1809,1809,1806,1806,40000,10240256,12374,10282
+seed1-attempt3,2026-12-11T06:01:01+09:00,2026-12-11T06:11:43+09:00,642.0,interrupted,75,external_transient_gpu_use,6799616,26560,26520,664,663,661,660,0,256,10795,10282

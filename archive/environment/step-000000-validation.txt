@@ -1,0 +1,4 @@
+Official step-0 actor SHA-256: 054d432c230c8169aebf125f76b504844ad4d86dc5d64a97eea3617faddff1ab
+40 unique clips match the manifest by name, frame count and SHA-256.
+Each score, failure step, and aggregate verified; singleton repeated exactly across processes.
+The step-0 actor is the initial checkpoint saved before learner updates.

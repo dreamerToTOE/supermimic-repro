@@ -13,6 +13,6 @@
 | uv 与 Python | uv 0.12.17，CPython 3.13.15 |
 | 关键锁定包 | Torch 2.15.0，Triton 3.9.0，MuJoCo Core 4.0.1，MuJoCo Warp 4.0.1，Warp 1.19.0，mjlab 1.6.0，W&B 0.24.2。Linux 使用 CUDA 13.2 系列 runtime。 |
 
-两个 Git checkout 位于 `upstream/`，在固定 SHA 的 detached HEAD。SuperMimic 公开 HEAD 使用 `git ls-remote` 核验。实际状态、remote 和哈希见 [checkouts.txt](evidence/setup/checkouts.txt)，安装锁检查见 [uv-lock-check.log](evidence/setup/uv-lock-check.log)，主机与启动前进程见 [host.txt](evidence/setup/host.txt)。包导入绝对路径和 CUDA 相关实际包版本见 [imports.log](evidence/setup/imports.log)。复跑命令集中于 [README.md](README.md)。
+两个 Git checkout 位于 `upstream/`，在固定 SHA 的 detached HEAD。SuperMimic 公开 HEAD 使用 `git ls-remote` 核验。锁文件和重要探针有脱敏记录。RTX 3070 与 RTX 4080 的启动显存和运行占用见硬件归档。 [固定 checkout](archive/environment/checkouts.txt) · [锁检查](archive/environment/uv-lock-check.log) · [实际包版本](archive/environment/package-imports.log) · [硬件归档](archive/hardware/README.md) · [复跑命令](README.md)
 
 Torch Inductor、Triton、Warp、CUDA、uv、Python、W&B 配置及日志采用独立 R0 目录。每次训练使用独立的运行目录和 W&B local run。设备侧的自由显存包含驱动保留空间，直接从采样获取。

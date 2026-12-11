@@ -1,0 +1,573 @@
+{
+  "tiers": [
+    {
+      "envs": 128,
+      "outcome": "complete",
+      "windows": [
+        {
+          "event": "steady_window",
+          "utc": "2026-12-10T02:36:56.164690+00:00",
+          "elapsed_s": 62.986736234044656,
+          "iteration": 1640,
+          "start_iter": 1000,
+          "end_iter_exclusive": 1640,
+          "wall_s": 10.976908038021065,
+          "real_control_steps": 81920,
+          "counts": {
+            "physical_env_step": 640,
+            "real_control_steps": 81920,
+            "scheduled_pairs": 8,
+            "logger_blocking": 32,
+            "replay_sample": 88,
+            "wm_updates": 8,
+            "wm_minibatches": 80,
+            "actor_bptt_updates": 8,
+            "actor_bptt_minibatches": 8,
+            "critic_minibatches": 160,
+            "WorldModelLearner_graph_replays": 8,
+            "ActorCriticPolicyLearner_graph_replays": 8
+          },
+          "phase_host_seconds": {
+            "physical_env_step": 6.204314901318867,
+            "collection": 7.373603022075258,
+            "logger_blocking": 0.1914054579101503,
+            "replay_sample": 0.032305737549904734,
+            "wm": 1.484610517974943,
+            "actor_bptt": 1.9176089339889586
+          },
+          "device_free_bytes": 5354618880,
+          "torch_allocated_bytes": 571732992,
+          "torch_reserved_bytes": 10101981184,
+          "torch_peak_allocated_bytes": 8586854400,
+          "torch_peak_reserved_bytes": 10101981184
+        },
+        {
+          "event": "steady_window",
+          "utc": "2026-12-10T02:37:07.134074+00:00",
+          "elapsed_s": 73.95612055202946,
+          "iteration": 2280,
+          "start_iter": 1640,
+          "end_iter_exclusive": 2280,
+          "wall_s": 10.969349971972406,
+          "real_control_steps": 81920,
+          "counts": {
+            "physical_env_step": 640,
+            "real_control_steps": 81920,
+            "scheduled_pairs": 8,
+            "logger_blocking": 32,
+            "replay_sample": 88,
+            "wm_updates": 8,
+            "wm_minibatches": 80,
+            "actor_bptt_updates": 8,
+            "actor_bptt_minibatches": 8,
+            "critic_minibatches": 160,
+            "WorldModelLearner_graph_replays": 8,
+            "ActorCriticPolicyLearner_graph_replays": 8
+          },
+          "phase_host_seconds": {
+            "physical_env_step": 6.191899672616273,
+            "collection": 7.362579363631085,
+            "logger_blocking": 0.19007448287447914,
+            "replay_sample": 0.032656155235599726,
+            "wm": 1.488075892033521,
+            "actor_bptt": 1.9181643120246008
+          },
+          "device_free_bytes": 5348851712,
+          "torch_allocated_bytes": 571737088,
+          "torch_reserved_bytes": 10101981184,
+          "torch_peak_allocated_bytes": 8586854400,
+          "torch_peak_reserved_bytes": 10101981184
+        }
+      ],
+      "total_wall_s": 77.6,
+      "control_steps": 291968,
+      "counts": {
+        "motion_asset_load": 1,
+        "assets_and_env": 1,
+        "replay_allocation": 1,
+        "runner_reset_replay_wm": 1,
+        "policy_construction": 1,
+        "wandb_init": 1,
+        "physical_env_step": 2281,
+        "real_control_steps": 291968,
+        "scheduled_pairs": 29,
+        "logger_blocking": 115,
+        "replay_sample": 308,
+        "wm_updates": 28,
+        "wm_minibatches": 280,
+        "critic_eager": 4,
+        "actor_bptt_updates": 28,
+        "actor_bptt_minibatches": 28,
+        "critic_minibatches": 560,
+        "WorldModelLearner_graph_replays": 25,
+        "ActorCriticPolicyLearner_graph_replays": 25,
+        "checkpoint_upload_wait": 1,
+        "checkpoint_uploader_shutdown": 1,
+        "cleanup": 1
+      },
+      "outside_seconds": 55.65374199000652,
+      "outside_steps": 128128,
+      "save_cost_seconds": [
+        0.04802297201240435,
+        0.48509954003384337
+      ],
+      "training_seconds": [
+        1410.115085903462,
+        1414.9817237935363
+      ],
+      "phases_s": {
+        "motion_asset_load": 1.8015914810239337,
+        "assets_and_env": 10.198191181989387,
+        "replay_allocation": 0.0005668950034305453,
+        "runner_reset_replay_wm": 0.4131247409968637,
+        "policy_construction": 0.03525680297752842,
+        "wandb_init": 0.3714270439813845,
+        "physical_env_step": 28.121532669349108,
+        "collection": 34.06077582517173,
+        "logger_blocking": 0.6825199548038654,
+        "checkpoint_serialization": 0.5094725780072622,
+        "local_archive_copy": 0.02330710901878774,
+        "replay_sample": 0.11986937571782619,
+        "wm": 7.107660434849095,
+        "critic_eager": 0.13555712497327477,
+        "actor_bptt": 16.94125237100525,
+        "checkpoint_upload_wait": 0.00034282502019777894,
+        "checkpoint_uploader_shutdown": 0.9520476720063016,
+        "cleanup": 0.002514919964596629
+      },
+      "min_free_mib": 5101,
+      "device_peak_mib": 10835,
+      "formal_true_steps": 10240128,
+      "formal_save_interval": 8000,
+      "formal_max_iterations": 80001
+    },
+    {
+      "envs": 256,
+      "outcome": "complete",
+      "windows": [
+        {
+          "event": "steady_window",
+          "utc": "2026-12-10T02:38:13.485974+00:00",
+          "elapsed_s": 59.87179418996675,
+          "iteration": 1320,
+          "start_iter": 1000,
+          "end_iter_exclusive": 1320,
+          "wall_s": 7.327139734989032,
+          "real_control_steps": 81920,
+          "counts": {
+            "physical_env_step": 320,
+            "real_control_steps": 81920,
+            "scheduled_pairs": 8,
+            "logger_blocking": 16,
+            "replay_sample": 88,
+            "wm_updates": 8,
+            "wm_minibatches": 80,
+            "actor_bptt_updates": 8,
+            "actor_bptt_minibatches": 8,
+            "critic_minibatches": 160,
+            "WorldModelLearner_graph_replays": 8,
+            "ActorCriticPolicyLearner_graph_replays": 8
+          },
+          "phase_host_seconds": {
+            "physical_env_step": 3.218013965059072,
+            "collection": 3.81485811737366,
+            "logger_blocking": 0.09940796706359833,
+            "replay_sample": 0.03344735287828371,
+            "wm": 1.483921377977822,
+            "actor_bptt": 1.920470001990907
+          },
+          "device_free_bytes": 5216665600,
+          "torch_allocated_bytes": 656914432,
+          "torch_reserved_bytes": 10200547328,
+          "torch_peak_allocated_bytes": 8672076288,
+          "torch_peak_reserved_bytes": 10200547328
+        },
+        {
+          "event": "steady_window",
+          "utc": "2026-12-10T02:38:20.808098+00:00",
+          "elapsed_s": 67.19391845399514,
+          "iteration": 1640,
+          "start_iter": 1320,
+          "end_iter_exclusive": 1640,
+          "wall_s": 7.322134859045036,
+          "real_control_steps": 81920,
+          "counts": {
+            "physical_env_step": 320,
+            "real_control_steps": 81920,
+            "scheduled_pairs": 8,
+            "logger_blocking": 16,
+            "replay_sample": 88,
+            "wm_updates": 8,
+            "wm_minibatches": 80,
+            "actor_bptt_updates": 8,
+            "actor_bptt_minibatches": 8,
+            "critic_minibatches": 160,
+            "WorldModelLearner_graph_replays": 8,
+            "ActorCriticPolicyLearner_graph_replays": 8
+          },
+          "phase_host_seconds": {
+            "physical_env_step": 3.2115859081968665,
+            "collection": 3.8093036005157046,
+            "logger_blocking": 0.09966070100199431,
+            "replay_sample": 0.03240243351319805,
+            "wm": 1.4824266520445235,
+            "actor_bptt": 1.9219545600935817
+          },
+          "device_free_bytes": 5216665600,
+          "torch_allocated_bytes": 656914432,
+          "torch_reserved_bytes": 10200547328,
+          "torch_peak_allocated_bytes": 8672076288,
+          "torch_peak_reserved_bytes": 10200547328
+        }
+      ],
+      "total_wall_s": 71.49,
+      "control_steps": 420096,
+      "counts": {
+        "motion_asset_load": 1,
+        "assets_and_env": 1,
+        "replay_allocation": 1,
+        "runner_reset_replay_wm": 1,
+        "policy_construction": 1,
+        "wandb_init": 1,
+        "physical_env_step": 1641,
+        "real_control_steps": 420096,
+        "scheduled_pairs": 42,
+        "logger_blocking": 83,
+        "replay_sample": 451,
+        "wm_updates": 41,
+        "wm_minibatches": 410,
+        "critic_eager": 4,
+        "actor_bptt_updates": 41,
+        "actor_bptt_minibatches": 41,
+        "critic_minibatches": 820,
+        "WorldModelLearner_graph_replays": 38,
+        "ActorCriticPolicyLearner_graph_replays": 38,
+        "checkpoint_upload_wait": 1,
+        "checkpoint_uploader_shutdown": 1,
+        "cleanup": 1
+      },
+      "outside_seconds": 56.84072540596593,
+      "outside_steps": 256256,
+      "save_cost_seconds": [
+        0.05349427106557414,
+        0.5959967669914477
+      ],
+      "training_seconds": [
+        949.7073597916699,
+        955.1998515106773
+      ],
+      "phases_s": {
+        "motion_asset_load": 0.16759645601268858,
+        "assets_and_env": 5.631638705031946,
+        "replay_allocation": 0.0005841230158694088,
+        "runner_reset_replay_wm": 0.3912845200393349,
+        "policy_construction": 0.033225679013412446,
+        "wandb_init": 0.4528308060253039,
+        "physical_env_step": 22.50475726602599,
+        "collection": 27.39335885719629,
+        "logger_blocking": 0.5077066960511729,
+        "checkpoint_serialization": 0.6257734499522485,
+        "local_archive_copy": 0.023397942073643208,
+        "replay_sample": 0.17366403253981844,
+        "wm": 9.512735114840325,
+        "critic_eager": 0.13561826897785068,
+        "actor_bptt": 19.870414284872822,
+        "checkpoint_upload_wait": 0.00031964603113010526,
+        "checkpoint_uploader_shutdown": 0.52724547899561,
+        "cleanup": 0.0028124520322307944
+      },
+      "min_free_mib": 4975,
+      "device_peak_mib": 10961,
+      "formal_true_steps": 10240256,
+      "formal_save_interval": 4000,
+      "formal_max_iterations": 40001
+    },
+    {
+      "envs": 64,
+      "outcome": "complete",
+      "windows": [
+        {
+          "event": "steady_window",
+          "utc": "2026-12-10T02:35:28.512101+00:00",
+          "elapsed_s": 186.5210892870091,
+          "iteration": 2280,
+          "start_iter": 1000,
+          "end_iter_exclusive": 2280,
+          "wall_s": 18.018057308974676,
+          "real_control_steps": 81920,
+          "counts": {
+            "physical_env_step": 1280,
+            "real_control_steps": 81920,
+            "scheduled_pairs": 8,
+            "logger_blocking": 64,
+            "replay_sample": 88,
+            "wm_updates": 8,
+            "wm_minibatches": 80,
+            "actor_bptt_updates": 8,
+            "actor_bptt_minibatches": 8,
+            "critic_minibatches": 160,
+            "WorldModelLearner_graph_replays": 8,
+            "ActorCriticPolicyLearner_graph_replays": 8
+          },
+          "phase_host_seconds": {
+            "physical_env_step": 11.921577207685914,
+            "collection": 14.272800648061093,
+            "logger_blocking": 0.33384207607014105,
+            "replay_sample": 0.032146441808436066,
+            "wm": 1.4828769250307232,
+            "actor_bptt": 1.9161810439545661
+          },
+          "device_free_bytes": 5431689216,
+          "torch_allocated_bytes": 502557184,
+          "torch_reserved_bytes": 10020192256,
+          "torch_peak_allocated_bytes": 8520976384,
+          "torch_peak_reserved_bytes": 10020192256
+        },
+        {
+          "event": "steady_window",
+          "utc": "2026-12-10T02:35:46.625009+00:00",
+          "elapsed_s": 204.63399733701954,
+          "iteration": 3560,
+          "start_iter": 2280,
+          "end_iter_exclusive": 3560,
+          "wall_s": 18.112909021030646,
+          "real_control_steps": 81920,
+          "counts": {
+            "physical_env_step": 1280,
+            "real_control_steps": 81920,
+            "scheduled_pairs": 8,
+            "logger_blocking": 64,
+            "replay_sample": 88,
+            "wm_updates": 8,
+            "wm_minibatches": 80,
+            "actor_bptt_updates": 8,
+            "actor_bptt_minibatches": 8,
+            "critic_minibatches": 160,
+            "WorldModelLearner_graph_replays": 8,
+            "ActorCriticPolicyLearner_graph_replays": 8
+          },
+          "phase_host_seconds": {
+            "physical_env_step": 11.973837718716823,
+            "collection": 14.362957325123716,
+            "logger_blocking": 0.3327624960220419,
+            "replay_sample": 0.0327467160532251,
+            "wm": 1.484382956114132,
+            "actor_bptt": 1.9193079059477895
+          },
+          "device_free_bytes": 5429395456,
+          "torch_allocated_bytes": 502569472,
+          "torch_reserved_bytes": 10020192256,
+          "torch_peak_allocated_bytes": 8520976384,
+          "torch_peak_reserved_bytes": 10020192256
+        }
+      ],
+      "total_wall_s": 209.27,
+      "control_steps": 227904,
+      "counts": {
+        "motion_asset_load": 1,
+        "assets_and_env": 1,
+        "replay_allocation": 1,
+        "runner_reset_replay_wm": 1,
+        "policy_construction": 1,
+        "wandb_init": 1,
+        "physical_env_step": 3561,
+        "real_control_steps": 227904,
+        "scheduled_pairs": 23,
+        "logger_blocking": 179,
+        "replay_sample": 242,
+        "wm_updates": 22,
+        "wm_minibatches": 220,
+        "critic_eager": 4,
+        "actor_bptt_updates": 22,
+        "actor_bptt_minibatches": 22,
+        "critic_minibatches": 440,
+        "WorldModelLearner_graph_replays": 19,
+        "ActorCriticPolicyLearner_graph_replays": 19,
+        "checkpoint_upload_wait": 1,
+        "checkpoint_uploader_shutdown": 1,
+        "cleanup": 1
+      },
+      "outside_seconds": 173.1390336699947,
+      "outside_steps": 64064,
+      "save_cost_seconds": [
+        0.0472819430870004,
+        0.3893159120925702
+      ],
+      "training_seconds": [
+        2411.7451275069757,
+        2426.6057943349783
+      ],
+      "phases_s": {
+        "motion_asset_load": 0.10377561597852036,
+        "assets_and_env": 14.939683619013522,
+        "replay_allocation": 0.0005476549849845469,
+        "runner_reset_replay_wm": 0.40273141203215346,
+        "policy_construction": 0.033628007979132235,
+        "wandb_init": 1.8865595079842024,
+        "physical_env_step": 39.351799288298935,
+        "collection": 47.75589889328694,
+        "logger_blocking": 0.9285922261187807,
+        "checkpoint_serialization": 0.41339288611197844,
+        "local_archive_copy": 0.0228049720171839,
+        "replay_sample": 0.16346321295714006,
+        "wm": 6.598328865191434,
+        "critic_eager": 0.12167779501760378,
+        "actor_bptt": 128.0572034008801,
+        "checkpoint_upload_wait": 0.00039999705040827394,
+        "checkpoint_uploader_shutdown": 0.9320991020067595,
+        "cleanup": 0.0038143740384839475
+      },
+      "min_free_mib": 5178,
+      "device_peak_mib": 10758,
+      "formal_true_steps": 10240064,
+      "formal_save_interval": 16000,
+      "formal_max_iterations": 160001
+    }
+  ],
+  "selected_envs": 256,
+  "selected_checkpoint": "step-001640",
+  "formal_training_two_window_extrapolation_seconds": [
+    949.7073597916699,
+    955.1998515106773
+  ],
+  "formal_training_planning_seconds": [
+    949.7073597916699,
+    1193.9998143883465
+  ],
+  "postprocessing_and_sync_seconds": [
+    1860,
+    3780
+  ],
+  "cpu_eval_wall_s": 16.38,
+  "cpu_eval_actual_steps": 1840,
+  "cpu_eval_seconds_per_step": 0.005887060004296591,
+  "cpu_eval_status": {
+    "task": "SuperMimic-GenCoord-G1",
+    "checkpoint": "runs/r0-4080-eta-256/checkpoints/step-001640/actor.pt",
+    "actor_sha256": "03ee9caeb84bf7d97ee9d6b0e5be086c629a25f427e16f228ceb4da6b2933b31",
+    "runner_config_sha256": "7277f70a10bca178c1019b05448aa4d4bfaf9e383c5fcb85cb5a50ed56e94b0d",
+    "actor_obs": "rep_state",
+    "history_length": 1,
+    "clips_evaluated": 40,
+    "clips_expected": 40,
+    "completed": 0,
+    "failed": 40,
+    "mean_clip_normalized_return": 0.0018797935463404163,
+    "total_control_steps": 1840,
+    "reference_control_steps": 441140,
+    "max_step_reward": 0.1,
+    "physics_dt": 0.005,
+    "control_dt": 0.02,
+    "foot_tangential_friction": 1.0,
+    "asset_load_seconds": 0.7345180480042472,
+    "checkpoint_load_seconds": 0.0661157330032438,
+    "rollout_seconds": 10.832190407905728,
+    "device": "cpu",
+    "seed": 0,
+    "wall_seconds": 11.755536105018109
+  },
+  "sequential_eval_scenarios": {
+    "pilot": {
+      "actual_steps_per_eval": 1840,
+      "eval_each_seconds": [
+        16.38,
+        16.38
+      ],
+      "eval_total_seconds": [
+        163.79999999999998,
+        163.79999999999998
+      ],
+      "project_remaining_seconds": [
+        2973.50735979167,
+        5137.799814388347
+      ]
+    },
+    "10%": {
+      "actual_steps_per_eval": 44114.0,
+      "eval_each_seconds": [
+        265.2495746216341,
+        327.4669682770426
+      ],
+      "eval_total_seconds": [
+        2652.495746216341,
+        3274.6696827704263
+      ],
+      "project_remaining_seconds": [
+        5462.203106008011,
+        8248.669497158773
+      ]
+    },
+    "25%": {
+      "actual_steps_per_eval": 110285.0,
+      "eval_each_seconds": [
+        654.8022221659438,
+        814.4077777074298
+      ],
+      "eval_total_seconds": [
+        6548.022221659438,
+        8144.077777074298
+      ],
+      "project_remaining_seconds": [
+        9357.729581451109,
+        13118.077591462645
+      ]
+    },
+    "50%": {
+      "actual_steps_per_eval": 220570.0,
+      "eval_each_seconds": [
+        1304.0566347397935,
+        1625.9757934247418
+      ],
+      "eval_total_seconds": [
+        13040.566347397935,
+        16259.757934247418
+      ],
+      "project_remaining_seconds": [
+        15850.273707189604,
+        21233.757748635766
+      ]
+    },
+    "100%": {
+      "actual_steps_per_eval": 441140,
+      "eval_each_seconds": [
+        2602.5654598874926,
+        3249.1118248593657
+      ],
+      "eval_total_seconds": [
+        26025.654598874928,
+        32491.11824859366
+      ],
+      "project_remaining_seconds": [
+        28835.3619586666,
+        37465.11806298201
+      ]
+    }
+  },
+  "feasible_average_eval_coverage": {
+    "3": {
+      "steps_per_eval": [
+        78784.35159796807,
+        134783.9930032354
+      ],
+      "reference_fraction": [
+        0.17859262727924938,
+        0.30553564175371856
+      ]
+    },
+    "4": {
+      "steps_per_eval": [
+        127705.20509526673,
+        195935.05987485874
+      ],
+      "reference_fraction": [
+        0.2894890626451166,
+        0.4441561859610526
+      ]
+    }
+  },
+  "steps_lower_bound_for_macro_return_0_82": 347502,
+  "extra_1_024m_gpu_seconds": [
+    91.58018000912853,
+    92.18524345435435
+  ]
+}

@@ -1,0 +1,2 @@
+checkpoint,actor_sha256,clip,motion_sha256,seed,expected_control_steps,actual_control_steps,last_scored_reference_frame,outcome,failure_step,failure_reason,cumulative_reward,max_cumulative_reward,normalized_return,rollout_seconds
+r0-smoke/checkpoints/step-000000/actor.pt,054d432c230c8169aebf125f76b504844ad4d86dc5d64a97eea3617faddff1ab,two-frame-run1_subject5,ce07be71fa71839240592c018e156cd241ea8e582432c3d828773b71e35c03d5,0,2,2,1,complete,,,0.13565275818109512,0.2,0.6782637909054756,0.02915622099681059

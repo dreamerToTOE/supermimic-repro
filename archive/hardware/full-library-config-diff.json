@@ -1,0 +1,92 @@
+{
+  "r0-4080-eta-128": {
+    "env_cfg.scene.num_envs": [
+      8,
+      128
+    ],
+    "env_cfg.scene.terrain.num_envs": [
+      8,
+      128
+    ],
+    "env_cfg.commands.motion.motion_file": [
+      "data/npz/run1_subject5.npz",
+      "data/npz/*.npz"
+    ],
+    "runner_cfg.run_name": [
+      "r0-smoke-8",
+      "r0-4080-eta-128"
+    ],
+    "runner_cfg.log_interval": [
+      10,
+      20
+    ],
+    "runner_cfg.save_interval": [
+      1280,
+      2280
+    ],
+    "runner_cfg.max_iterations": [
+      6401,
+      2281
+    ]
+  },
+  "r0-4080-eta-256": {
+    "env_cfg.scene.num_envs": [
+      8,
+      256
+    ],
+    "env_cfg.scene.terrain.num_envs": [
+      8,
+      256
+    ],
+    "env_cfg.commands.motion.motion_file": [
+      "data/npz/run1_subject5.npz",
+      "data/npz/*.npz"
+    ],
+    "runner_cfg.run_name": [
+      "r0-smoke-8",
+      "r0-4080-eta-256"
+    ],
+    "runner_cfg.log_interval": [
+      10,
+      20
+    ],
+    "runner_cfg.save_interval": [
+      1280,
+      1640
+    ],
+    "runner_cfg.max_iterations": [
+      6401,
+      1641
+    ]
+  },
+  "r0-4080-eta-64": {
+    "env_cfg.scene.num_envs": [
+      8,
+      64
+    ],
+    "env_cfg.scene.terrain.num_envs": [
+      8,
+      64
+    ],
+    "env_cfg.commands.motion.motion_file": [
+      "data/npz/run1_subject5.npz",
+      "data/npz/*.npz"
+    ],
+    "runner_cfg.run_name": [
+      "r0-smoke-8",
+      "r0-4080-eta-64"
+    ],
+    "runner_cfg.log_interval": [
+      10,
+      20
+    ],
+    "runner_cfg.save_interval": [
+      1280,
+      3560
+    ],
+    "runner_cfg.max_iterations": [
+      6401,
+      3561
+    ]
+  }
+}

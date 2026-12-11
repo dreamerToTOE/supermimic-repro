@@ -1,0 +1,7 @@
+Selected traceback frames and first exception.
+  File "upstream/supermimic/src/supermimic/learners/policy_learner.py", line 88, in update
+  File "upstream/supermimic/src/supermimic/learners/learner_utils.py", line 124, in __call__
+  File "upstream/supermimic/src/supermimic/learners/policy_learner.py", line 93, in _update_from
+  File "upstream/supermimic/src/supermimic/learners/policy_learner.py", line 108, in _train_batch
+  File "upstream/supermimic/src/supermimic/envs/world_model_env.py", line 84, in step
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 10.00 MiB. GPU 0 has a total capacity of 7.63 GiB of which 41.12 MiB is free. Including non-PyTorch memory, this process has 6.27 GiB memory in use. Of the allocated memory 5.86 GiB is allocated by PyTorch, and 138.97 MiB is reserved by PyTorch but unallocated.

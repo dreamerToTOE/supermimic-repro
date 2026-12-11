@@ -1,0 +1,276 @@
+{
+  "configuration_diff": {
+    "run_name": {
+      "baseline": "r0-4080-formal-256",
+      "budget": "r0-4080-budget-256"
+    },
+    "max_iterations": {
+      "baseline": 40001,
+      "budget": 160001
+    },
+    "save_interval": {
+      "baseline": 4000,
+      "budget": 40000
+    }
+  },
+  "counts": {
+    "motion_asset_load": 1,
+    "assets_and_env": 1,
+    "replay_allocation": 1,
+    "runner_reset_replay_wm": 1,
+    "policy_construction": 1,
+    "wandb_init": 1,
+    "physical_env_step": 160001,
+    "real_control_steps": 40960256,
+    "scheduled_pairs": 4001,
+    "logger_blocking": 8001,
+    "replay_sample": 44000,
+    "wm_updates": 4000,
+    "wm_minibatches": 40000,
+    "critic_eager": 4,
+    "actor_bptt_updates": 4000,
+    "actor_bptt_minibatches": 4000,
+    "critic_minibatches": 80000,
+    "WorldModelLearner_graph_replays": 3997,
+    "ActorCriticPolicyLearner_graph_replays": 3997,
+    "checkpoint_upload_wait": 4,
+    "checkpoint_uploader_shutdown": 1,
+    "cleanup": 1
+  },
+  "captures": [
+    {
+      "event": "capture_and_first_replay_complete",
+      "utc": "2026-12-10T09:01:19.680510+00:00",
+      "elapsed_s": 75.66401525802212,
+      "iteration": 160,
+      "learner": "WorldModelLearner",
+      "device_free_bytes": 13993312256,
+      "torch_allocated_bytes": 770836992,
+      "torch_reserved_bytes": 1593835520,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 9831448576
+    },
+    {
+      "event": "capture_and_first_replay_complete",
+      "utc": "2026-12-10T09:01:20.111278+00:00",
+      "elapsed_s": 76.09478206699714,
+      "iteration": 160,
+      "learner": "ActorCriticPolicyLearner",
+      "device_free_bytes": 5504040960,
+      "torch_allocated_bytes": 686666240,
+      "torch_reserved_bytes": 9969860608,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 9969860608
+    }
+  ],
+  "checkpoint_events": [
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T09:00:55.941118+00:00",
+      "elapsed_s": 51.924619344994426,
+      "iteration": 0,
+      "path": "runs/r0-4080-budget-256/checkpoints/step-000000",
+      "wall_s": 0.011422849958762527,
+      "device_free_bytes": 15266152448,
+      "torch_allocated_bytes": 373292032,
+      "torch_reserved_bytes": 411041792,
+      "torch_peak_allocated_bytes": 379145728,
+      "torch_peak_reserved_bytes": 411041792
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T09:16:05.371827+00:00",
+      "elapsed_s": 961.3553284489899,
+      "iteration": 40000,
+      "path": "runs/r0-4080-budget-256/checkpoints/step-040000",
+      "wall_s": 0.09162026300327852,
+      "device_free_bytes": 5306974208,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10166992896,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10166992896
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T09:30:34.229614+00:00",
+      "elapsed_s": 1830.2131148449844,
+      "iteration": 80000,
+      "path": "runs/r0-4080-budget-256/checkpoints/step-080000",
+      "wall_s": 0.011462750029750168,
+      "device_free_bytes": 5308284928,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10166992896,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10166992896
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T09:44:58.473029+00:00",
+      "elapsed_s": 2694.4565293319756,
+      "iteration": 120000,
+      "path": "runs/r0-4080-budget-256/checkpoints/step-120000",
+      "wall_s": 0.011425778968259692,
+      "device_free_bytes": 5306974208,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10166992896,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10166992896
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T09:59:47.377713+00:00",
+      "elapsed_s": 3583.3612133120187,
+      "iteration": 160000,
+      "path": "runs/r0-4080-budget-256/checkpoints/step-160000",
+      "wall_s": 0.011532334028743207,
+      "device_free_bytes": 5325193216,
+      "torch_allocated_bytes": 683592704,
+      "torch_reserved_bytes": 10166992896,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10166992896
+    }
+  ],
+  "checkpoint_sha256": {
+    "checkpoints/step-000000/actor.pt": "420e753d5046c6af5581877988f1ca67ce55148b040155fe1c0bb9287a0cf8f5",
+    "checkpoints/step-000000/critic.pt": "86cd21e465c46d85f8d1f06ce8e37d1e43c34de6d67105117d5518601134be8f",
+    "checkpoints/step-000000/effective-config.json": "9867883212fdbaa6b67f532b1b463462d1ff49f78c73bd4a9c5bfb17be21332d",
+    "checkpoints/step-000000/world_model.pt": "4b08059a42414ca0fd773ec1428bdc1d8eb9527c393341855978adc421a00961",
+    "checkpoints/step-040000/actor.pt": "ae317df5074cda7062da1f3271b8f86eb966366fdb1b8cc1264cdf95093e3a1d",
+    "checkpoints/step-040000/critic.pt": "f160e016715de0433272e93df09634e1e7a4455765d5774990f1b26ac0a32e56",
+    "checkpoints/step-040000/effective-config.json": "9867883212fdbaa6b67f532b1b463462d1ff49f78c73bd4a9c5bfb17be21332d",
+    "checkpoints/step-040000/world_model.pt": "2755a15fb359c254f678ade0d6c1d086128869b3d839313e1e5e74d2b9bd93a3",
+    "checkpoints/step-080000/actor.pt": "1974c7e61b047c6026809035870ddbec73cba49cfe474b6276e7c8216c144e99",
+    "checkpoints/step-080000/critic.pt": "cce77a05825471835521eb2dea6f411c30b0c179eb95355e04011dba24e0ffc0",
+    "checkpoints/step-080000/effective-config.json": "9867883212fdbaa6b67f532b1b463462d1ff49f78c73bd4a9c5bfb17be21332d",
+    "checkpoints/step-080000/world_model.pt": "8c48574ffd9d8017e58b6e7dc4ca92b3b2358e68c596464cb7b07bd269e2f4c8",
+    "checkpoints/step-120000/actor.pt": "03fd9e7a0c52c7b736297172fd9e045703b9ba58e70c39cc688d2db74dcca70e",
+    "checkpoints/step-120000/critic.pt": "8c91bc813b87c28929402fbb370ac2029feee0e51c52d985b379c477cbf622ab",
+    "checkpoints/step-120000/effective-config.json": "9867883212fdbaa6b67f532b1b463462d1ff49f78c73bd4a9c5bfb17be21332d",
+    "checkpoints/step-120000/world_model.pt": "66d594988e82b19ecbd20fe56e475f3972b43d63af68f59f7a97d53cc76efee3",
+    "checkpoints/step-160000/actor.pt": "c1c7c35616253b37fe583ec64b006b5d7332f059a32cf5028d44dcb17a35c9e7",
+    "checkpoints/step-160000/critic.pt": "547b9daa3b5d3095bbb29393c1aac49900379f8c12b8dea7faaf4644537f42ca",
+    "checkpoints/step-160000/effective-config.json": "9867883212fdbaa6b67f532b1b463462d1ff49f78c73bd4a9c5bfb17be21332d",
+    "checkpoints/step-160000/world_model.pt": "b6ebcca87f10b872dc3c750f9603b51303450cb775c4b7b7f168e54e5b505a5a"
+  },
+  "learners": {
+    "wm": {
+      "updates": 4000,
+      "first": {
+        "event": "wm_end",
+        "utc": "2026-12-10T09:01:02.407141+00:00",
+        "elapsed_s": 58.390644780010916,
+        "iteration": 40,
+        "wall_s": 2.8413909189985134,
+        "metrics": {
+          "Loss/state": 3.9592971801757812,
+          "Loss/root_pos": 0.0033886556047946215,
+          "Loss/root_ori": 0.0032516014762222767,
+          "Loss/joint_pos": 0.029131228104233742,
+          "Loss/joint_vel": 6.068591117858887
+        },
+        "device_free_bytes": 14360313856,
+        "torch_allocated_bytes": 532929536,
+        "torch_reserved_bytes": 1277165568,
+        "torch_peak_allocated_bytes": 1013969408,
+        "torch_peak_reserved_bytes": 1277165568
+      },
+      "last": {
+        "event": "wm_end",
+        "utc": "2026-12-10T09:59:46.376221+00:00",
+        "elapsed_s": 3582.359722601017,
+        "iteration": 160000,
+        "wall_s": 0.18514986900845543,
+        "metrics": {
+          "Loss/state": 0.016572920605540276,
+          "Loss/root_pos": 3.0198650620150147e-06,
+          "Loss/root_ori": 1.768516631273087e-05,
+          "Loss/joint_pos": 0.00011119742703158408,
+          "Loss/joint_vel": 0.11869584769010544
+        },
+        "device_free_bytes": 5325193216,
+        "torch_allocated_bytes": 683625472,
+        "torch_reserved_bytes": 10166992896,
+        "torch_peak_allocated_bytes": 8696997376,
+        "torch_peak_reserved_bytes": 10166992896
+      },
+      "warmed_median_seconds": 0.18529882447910495
+    },
+    "actor_bptt": {
+      "updates": 4000,
+      "first": {
+        "event": "actor_bptt_end",
+        "utc": "2026-12-10T09:01:16.937110+00:00",
+        "elapsed_s": 72.92061324999668,
+        "iteration": 40,
+        "wall_s": 14.50447870901553,
+        "metrics": {
+          "Policy/reward": -0.7765176892280579,
+          "Policy/grad_norm": 13.191632270812988,
+          "Policy/value_function": 0.4405207335948944,
+          "Policy/bc_loss": 0.0
+        },
+        "device_free_bytes": 5843779584,
+        "torch_allocated_bytes": 683688960,
+        "torch_reserved_bytes": 9789505536,
+        "torch_peak_allocated_bytes": 8624392192,
+        "torch_peak_reserved_bytes": 9789505536
+      },
+      "last": {
+        "event": "actor_bptt_end",
+        "utc": "2026-12-10T09:59:46.616573+00:00",
+        "elapsed_s": 3582.600074247981,
+        "iteration": 160000,
+        "wall_s": 0.23998518695589155,
+        "metrics": {
+          "Policy/reward": 12.475324630737305,
+          "Policy/grad_norm": 2.595139980316162,
+          "Policy/value_function": 0.008603870868682861,
+          "Policy/bc_loss": 0.0
+        },
+        "device_free_bytes": 5325193216,
+        "torch_allocated_bytes": 683625472,
+        "torch_reserved_bytes": 10166992896,
+        "torch_peak_allocated_bytes": 8696997376,
+        "torch_peak_reserved_bytes": 10166992896
+      },
+      "warmed_median_seconds": 0.23997533999499865
+    }
+  },
+  "wall_seconds": 3589.18,
+  "phase_host_seconds": {
+    "motion_asset_load": 0.11440164700616151,
+    "assets_and_env": 19.67948545899708,
+    "replay_allocation": 0.0005877569783478975,
+    "runner_reset_replay_wm": 0.41842681798152626,
+    "policy_construction": 0.033924749004654586,
+    "wandb_init": 2.7414295169874094,
+    "physical_env_step": 1465.4093880789587,
+    "collection": 1755.0813764777267,
+    "logger_blocking": 29.23759162647184,
+    "checkpoint_serialization": 2.586502929101698,
+    "local_archive_copy": 0.13746397598879412,
+    "replay_sample": 15.996105524769519,
+    "wm": 751.5167100001709,
+    "critic_eager": 0.23591859196312726,
+    "actor_bptt": 974.4773608676041,
+    "checkpoint_upload_wait": 0.0013013260322622955,
+    "checkpoint_uploader_shutdown": 0.6109375559608452,
+    "cleanup": 0.0030170739628374577
+  },
+  "torch_peak_allocated_gib": 8.09970998764038,
+  "torch_peak_reserved_gib": 9.46875,
+  "gpu": {
+    "initial_device_free_mib": 15351,
+    "sampled_device_peak_mib": 11121,
+    "sampled_process_peak_mib": 10284,
+    "sampled_device_min_free_mib": 4816,
+    "sampled_process_span_seconds": 3560.146,
+    "mean_gpu_utilization_pct": 74.61046676096181,
+    "temperature_peak_c": 59
+  },
+  "visible_warning_counts": {
+    "broadphase overflow": 0,
+    "linesearch iterations limit reached": 336538,
+    "solver iterations limit reached": 15509
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "configuration_differences_vs_256_short_test": {
+    "runner_cfg.run_name": [
+      "r0-4080-eta-256",
+      "r0-4080-formal-256"
+    ],
+    "runner_cfg.save_interval": [
+      1640,
+      4000
+    ],
+    "runner_cfg.max_iterations": [
+      1641,
+      40001
+    ]
+  },
+  "counts": {
+    "motion_asset_load": 1,
+    "assets_and_env": 1,
+    "replay_allocation": 1,
+    "runner_reset_replay_wm": 1,
+    "policy_construction": 1,
+    "wandb_init": 1,
+    "physical_env_step": 40001,
+    "real_control_steps": 10240256,
+    "scheduled_pairs": 1001,
+    "logger_blocking": 2001,
+    "replay_sample": 11000,
+    "wm_updates": 1000,
+    "wm_minibatches": 10000,
+    "critic_eager": 4,
+    "actor_bptt_updates": 1000,
+    "actor_bptt_minibatches": 1000,
+    "critic_minibatches": 20000,
+    "WorldModelLearner_graph_replays": 997,
+    "ActorCriticPolicyLearner_graph_replays": 997,
+    "checkpoint_upload_wait": 10,
+    "checkpoint_uploader_shutdown": 1,
+    "cleanup": 1
+  },
+  "training_launcher_wall_seconds": 947.58,
+  "python_elapsed_s": 944.9684931800002,
+  "phase_host_seconds": {
+    "motion_asset_load": 0.13168804097222164,
+    "assets_and_env": 6.3450776399695314,
+    "replay_allocation": 0.0006414719973690808,
+    "runner_reset_replay_wm": 0.43354987300699577,
+    "policy_construction": 0.034483542025554925,
+    "wandb_init": 1.4693272129516117,
+    "physical_env_step": 393.5676548240008,
+    "collection": 470.1307550907368,
+    "logger_blocking": 9.661570955824573,
+    "checkpoint_serialization": 6.28870676405495,
+    "local_archive_copy": 0.1274125258787535,
+    "replay_sample": 4.1424957709386945,
+    "wm": 188.43421738420147,
+    "critic_eager": 0.13687325397040695,
+    "actor_bptt": 251.1440076965373,
+    "checkpoint_upload_wait": 0.003497385128866881,
+    "checkpoint_uploader_shutdown": 0.6548453900031745,
+    "cleanup": 0.0030246819951571524
+  },
+  "checkpoint_archives": [
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:45:45.029235+00:00",
+      "elapsed_s": 21.022371746017598,
+      "iteration": 0,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-000000",
+      "wall_s": 0.011440692993346602,
+      "device_free_bytes": 15206711296,
+      "torch_allocated_bytes": 373292032,
+      "torch_reserved_bytes": 411041792,
+      "torch_peak_allocated_bytes": 379145728,
+      "torch_peak_reserved_bytes": 411041792
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:47:35.605758+00:00",
+      "elapsed_s": 131.59889520704746,
+      "iteration": 4000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-004000",
+      "wall_s": 0.011493503989186138,
+      "device_free_bytes": 5243535360,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:49:08.207391+00:00",
+      "elapsed_s": 224.20052854600362,
+      "iteration": 8000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-008000",
+      "wall_s": 0.011699752998538315,
+      "device_free_bytes": 5242355712,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:50:41.162616+00:00",
+      "elapsed_s": 317.15575367503334,
+      "iteration": 12000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-012000",
+      "wall_s": 0.011478097003418952,
+      "device_free_bytes": 5250744320,
+      "torch_allocated_bytes": 683592704,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:52:11.843961+00:00",
+      "elapsed_s": 407.83710067300126,
+      "iteration": 16000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-016000",
+      "wall_s": 0.011899119999725372,
+      "device_free_bytes": 5250482176,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:53:41.602416+00:00",
+      "elapsed_s": 497.59555427503074,
+      "iteration": 20000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-020000",
+      "wall_s": 0.011700639966875315,
+      "device_free_bytes": 5250744320,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:55:11.272142+00:00",
+      "elapsed_s": 587.2652794800233,
+      "iteration": 24000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-024000",
+      "wall_s": 0.011559603968635201,
+      "device_free_bytes": 5249433600,
+      "torch_allocated_bytes": 683592704,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:56:40.827179+00:00",
+      "elapsed_s": 676.8203160560224,
+      "iteration": 28000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-028000",
+      "wall_s": 0.011595359013881534,
+      "device_free_bytes": 5249105920,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:58:10.223430+00:00",
+      "elapsed_s": 766.2165679130121,
+      "iteration": 32000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-032000",
+      "wall_s": 0.011421782954130322,
+      "device_free_bytes": 5250154496,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T02:59:39.237304+00:00",
+      "elapsed_s": 855.230442206026,
+      "iteration": 36000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-036000",
+      "wall_s": 0.011467364965938032,
+      "device_free_bytes": 5250220032,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    },
+    {
+      "event": "checkpoint_archived",
+      "utc": "2026-12-10T03:01:08.316415+00:00",
+      "elapsed_s": 944.3095512280124,
+      "iteration": 40000,
+      "path": "runs/r0-4080-formal-256/checkpoints/step-040000",
+      "wall_s": 0.01165660802507773,
+      "device_free_bytes": 5242355712,
+      "torch_allocated_bytes": 683596800,
+      "torch_reserved_bytes": 10164895744,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10164895744
+    }
+  ],
+  "captures": [
+    {
+      "event": "capture_and_first_replay_complete",
+      "utc": "2026-12-10T02:46:06.217248+00:00",
+      "elapsed_s": 42.21038932300871,
+      "iteration": 160,
+      "learner": "WorldModelLearner",
+      "device_free_bytes": 13935312896,
+      "torch_allocated_bytes": 770836992,
+      "torch_reserved_bytes": 1593835520,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 9831448576
+    },
+    {
+      "event": "capture_and_first_replay_complete",
+      "utc": "2026-12-10T02:46:06.647909+00:00",
+      "elapsed_s": 42.64105027500773,
+      "iteration": 160,
+      "learner": "ActorCriticPolicyLearner",
+      "device_free_bytes": 5446041600,
+      "torch_allocated_bytes": 686666240,
+      "torch_reserved_bytes": 9969860608,
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 9969860608
+    }
+  ],
+  "learners": {
+    "wm": {
+      "updates": 1000,
+      "first": {
+        "event": "wm_end",
+        "utc": "2026-12-10T02:45:51.955280+00:00",
+        "elapsed_s": 27.94841966900276,
+        "iteration": 40,
+        "wall_s": 2.685812242969405,
+        "metrics": {
+          "Loss/state": 3.9498424530029297,
+          "Loss/root_pos": 0.003400394693017006,
+          "Loss/root_ori": 0.003229498630389571,
+          "Loss/joint_pos": 0.028982657939195633,
+          "Loss/joint_vel": 6.039425849914551
+        },
+        "device_free_bytes": 14302052352,
+        "torch_allocated_bytes": 532929536,
+        "torch_reserved_bytes": 1277165568,
+        "torch_peak_allocated_bytes": 1013969408,
+        "torch_peak_reserved_bytes": 1277165568
+      },
+      "last": {
+        "event": "wm_end",
+        "utc": "2026-12-10T03:01:07.384346+00:00",
+        "elapsed_s": 943.3774863310391,
+        "iteration": 40000,
+        "wall_s": 0.18535601603798568,
+        "metrics": {
+          "Loss/state": 0.02310849539935589,
+          "Loss/root_pos": 6.268860488489736e-06,
+          "Loss/root_ori": 2.4361570467590354e-05,
+          "Loss/joint_pos": 0.00016513622540514916,
+          "Loss/joint_vel": 0.1368439495563507
+        },
+        "device_free_bytes": 5241831424,
+        "torch_allocated_bytes": 683629568,
+        "torch_reserved_bytes": 10164895744,
+        "torch_peak_allocated_bytes": 8696997376,
+        "torch_peak_reserved_bytes": 10164895744
+      },
+      "median_call_s_after_capture": 0.1854620885278564
+    },
+    "actor_bptt": {
+      "updates": 1000,
+      "first": {
+        "event": "actor_bptt_end",
+        "utc": "2026-12-10T02:46:03.273924+00:00",
+        "elapsed_s": 39.26706328900764,
+        "iteration": 40,
+        "wall_s": 11.294107198016718,
+        "metrics": {
+          "Policy/reward": -0.7527250647544861,
+          "Policy/grad_norm": 12.930671691894531,
+          "Policy/value_function": 0.42542606592178345,
+          "Policy/bc_loss": 0.0
+        },
+        "device_free_bytes": 5785124864,
+        "torch_allocated_bytes": 683688960,
+        "torch_reserved_bytes": 9789505536,
+        "torch_peak_allocated_bytes": 8624392192,
+        "torch_peak_reserved_bytes": 9789505536
+      },
+      "last": {
+        "event": "actor_bptt_end",
+        "utc": "2026-12-10T03:01:07.624185+00:00",
+        "elapsed_s": 943.6173498770222,
+        "iteration": 40000,
+        "wall_s": 0.23941820504842326,
+        "metrics": {
+          "Policy/reward": 9.167927742004395,
+          "Policy/grad_norm": 2.4670703411102295,
+          "Policy/value_function": 0.013599804602563381,
+          "Policy/bc_loss": 0.0
+        },
+        "device_free_bytes": 5241831424,
+        "torch_allocated_bytes": 683629568,
+        "torch_reserved_bytes": 10164895744,
+        "torch_peak_allocated_bytes": 8696997376,
+        "torch_peak_reserved_bytes": 10164895744
+      },
+      "median_call_s_after_capture": 0.23982322550727986
+    }
+  },
+  "gpu": {
+    "first_sample_kst": "2026/12/10 11:45:23.942",
+    "last_sample_kst": "2026/12/10 12:01:11.153",
+    "first_training_process_sample_kst": "2026/12/10 11:45:32.946",
+    "last_training_process_sample_kst": "2026/12/10 12:01:11.411",
+    "observed_training_process_span_s": 938.465,
+    "sampled_device_peak_mib": 10940,
+    "sampled_min_free_mib": 4996,
+    "sampled_process_peak_mib": 10282,
+    "initial_device_free_mib": 15294,
+    "observed_active_mean_gpu_utilization_pct": 70.99680511182109,
+    "observed_active_median_gpu_utilization_pct": 64,
+    "temperature_peak_c": 57,
+    "power_peak_w": 185.02,
+    "thermal_slowdown_samples": 0,
+    "torch_peak_allocated_gib": 8.09970998764038,
+    "torch_peak_reserved_gib": 9.466796875
+  },
+  "training_warning_prefix_counts": {
+    "broadphase overflow": 0,
+    "linesearch iterations limit reached": 72020,
+    "solver iterations limit reached": 6754,
+    "collision contact buffer overflow": 0
+  }
+}

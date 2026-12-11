@@ -1,0 +1,12 @@
+[supermimic]
+origin	https://github.com/HybridRobotics/supermimic.git (fetch)
+origin	https://github.com/HybridRobotics/supermimic.git (push)
+5fb92297ab4fe3d86629d9f0c635334791bb0d5f
+## HEAD (no branch)
+3621f95eedb4328adbe1a2481e0cd5ef2e744bca61d31f6d285aa5e0e28de2f2  upstream/supermimic/uv.lock
+[mjlab_research]
+origin	https://github.com/HybridRobotics/mjlab_research.git (fetch)
+origin	https://github.com/HybridRobotics/mjlab_research.git (push)
+379c55e88b1dec73f93943e524a879b2ebbf45c5
+## HEAD (no branch)
+d8e5209f9218ea13e04f6b471cc28de055f86cd0e728b33f8c1afb963285e015  upstream/mjlab_research/uv.lock

@@ -1,0 +1,6 @@
+	User time (seconds): 102.00
+	System time (seconds): 3.87
+	Percent of CPU this job got: 111%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.58
+	Maximum resident set size (kbytes): 4013932
+	Exit status: 1

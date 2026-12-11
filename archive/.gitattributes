@@ -1,0 +1,3 @@
+# Preserve the byte checksums of archived evidence across Git checkouts.
+* -text
+*.csv whitespace=cr-at-eol

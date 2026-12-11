@@ -1,0 +1,9 @@
+[1 matching lines] linesearch iterations limit reached - please increase ls_iterations beyond 20
+[eval] 1/8 fallAndGetUp1_subject1 failed 421/8411 return=0.030326
+[eval] 2/8 fallAndGetUp1_subject4 failed 479/8411 return=0.035813
+[eval] 3/8 fallAndGetUp1_subject5 failed 439/8411 return=0.033195
+[eval] 4/8 fallAndGetUp2_subject2 failed 756/8196 return=0.058220
+[eval] 5/8 fallAndGetUp2_subject3 failed 775/8196 return=0.059387
+[eval] 6/8 fallAndGetUp3_subject1 failed 1823/5109 return=0.212667
+[eval] 7/8 jumps1_subject5 complete 12222/12222 return=0.604007
+[eval] 8/8 walk3_subject2 complete 12331/12331 return=0.728915

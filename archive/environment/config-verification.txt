@@ -1,0 +1,9 @@
+env.commands.motion.motion_file ["", "data/npz/run1_subject5.npz"]
+env.commands.motion.sampling_mode ["adaptive", "external"]
+env.scene.num_envs [1, 64]
+env.scene.terrain.num_envs [1, 64]
+env.seed [null, 0]
+runner.max_iterations [1000000, 1601]
+runner.run_name [null, "r0-smoke"]
+runner.save_interval [1000, 800]
+Verified. Terrain env count is propagated from scene by mjlab scene.py:268.

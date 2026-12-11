@@ -1,6 +1,6 @@
-# SuperMimic R0 官方复现
+# SuperMimic GenCoord G1 复现
 
-在 RTX 3070 上运行固定的 SuperMimic GenCoord G1 训练与独立评估。执行结果和交接事项见 [R0 报告](R0-report.md)。
+复现固定版本的 SuperMimic GenCoord G1，覆盖 RTX 3070 的显存边界和 RTX 4080 上的完整训练、独立 CPU 评估及碰撞容量对照。冻结 CPU 协议下，本地最高等权 Normalized Return 为 **0.797678**，40 条中 **37 条完整跟踪**，对应 seed 1 的 61,440,256 个真实控制步。论文 Fig. 4(a) 的 **0.82** 为参考，论文性能复现尚未验收。 [完整归档索引](archive/README.md) · [RTX 3070 阶段报告](R0-report.md) · [论文可比性](config-audit.md)
 
 ## 锁定环境
 

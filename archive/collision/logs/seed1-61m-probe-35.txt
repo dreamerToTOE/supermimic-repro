@@ -1,0 +1,6 @@
+[62 matching lines] broadphase overflow - candidate capacity 35; actual contact capacity 35
+[1 matching lines] linesearch iterations limit reached - please increase ls_iterations beyond 20
+[eval] 1/4 fallAndGetUp1_subject1 failed 3148/8411 return=0.290045
+[eval] 2/4 fallAndGetUp1_subject4 failed 814/8411 return=0.074754
+[eval] 3/4 fallAndGetUp1_subject5 complete 8411/8411 return=0.788894
+[eval] 4/4 fight1_subject3 failed 8038/12244 return=0.544982

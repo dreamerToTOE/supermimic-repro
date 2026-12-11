@@ -1,0 +1,1 @@
+SUPER_MIMIC_GPU=0 scripts/run-train.sh r0-full-64-assets --motion-file "$PWD/data/npz/*.npz" --num-envs 64 --runner.max-iterations 1 --runner.log-interval 10 --runner.save-interval 160

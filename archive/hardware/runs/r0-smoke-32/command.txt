@@ -1,0 +1,1 @@
+SUPER_MIMIC_GPU=0 scripts/run-train.sh r0-smoke-32 --motion-file "$PWD/data/npz/run1_subject5.npz" --num-envs 32 --runner.max-iterations 3201 --runner.save-interval 320

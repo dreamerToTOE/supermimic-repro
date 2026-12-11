@@ -1,0 +1,16 @@
+2026-12-11T09:26:47+09:00	probe	3	1.10	20	25852752
+2026-12-11T09:26:47+09:00	seed1-61m	probe started
+2026-12-11T09:26:47+09:00	seed0-40m	probe started
+2026-12-11T09:26:47+09:00	seed1-40m	probe started
+2026-12-11T09:28:58+09:00	seed1-61m	probe completed
+2026-12-11T09:29:20+09:00	seed1-40m	probe completed
+2026-12-11T09:29:54+09:00	seed0-40m	probe completed
+probe: verified 3 points; paired 0 full-library clips
+2026-12-11T09:29:54+09:00	full	3	2.91	20	25813064
+2026-12-11T09:29:54+09:00	seed1-40m	full started
+2026-12-11T09:29:54+09:00	seed1-61m	full started
+2026-12-11T09:29:54+09:00	seed0-40m	full started
+2026-12-11T10:13:27+09:00	seed1-40m	full completed
+2026-12-11T10:14:04+09:00	seed1-61m	full completed
+2026-12-11T10:15:36+09:00	seed0-40m	full completed
+full: verified 3 points; paired 120 full-library clips

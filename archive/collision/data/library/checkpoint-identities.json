@@ -1,0 +1,60 @@
+{
+  "data_manifest_sha256": "74eb49166d24907e831b35835cbf5e36c71d3ab0da96b8a98e4dadfae6b0b609",
+  "points": [
+    {
+      "id": "seed0-40m",
+      "run": "r0-4080-budget-256",
+      "step": 160000,
+      "training_seed": 0,
+      "control_steps": 40960256,
+      "actor_sha256": "c1c7c35616253b37fe583ec64b006b5d7332f059a32cf5028d44dcb17a35c9e7",
+      "runner_config_sha256": "9867883212fdbaa6b67f532b1b463462d1ff49f78c73bd4a9c5bfb17be21332d",
+      "probe_clips": [
+        "fallAndGetUp1_subject5",
+        "jumps1_subject2",
+        "jumps1_subject5"
+      ],
+      "native_csv_sha256": "d352ee937ba1a0f1a3eeadfec013e5957b410bcbadfe3299062a7c5781678293",
+      "native_summary_sha256": "cf5d4ea6a54a459db96d0ad710113af681eeac8242ed20918d1b9f158f3da9c3",
+      "native_log_sha256": "1dbf6858f860166cfd5179614684d1f91bca1049929995974dbf48053f2d625d",
+      "native_wall_sha256": "f2468104f306beee61a348ce25425d35b4632f35cc8e91405609f91bfc669bbf"
+    },
+    {
+      "id": "seed1-40m",
+      "run": "r0-4080-seed1-256-attempt4",
+      "step": 160000,
+      "training_seed": 1,
+      "control_steps": 40960256,
+      "actor_sha256": "f262808edc5d5fbf03048d9dd211990180104138e9aa341c34c2c019591919e1",
+      "runner_config_sha256": "2991f74529f82d91800663eec2a8a5dc58223c2a548512146d546d7e953fb878",
+      "probe_clips": [
+        "fallAndGetUp2_subject2",
+        "fight1_subject3",
+        "jumps1_subject5"
+      ],
+      "native_csv_sha256": "1fb652f9d634d72ce2f84c0d4d781204058fa390cbdf7fe00ec5be9307c173dc",
+      "native_summary_sha256": "733d4e0d02a09a8b879db1e8bb2cbb718028db39d828c8649317e8c702d39152",
+      "native_log_sha256": "500c8db0023efb6a1a76fbaf8eb89767330c92600a508d51f71b8346f96debf7",
+      "native_wall_sha256": "907741b77dc3fb0ca762de97edb0df74997798887ca233b90019cfed59f0d0af"
+    },
+    {
+      "id": "seed1-61m",
+      "run": "r0-4080-seed1-256-attempt4",
+      "step": 240000,
+      "training_seed": 1,
+      "control_steps": 61440256,
+      "actor_sha256": "83a45d4d3bc84ca853859b7ddced55e85d22dab3f3bf235a8838e6d776c45cea",
+      "runner_config_sha256": "2991f74529f82d91800663eec2a8a5dc58223c2a548512146d546d7e953fb878",
+      "probe_clips": [
+        "fallAndGetUp1_subject1",
+        "fallAndGetUp1_subject4",
+        "fallAndGetUp1_subject5",
+        "fight1_subject3"
+      ],
+      "native_csv_sha256": "f9ede5a0a7b59b442800331df17afc5cb29e554e1d53a14fc49b685a1e02d550",
+      "native_summary_sha256": "21c7ba4386041ab8d3ebfdb68360f4d2b143761b96095d444c38f4c3011a0269",
+      "native_log_sha256": "6926227a8eb93da05c1483ac9d5692775c1d50e46413157280fc1e0964d06ec3",
+      "native_wall_sha256": "06ff0d47eabd865737a89ee075befa6c49f265cf375cd406b418859583dd5de1"
+    }
+  ]
+}

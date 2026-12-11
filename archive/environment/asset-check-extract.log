@@ -1,0 +1,8 @@
+upstream/supermimic/.venv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Asset nq=36 nv=35 nu=29 joints=30 bodies=32
+Physics dt=0.005 control dt=0.02 anchor=pelvis
+Tracked bodies: pelvis, left_hip_roll_link, left_knee_link, left_ankle_roll_link, right_hip_roll_link, right_knee_link, right_ankle_roll_link, torso_link, left_shoulder_roll_link, left_elbow_link, left_wrist_yaw_link, right_shoulder_roll_link, right_elbow_link, right_wrist_yaw_link
+Loaded 40 clips, 441140 frames, motion tensors 125283760 B
+Corpus: 0 reference frames with >1 mrad hard joint-limit excess, worst -4.00238e-06 rad
+Checked reference FK against MuJoCo at all 906 sampled poses

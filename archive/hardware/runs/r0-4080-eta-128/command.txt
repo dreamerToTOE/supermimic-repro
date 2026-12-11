@@ -1,0 +1,1 @@
+SUPER_MIMIC_GPU=0 scripts/sweep-point.sh 128 r0-4080-eta-128

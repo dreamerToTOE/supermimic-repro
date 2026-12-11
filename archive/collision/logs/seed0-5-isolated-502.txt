@@ -1,0 +1,6 @@
+[4 matching lines] linesearch iterations limit reached - please increase ls_iterations beyond 20
+[eval] 1/5 dance2_subject4 complete 11284/11284 return=0.759615
+[eval] 2/5 fallAndGetUp1_subject5 complete 8411/8411 return=0.716133
+[eval] 3/5 fallAndGetUp2_subject3 complete 8196/8196 return=0.714201
+[eval] 4/5 jumps1_subject2 failed 10551/12222 return=0.660623
+[eval] 5/5 jumps1_subject5 complete 12222/12222 return=0.784470
