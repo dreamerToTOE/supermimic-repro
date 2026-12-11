@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "clips": 40,
+  "completed": 37,
+  "control_steps": 424074,
+  "reference_control_steps": 441140,
+  "normalized_return": 0.797678212093308,
+  "process_wall_s": 5352.15,
+  "process_steps_per_s": 79.23432639219753,
+  "rollout_wall_s": 5343.511697553855,
+  "rollout_steps_per_s": 79.36241632897182,
+  "cpu_user_s": 5349.61,
+  "cpu_system_s": 2.29,
+  "peak_rss_kib": 1973068,
+  "exit_status": 0,
+  "warning_counts": {
+    "broadphase_overflow": 656,
+    "narrowphase_overflow": 0,
+    "ccd_overflow": 0,
+    "constraint_overflow": 0,
+    "linesearch_limit": 19,
+    "solver_limit": 0
+  },
+  "exact_matching_trajectory_and_score_clips": 40
+}

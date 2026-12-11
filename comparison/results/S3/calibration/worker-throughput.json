@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "all_12_scientific_rows_exact": true,
+  "all_12_rollouts_tracked_to_end": true,
+  "single_clip_row_matches_full_library_calibration": true,
+  "six_over_three_throughput": 1.568238791448281,
+  "arms": [
+    {
+      "workers": 3,
+      "actual_control_steps": 30654,
+      "wall_s": 151.59029098998872,
+      "controls_per_wall_s": 202.21611687535082,
+      "cpu_seconds_sum": 453.75,
+      "max_single_process_peak_rss_kib": 1767384,
+      "host_start": {
+        "load_average": [
+          1.75,
+          2.0625,
+          2.205078125
+        ],
+        "mem_available_kib": 30776340
+      },
+      "host_end": {
+        "load_average": [
+          4.0205078125,
+          3.0244140625,
+          2.55908203125
+        ],
+        "mem_available_kib": 30418300
+      }
+    },
+    {
+      "workers": 6,
+      "actual_control_steps": 30654,
+      "wall_s": 96.66276068199659,
+      "controls_per_wall_s": 317.1231587399645,
+      "cpu_seconds_sum": 566.47,
+      "max_single_process_peak_rss_kib": 1767872,
+      "host_start": {
+        "load_average": [
+          4.0205078125,
+          3.0244140625,
+          2.55908203125
+        ],
+        "mem_available_kib": 30418300
+      },
+      "host_end": {
+        "load_average": [
+          8.3603515625,
+          5.00341796875,
+          3.33056640625
+        ],
+        "mem_available_kib": 30401900
+      }
+    }
+  ]
+}

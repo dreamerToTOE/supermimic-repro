@@ -351,7 +351,8 @@ def main():
     parser.add_argument("--clips", required=True, help="s2, all, or comma-separated manifest clip names")
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--steps", default="all", help="all, final, or comma-separated step labels as integers")
-    parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--jobs", type=int, choices=range(1, 7), default=3,
+                        help="Independent single-threaded CPU scoring processes (default: 3)")
     args = parser.parse_args()
     output = args.out_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
