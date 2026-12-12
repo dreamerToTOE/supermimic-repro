@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL",
+  "status": "PASS",
   "training_validation": "PASS",
   "train_seed": 1,
   "eval_seed": 0,
@@ -47,44 +47,13 @@
   "actual_coordinates_preserved": true,
   "interpolated_points": 0,
   "priority_checkpoint_count": 30,
-  "validated_score_checkpoints": 26,
-  "validated_score_clip_rows": 1040,
-  "missing_priority_scores": [
-    {
-      "run": "r1-s4-c-seed1",
-      "checkpoint": "step-080001",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed1",
-      "checkpoint": "step-112175",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed1",
-      "checkpoint": "step-120001",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed1",
-      "checkpoint": "step-151091",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed1",
-      "checkpoint": "step-190115",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed1",
-      "checkpoint": "step-228913",
-      "reason": "no_completed_score"
-    }
-  ],
+  "validated_score_checkpoints": 34,
+  "validated_score_clip_rows": 1360,
+  "missing_priority_scores": [],
   "validated_raw_but_unindexed_scores": [],
   "aggregate_score_inputs_sha256": {
-    "eval-checkpoints.csv": "5ea058d2d34b9652c74e93e38df3c13eaf10331086aabad3de63294aa14da3db",
-    "eval-per-clip.csv": "b21032eab94504750dc383c93af80d8a12072e48994bc83560a7f056f18bbbcb"
+    "eval-checkpoints.csv": "d78dc6837ae294608245dc3f7be952389849e9ad806b5a35e1305a77fe450c23",
+    "eval-per-clip.csv": "8a3aea81ddb3da68800155b28cf38e4c7bcddebbb07339e192730c17ededa8cc"
   },
   "runs": {
     "A": {

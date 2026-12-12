@@ -1,7 +1,7 @@
 {
-  "observed_common_triplets": 4,
-  "unscored_common_triplets": 6,
-  "observed_score_checkpoints": 26,
+  "observed_common_triplets": 10,
+  "unscored_common_triplets": 0,
+  "observed_score_checkpoints": 34,
   "interpolated_points": 0,
   "checkpoint_budget_differences_calculated": 0,
   "threshold_basis": "Contiguous scored prefix of all actual saved checkpoints, beginning at the first save",

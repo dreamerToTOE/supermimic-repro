@@ -2,7 +2,7 @@
 
 状态：G0、S0、S1、S2 **PASS**，S3 **PASS**，S4 **运行中**。继续同一按量 RTX 4090 的原定全批计划，端到端上限为 12 月 13 日 22:00 KST。
 
-2026-12-12 18:59 KST 更新。S3 seed 0 的 34 点／1,360 条主评分与三组各 40 条末点误差复跑通过。C 在 51,200,256 步取得 0.825997、40/40，两小时末点为 0.777842、35/40。S4 seed 1 全库训练已于 18:45:55 正常结束，三组 213 件原件、3,106,959,809 B 本机 SHA 通过。18:59 已验 26/34 个主评分点，A 末点 0.001790、0/40，B 末点 0.279444、14/40。C 已有四点，余下八点与末点诊断继续在同一台 CPU 主机跑。seed 2 于 18:57:04 开始 A，复用同一独占 RTX 4090。账单截至 18:00:15，同一实例 21 笔已支付共 ¥36.83 和 2.00 SJB，最终费用待结算。 [S3 全库报告](results/S3/report.md) · [S4 资源门禁](results/S4/seed1-budget.md) · [最新排期、计费与并行验证](results/S4/window-update.md)
+2026-12-12 21:05 KST 更新。S3 seed 0 的 34 个存档与三组末点误差复跑通过，C 在 51,200,256 步取得 0.825997、40/40，两小时末点为 0.777842、35/40。S4 seed 1 三组 213 件原件本机 SHA 通过，全部 34 点、1,360 条独立主评通过。两小时末点 A 0.001790、0/40，B 0.279444、14/40，C 0.803832、38/40。A/B 末点误差各 40/40 精确，C 误差复跑正在执行。seed 2 的 A 于 20:57:22 完成云端验收，B 同秒接续。账单截至 18:00:15，同一实例 21 笔已支付共 ¥36.83 和 2.00 SJB，最终费用待结算。 [S3 全库报告](results/S3/report.md) · [S4 资源门禁](results/S4/seed1-budget.md) · [最新排期、计费与并行验证](results/S4/window-update.md)
 
 | 阶段 | 当前 | 证据 | 下一步 |
 |---|---|---|---|
@@ -11,7 +11,7 @@
 | S1 | PASS | [正式配置 smoke、D 两分支和三组 1.024M pilot](results/S1/report.md) · [8 个独立评分、计数与哈希校验](results/S1/test-summary.json) | 已同步本机并核验初始化、末份权重与固定池 |
 | S2 | PASS | [三动作机制实验](results/S2/report.md) · [严格验证](results/S2/test-summary.json) · [M 六条路径和八档批量](results/S2/M/README.md) | 云 CPU 30/30 个点，90 条逐动作结果；M 48/48；原始权重共 273 项已在本机验 SHA。 |
 | S3 | PASS | [G2 预算与公共网格](results/S3/G2-budget.md) · [锁定资产与硬件复核](results/S3/preflight.txt) · [运行命令与启动证据](results/S3/startup.md) · [A 训练及备份验收](results/S3/a-training/README.md) · [B 训练及备份验收](results/S3/b-training/README.md) · [C 训练及备份验收](results/S3/c-training/README.md) · [本机 CPU 校准](results/S3/calibration/README.md) | 训练、原生备份、34 点主评分和三组末点误差齐备。 |
-| S4 | IN_PROGRESS | [seed 1](results/S4/seed1-startup.md) · [seed 1 分组结果](results/S4/seed1/report.md) · [seed 2 启动](results/S4/seed2-startup.md) · [独立复算](results/S4/validation.md) · [额外原件](results/S4/backup/README.md) | [D seed 0 同机 39 条](results/S4/d-seed0/README.md) 已验证。seed 1 本机主评与 seed 2 云端训练并行。 |
+| S4 | IN_PROGRESS | [seed 1](results/S4/seed1-startup.md) · [seed 1 分组结果](results/S4/seed1/report.md) · [seed 2 启动](results/S4/seed2-startup.md) · [独立复算](results/S4/validation.md) · [额外原件](results/S4/backup/README.md) | [D seed 0 同机 39 条](results/S4/d-seed0/README.md) 已验证。seed 1 [主评分严格验收](results/S4/seed1/strict-validation/validation.json)通过，C 误差复跑与 seed 2 训练并行。 |
 | S5 | NOT_STARTED | — | 汇总与交接 |
 
 每阶段更新实际 commit、run ID、预算、墙钟、显存、异常、修正、证据链接。当前默认参数和预算是预注册建议，S0/S2 可依据实际资源按协议调整并留痕。R0 既有成绩不变。InstantTrack 未纳入。

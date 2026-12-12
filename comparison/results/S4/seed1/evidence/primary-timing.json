@@ -1,0 +1,11 @@
+{
+  "validated_points": 34,
+  "unique_motion_rows": 1360,
+  "actual_steps": 6694476,
+  "earliest_utc": "2026-12-12T03:46:30.046334+00:00",
+  "latest_utc": "2026-12-12T12:03:34.932026+00:00",
+  "process_sum_s": 93931.36464793797,
+  "active_union_s": 25499.70582,
+  "overall_span_s": 29824.885692,
+  "timing": "accepted primary processes only, attempt start plus external wall time; no diagnoses or retries"
+}

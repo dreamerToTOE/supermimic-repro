@@ -23,9 +23,9 @@ C,r1-s4-c-seed1,1,step-000000,common_physical_target,0,22.569781899102964,0,,PAS
 C,r1-s4-c-seed1,1,step-034832,common_wall_target,8916992,1200.0213207440684,,1200.0,PASS
 C,r1-s4-c-seed1,1,step-040001,common_physical_target,10240256,1362.8652842340525,10240000,,PASS
 C,r1-s4-c-seed1,1,step-073338,common_wall_target,18774528,2400.0109039050294,,2400.0,PASS
-C,r1-s4-c-seed1,1,step-080001,common_physical_target,20480256,2606.398462452111,20480000,,no_completed_score
-C,r1-s4-c-seed1,1,step-112175,common_wall_target,28716800,3600.014562176075,,3600.0,no_completed_score
-C,r1-s4-c-seed1,1,step-120001,common_physical_target,30720256,3842.0216858430067,30720000,,no_completed_score
-C,r1-s4-c-seed1,1,step-151091,common_wall_target,38679296,4800.019459995092,,4800.0,no_completed_score
-C,r1-s4-c-seed1,1,step-190115,common_wall_target,48669440,6000.0227788341,,6000.0,no_completed_score
-C,r1-s4-c-seed1,1,step-228913,common_wall_target|endpoint,58601728,7200.0150580940535,,7200.0,no_completed_score
+C,r1-s4-c-seed1,1,step-080001,common_physical_target,20480256,2606.398462452111,20480000,,PASS
+C,r1-s4-c-seed1,1,step-112175,common_wall_target,28716800,3600.014562176075,,3600.0,PASS
+C,r1-s4-c-seed1,1,step-120001,common_physical_target,30720256,3842.0216858430067,30720000,,PASS
+C,r1-s4-c-seed1,1,step-151091,common_wall_target,38679296,4800.019459995092,,4800.0,PASS
+C,r1-s4-c-seed1,1,step-190115,common_wall_target,48669440,6000.0227788341,,6000.0,PASS
+C,r1-s4-c-seed1,1,step-228913,common_wall_target|endpoint,58601728,7200.0150580940535,,7200.0,PASS

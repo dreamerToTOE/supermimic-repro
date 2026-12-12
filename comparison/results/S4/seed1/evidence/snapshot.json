@@ -1,9 +1,9 @@
 {
-  "snapshot_kst": "2026-12-12T18:58:58.015934+09:00",
+  "snapshot_kst": "2026-12-12T21:04:59.475640+09:00",
   "train_seed": 1,
   "eval_seed": 0,
-  "score_points": 26,
-  "score_clips": 1040,
+  "score_points": 34,
+  "score_clips": 1360,
   "common_nominal_physical_targets": [
     0,
     10240000,
@@ -194,6 +194,16 @@
       "mean_global_body_mpjpe_m": 0.2624116151358228,
       "mean_aligned_body_mpjpe_m": 0.23015103504186932,
       "internal_wall_s": 28.799780678004026
+    },
+    "B": {
+      "status": "PASS",
+      "exact": 40,
+      "clip_count": 40,
+      "mean_joint_angle_rms_rad": 0.5060335682529293,
+      "mean_abs_pelvis_height_error_m": 0.03649410839629201,
+      "mean_global_body_mpjpe_m": 2.8048728589466836,
+      "mean_aligned_body_mpjpe_m": 0.12200498515536107,
+      "internal_wall_s": 4224.970710077992
     }
   }
 }
