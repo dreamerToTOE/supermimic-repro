@@ -1,0 +1,140 @@
+{
+  "source_sha256": {
+    "world_model.pt": "1dfc22a1a548d03d5283c1b3f9e09dbb36068785043e6f1ea00eb2faf9301ea6",
+    "actor.pt": "57ee5a44e160a2457a3719ceee0e0756a868abeb7b72780d4492c9b074ca77ef",
+    "critic.pt": "a6a037e410f29baa810125f51e1ee1685fa4cbcf0a82e136e177119679842b4c",
+    "effective-config.json": "cb2f9131fe58a3e50b28e376bfb3931d8150a21dd2742d3a084c8ade755bd947"
+  },
+  "motions": [
+    {
+      "file": "walk1_subject1.npz",
+      "sha256": "45585f94e0a47bc8ccb996c3a2fa0b6cbed8c4c503d023cb6247b10107aea242"
+    },
+    {
+      "file": "run1_subject5.npz",
+      "sha256": "c7d4fb078b129cbdbc05198c9dcafde4df02df1a02612e1289583a77884850a1"
+    },
+    {
+      "file": "sprint1_subject2.npz",
+      "sha256": "abb4f589315409c18d669057440537a7d294aaff28dcb20f9a0cadae66ae1b4a"
+    }
+  ],
+  "pool_sha256": "9ee31bf0c08e9824944a00c35bbde039d301458e83c5a383964a6675387d114c",
+  "rows": 16384,
+  "real_control_steps": 16384,
+  "physical_envs": 256,
+  "seed": 2,
+  "reset_sampling": "uniform",
+  "behavior": "C checkpoint mean actor",
+  "mean_physical_step_reward": 0.0669555813074112,
+  "physical_capture_seconds": 8.557193482061848,
+  "wall_seconds": 30.137891681981273,
+  "prediction_diagnostic": {
+    "motion_results": {
+      "walk1_subject1": {
+        "1": {
+          "uninterrupted_windows": 512,
+          "block_mse": {
+            "root_pos": 2.1081461909489008e-07,
+            "root_ori": 3.9093170016712975e-06,
+            "joint_pos": 5.6109991419361904e-05,
+            "joint_vel": 0.1840648353099823
+          },
+          "normalized_mse": 0.011405602456438796
+        },
+        "7": {
+          "uninterrupted_windows": 512,
+          "block_mse": {
+            "root_pos": 2.664222483872436e-05,
+            "root_ori": 0.000102585407148581,
+            "joint_pos": 0.0003252631868235767,
+            "joint_vel": 0.13854898512363434
+          },
+          "normalized_mse": 0.06368878849789181
+        },
+        "32": {
+          "uninterrupted_windows": 507,
+          "block_mse": {
+            "root_pos": 0.007352091372013092,
+            "root_ori": 0.00443410174921155,
+            "joint_pos": 0.0042985896579921246,
+            "joint_vel": 0.3977292776107788
+          },
+          "normalized_mse": 4.77093971395418
+        }
+      },
+      "run1_subject5": {
+        "1": {
+          "uninterrupted_windows": 511,
+          "block_mse": {
+            "root_pos": 2.387605491094291e-07,
+            "root_ori": 4.430879016581457e-06,
+            "joint_pos": 8.104025619104505e-05,
+            "joint_vel": 0.3343861401081085
+          },
+          "normalized_mse": 0.01893432692022008
+        },
+        "7": {
+          "uninterrupted_windows": 508,
+          "block_mse": {
+            "root_pos": 3.425304748816416e-05,
+            "root_ori": 0.00021496227418538183,
+            "joint_pos": 0.0007915287278592587,
+            "joint_vel": 0.41512322425842285
+          },
+          "normalized_mse": 0.13400965853811223
+        },
+        "32": {
+          "uninterrupted_windows": 500,
+          "block_mse": {
+            "root_pos": 0.008034891448915005,
+            "root_ori": 0.009572608396410942,
+            "joint_pos": 0.005512710195034742,
+            "joint_vel": 1.022148847579956
+          },
+          "normalized_mse": 6.791767629391931
+        }
+      },
+      "sprint1_subject2": {
+        "1": {
+          "uninterrupted_windows": 512,
+          "block_mse": {
+            "root_pos": 2.0571569336880202e-07,
+            "root_ori": 2.9402078780549346e-06,
+            "joint_pos": 5.978525223326869e-05,
+            "joint_vel": 0.20593027770519257
+          },
+          "normalized_mse": 0.01216293198550772
+        },
+        "7": {
+          "uninterrupted_windows": 511,
+          "block_mse": {
+            "root_pos": 3.9076297980500385e-05,
+            "root_ori": 0.00017149694031104445,
+            "joint_pos": 0.0005196736310608685,
+            "joint_vel": 0.2516655921936035
+          },
+          "normalized_mse": 0.10397495105764304
+        },
+        "32": {
+          "uninterrupted_windows": 506,
+          "block_mse": {
+            "root_pos": 0.0074910311959683895,
+            "root_ori": 0.005339212249964476,
+            "joint_pos": 0.003616943024098873,
+            "joint_vel": 0.5678756833076477
+          },
+          "normalized_mse": 5.10032338044801
+        }
+      }
+    },
+    "max_windows_per_motion": 512,
+    "test_depths": [
+      1,
+      7,
+      32
+    ],
+    "no_fit_or_extra_physical_steps": true,
+    "elapsed_seconds": 0.3270311539527029
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "unique_pools": 3,
+  "unique_sources": 3,
+  "policy_physical_checkpoints": 36,
+  "fixed_model_checkpoints": 126,
+  "source_physical_checkpoints": 3,
+  "physical_clip_scores_including_sources": 117
+}

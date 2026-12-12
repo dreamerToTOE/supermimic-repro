@@ -75,6 +75,38 @@ def check(seed, online):
     return records
 
 
+def check_diagnostics(seed, records):
+    """Keep repeat measurements separate from primary process timings."""
+    from score_tracking_errors import EXACT_FIELDS
+    stage = f"r1-s4/seed{seed}" if seed else "r1-s3"
+    evidence = EVIDENCE / stage / "tracking-errors"
+    published = RESULTS / (f"S4/seed{seed}" if seed else "S3")
+    for method in "abc":
+        trained = published / (method+"-training")
+        run = ("r1-s4" if seed else "r1-s3") + f"-{method}-seed{seed}"
+        final = max((r for r in records if r["run"] == run), key=lambda r:r["checkpoint"])
+        folder = evidence / run / final["checkpoint"]
+        proof = read(folder / "tracking-summary.json")
+        assert proof == read(trained / "tracking-summary.json")
+        assert proof["baseline_eval_csv_sha256"] == final["eval.csv"]
+        assert proof["baseline_eval_summary_sha256"] == final["eval-summary.json"]
+        if "baseline_proof_sha256" in proof:
+            assert proof["baseline_proof_sha256"] == final["proof_sha256"]
+        assert proof["status"] == "PASS" and proof["exact_frozen_scores"] == 40
+        original = read_csv(folder / "tracking-errors.csv")
+        assert original == read_csv(trained / "tracking-errors.csv")
+        repeated = read_csv(folder / "eval.csv")
+        assert len(repeated) == len(original) == len({r["clip"] for r in repeated}) == 40
+        assert all(a["clip"] == b["clip"] and a["frozen_score_exact"] == "True"
+                   and all(a[k] == b[k] for k in EXACT_FIELDS) for a,b in zip(original,repeated))
+        summary = read(folder / "eval-summary.json")
+        assert final["steps"] == summary["total_control_steps"] == sum(int(m["actual_control_steps"]) for m in repeated)
+        assert math.isfinite(summary["wall_seconds"]) and summary["wall_seconds"] > 0
+        yield dict(train_seed=seed, run=run, checkpoint=final["checkpoint"], clips=40, steps=final["steps"],
+                   evaluator_wall_s=summary["wall_seconds"], baseline_proof=final["proof_sha256"],
+                   **{f:sha(folder / f) for f in ("eval.csv","eval-summary.json","tracking-errors.csv","tracking-summary.json")})
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", type=Path, required=True)
@@ -92,7 +124,12 @@ def main():
         records.extend(combined)
     assert len({r["proof_sha256"] for r in records}) == len(records)
     times["all"] = summarize(records)
+    diagnostics = [d for seed in range(3) for d in check_diagnostics(seed, records)]
+    times["diagnostic_repeats_separate"] = dict(clips=sum(r["clips"] for r in diagnostics),
+        actual_steps=sum(r["steps"] for r in diagnostics),
+        internal_evaluator_sum_s=math.fsum(r["evaluator_wall_s"] for r in diagnostics))
     args.out_dir.mkdir()
+    write_csv(args.out_dir / "diagnostics.csv", diagnostics, list(diagnostics[0]))
     write_csv(args.out_dir / "primary-proofs.csv", records, list(records[0]))
     (args.out_dir / "cpu-time.json").write_text(json.dumps(times, indent=2) + "\n")
     print("PASS", times["all"])
