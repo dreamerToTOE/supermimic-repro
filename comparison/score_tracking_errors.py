@@ -4,7 +4,8 @@ Typical entry using the locked Python and a previous score_saved.py result:
   python -I comparison/score_tracking_errors.py --checkpoint RUN/checkpoints/step-NNNNNN
       --baseline-dir SCORES/RUN/step-NNNNNN --out-dir DIAGNOSTICS
 
-Reads chosen motion names and asset hashes from the baseline. The original
+With --wait-for-baseline-s, measure all 40 locked motions in parallel with
+the primary process, then verify its published proof before comparing. The original
 score files stay intact. Add --trace to save compressed per-step diagnostics.
 """
 
@@ -19,6 +20,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,25 +141,9 @@ def summarize(rows):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--checkpoint", type=Path, required=True, help="Directory with original Actor and configuration")
-    parser.add_argument("--baseline-dir", type=Path, required=True, help="Existing frozen eval.csv and eval-summary.json")
-    parser.add_argument("--out-dir", type=Path, required=True, help="New directory for diagnostic outputs")
-    parser.add_argument("--trace", action="store_true", help="Also save a compressed step trace for each clip")
-    args = parser.parse_args()
-
-    original_evaluator = ROOT / "scripts/evaluate.py"
-    if sha256(original_evaluator) != EVAL_SHA256:
-        raise ValueError("The original evaluator source differs from the frozen R0 evaluator")
-    summary_file = args.baseline_dir / "eval-summary.json"
-    csv_file = args.baseline_dir / "eval.csv"
+def baseline(summary_file, csv_file, actor_hash, config_hash):
     summary = json.loads(summary_file.read_text())
     original = read_csv(csv_file)
-    actor = args.checkpoint.resolve() / "actor.pt"
-    config = actor.with_name("effective-config.json")
-    actor_hash = sha256(actor)
-    config_hash = sha256(config)
     by_name = {row["clip"]: row for row in original}
     if (
         summary["device"] != "cpu" or summary["seed"] != 0 or summary["task"] != "SuperMimic-GenCoord-G1"
@@ -166,7 +152,63 @@ def main():
         or any(row["actor_sha256"] != actor_hash or row["seed"] != "0" for row in original)
     ):
         raise ValueError("The input checkpoint or baseline does not match frozen CPU scoring")
+    return by_name
+
+
+def published_baseline(directory, wait_s, actor_hash, config_hash, manifest, output):
+    # score_saved publishes the entire score directory atomically after verification.
+    proof_path = directory / "evaluation-run.json"
+    start = time.monotonic()
+    while not proof_path.is_file():
+        if time.monotonic() - start >= wait_s:
+            raise TimeoutError("Primary score not published within the allowed wait")
+        time.sleep(1)
+    sys.path.insert(0, str(ROOT / "comparison"))
+    import score_saved as scores
+
+    proof = json.loads(proof_path.read_text())
+    with tempfile.TemporaryDirectory(prefix="verify-tracking-inputs-") as tmp:
+        assets = scores.motions("all", Path(tmp))
+    identity = {"actor_sha256": actor_hash, "config_sha256": config_hash,
+                "motion_assets": assets, "runtime": scores.environment()[2]}
+    if (proof["identity"] != identity or list(assets) != sorted(manifest)
+            or {name: sha256(directory / name) for name in scores.SCORE_FILES} != proof["score_sha256"]):
+        raise ValueError("Primary score proof or hashes disagree with the diagnostic inputs")
+    scores.validate_score(directory, identity, assets)
+    scores.validate_score(output, identity, assets)
+    return sha256(proof_path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--checkpoint", type=Path, required=True, help="Directory with original Actor and configuration")
+    parser.add_argument("--baseline-dir", type=Path, required=True, help="Existing frozen eval.csv and eval-summary.json")
+    parser.add_argument("--out-dir", type=Path, required=True, help="New directory for diagnostic outputs")
+    parser.add_argument("--trace", action="store_true", help="Also save a compressed step trace for each clip")
+    parser.add_argument("--wait-for-baseline-s", type=int, default=0,
+                        help="Measure all 40 clips independently, then wait up to this many seconds for score_saved")
+    args = parser.parse_args()
+
+    original_evaluator = ROOT / "scripts/evaluate.py"
+    if sha256(original_evaluator) != EVAL_SHA256:
+        raise ValueError("The original evaluator source differs from the frozen R0 evaluator")
+    summary_file = args.baseline_dir / "eval-summary.json"
+    csv_file = args.baseline_dir / "eval.csv"
+    actor = args.checkpoint.resolve() / "actor.pt"
+    config = actor.with_name("effective-config.json")
+    actor_hash = sha256(actor)
+    config_hash = sha256(config)
+    if args.wait_for_baseline_s < 0:
+        parser.error("--wait-for-baseline-s must be nonnegative")
+    overlapping = args.wait_for_baseline_s > 0
     manifest = {row["clip"]: row for row in read_csv(ROOT / "data-manifest.csv")}
+    if overlapping:
+        if len(manifest) != 40 or sha256(ROOT / "data-manifest.csv") != "74eb49166d24907e831b35835cbf5e36c71d3ab0da96b8a98e4dadfae6b0b609":
+            raise ValueError("Overlapping diagnostics require the locked 40-motion manifest")
+        clips = sorted(manifest)
+    else:
+        by_name = baseline(summary_file, csv_file, actor_hash, config_hash)
+        clips = list(by_name)
     output = args.out_dir.resolve()
 
     os.environ.update(CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
@@ -203,19 +245,28 @@ def main():
     evaluator.run_clip = observed_run_clip
     with tempfile.TemporaryDirectory(prefix="r1-tracking-motions-") as directory:
         stage = Path(directory)
-        for clip, row in by_name.items():
+        for clip in clips:
             motion = manifest[clip]
             path = (ROOT / motion["npz_path"]).resolve(strict=True)
-            if path.name != f"{clip}.npz" or sha256(path) != motion["npz_sha256"] or row["motion_sha256"] != motion["npz_sha256"]:
+            if path.name != f"{clip}.npz" or sha256(path) != motion["npz_sha256"] or (
+                not overlapping and by_name[clip]["motion_sha256"] != motion["npz_sha256"]
+            ):
                 raise ValueError(f"Motion does not match the locked manifest and baseline for {clip}")
             (stage / path.name).symlink_to(path)
         output.mkdir(parents=True, exist_ok=False)
         sys.argv = [
             str(original_evaluator), "--device", "cpu", "--seed", "0", "--checkpoint", str(actor),
             "--runner-config", str(config), "--out-dir", str(output),
-            "--motion-file", str(stage / "*.npz"), "--expected-clips", str(len(by_name)),
+            "--motion-file", str(stage / "*.npz"), "--expected-clips", str(len(clips)),
         ]
         evaluator.main()
+
+    if overlapping:
+        proof_hash = published_baseline(args.baseline_dir, args.wait_for_baseline_s, actor_hash,
+                                        config_hash, manifest, output)
+        by_name = baseline(summary_file, csv_file, actor_hash, config_hash)
+        if list(by_name) != clips or sha256(actor) != actor_hash or sha256(config) != config_hash:
+            raise ValueError("Checkpoint or clip order changed during the diagnostic")
 
     records = []
     for observed in read_csv(output / "eval.csv"):
@@ -241,6 +292,9 @@ def main():
         "device": "cpu", "seed": 0, "candidate_capacity": 35, "scoring_dt_s": 0.02,
         "measurement": TIMING,
     }
+    if overlapping:
+        proof["baseline_proof_sha256"] = proof_hash
+        proof["measurement_schedule"] = "independent_full_manifest_then_verify_primary"
     with (output / "tracking-summary.json").open("x", encoding="utf-8") as stream:
         json.dump(proof, stream, indent=2, allow_nan=False)
         stream.write("\n")
