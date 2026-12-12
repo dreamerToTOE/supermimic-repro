@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "training_validation": "PASS",
+  "purpose": "Core training and frozen priority score accession. Endpoint tracking-error diagnostics separate.",
+  "manifest_sha256": "74eb49166d24907e831b35835cbf5e36c71d3ab0da96b8a98e4dadfae6b0b609",
+  "scorer_runtime": {
+    "python": "3.13.15",
+    "packages": {
+      "mjlab": "1.6.0",
+      "mujoco-core": "4.0.1",
+      "mujoco-warp": "4.0.1",
+      "supermimic": "0.1.0",
+      "torch": "2.15.0",
+      "warp-lang": "1.19.0"
+    },
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "upstream": {
+      "supermimic": "5fb92297ab4fe3d86629d9f0c635334791bb0d5f",
+      "mjlab_research": "379c55e88b1dec73f93943e524a879b2ebbf45c5"
+    },
+    "evaluator_sha256": "2832cae79ca01e08c0e3508875f3b23601f07a2115a38829a5dd66548f5c20ad",
+    "eval_seed": 0,
+    "eval_device": "cpu",
+    "native_candidate_capacity": 35,
+    "omp_threads": 1,
+    "cpu_model": "Intel(R) Core(TM) i7-10700F CPU @ 2.90GHz"
+  },
+  "actual_common_physical_upper_steps": 39987456,
+  "actual_common_final_boundary_wall_s": 7200.012142871972,
+  "nominal_shared_physical_targets": [
+    0,
+    10240000,
+    20480000,
+    30720000
+  ],
+  "nominal_shared_wall_targets_s": [
+    1200.0,
+    2400.0,
+    3600.0,
+    4800.0,
+    6000.0,
+    7200.0
+  ],
+  "actual_coordinates_preserved": true,
+  "interpolated_points": 0,
+  "priority_checkpoint_count": 30,
+  "validated_score_checkpoints": 34,
+  "validated_score_clip_rows": 1360,
+  "missing_priority_scores": [],
+  "validated_raw_but_unindexed_scores": [],
+  "aggregate_score_inputs_sha256": {
+    "eval-checkpoints.csv": "1027e1d01019f4f36d1d501eb16a13bf94dfb2062b9d8329baf789b5547f2d25",
+    "eval-per-clip.csv": "32267e7502e3b22c9de418ec1262f0f96b4228f61992768e5763547a010da2ce"
+  },
+  "runs": {
+    "A": {
+      "name": "r1-s3-a-seed0",
+      "final_checkpoint": "step-239616",
+      "actual_physical_steps": 61341696,
+      "stop_triggers": [
+        "wall_interval",
+        "wall_limit"
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 1448,
+      "process_peak_sampled_mib": 1438,
+      "mean_sampled_device_utilization_percent": 27.855239417071477,
+      "process_wall_s": 7204.0,
+      "python_wall_s": 7200.281475387979,
+      "start_utc": "2026-12-11T18:24:18.432655+00:00",
+      "end_utc": "2026-12-11T20:24:18.713920+00:00",
+      "torch_peak_allocated_bytes": 488510464,
+      "torch_peak_reserved_bytes": 899678208,
+      "policy_updates": 7488,
+      "wm_optimizer_steps": 0,
+      "actor_optimizer_steps": 119808,
+      "critic_optimizer_steps": 119808,
+      "imagined_control_steps": 0,
+      "graph_replays_including_first": {},
+      "stopped_at_wall_cap": true,
+      "policy_learner_wall_s": 1142.8035131820943,
+      "collection_wall_s": 6031.684909427888,
+      "number_of_raw_files_rehashed": 60,
+      "changed_parameter_tensors_at_end": {
+        "actor.pt": 36,
+        "critic.pt": 10
+      },
+      "endpoint_checkpoint_sha256": {
+        "actor.pt": "e88ca8ad16655b3e78a0e83aea69448674a13d9205ceb83daf6a84d57331053d",
+        "critic.pt": "0749e34ce610eb51e448c2557fcad46fb3886c3ee1b94e895965cdebb8c59cd0",
+        "effective-config.json": "2eb02b7860ae9b0bb09291a4a9e974a2e50f4024abd2a9f9e3e0aaa184c1de68",
+        "ppo-state.pt": "e7bc57b03038663880d66578b16e1ffc34ab48e222bd282b8783e1644aeab76b",
+        "sampling-distribution.pt": "f06e62f5bf0463f1f1772333e53cc392ec39c47f57116a0997e78158473488b2"
+      },
+      "raw_training_evidence_sha256": {
+        "checkpoint-sha256.txt": "bbe2ffd96db130798bac890c67e50cecfd62d707c72b34c1253df1cc23c540ef",
+        "effective-config.json": "2eb02b7860ae9b0bb09291a4a9e974a2e50f4024abd2a9f9e3e0aaa184c1de68",
+        "phases.jsonl": "98e02faf379b4524def196f4c9b646b81d5cebcc3022d74dca4a92e491d3b13e",
+        "command.txt": "1a0bf2d67d930b29f7b40c7620ab92869575e5c196f7a2f19e22d76b0a8326ee",
+        "wall.txt": "fb1659d8af470199c110a630562ab191295ba77156aa962483f0a2fd6b79b334"
+      }
+    },
+    "B": {
+      "name": "r1-s3-b-seed0",
+      "final_checkpoint": "step-156201",
+      "actual_physical_steps": 39987456,
+      "stop_triggers": [
+        "wall_interval",
+        "wall_limit"
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 7696,
+      "process_peak_sampled_mib": 7686,
+      "mean_sampled_device_utilization_percent": 54.558811276211635,
+      "process_wall_s": 7206.0,
+      "python_wall_s": 7200.600956512033,
+      "start_utc": "2026-12-11T20:24:36.563819+00:00",
+      "end_utc": "2026-12-11T22:24:37.164557+00:00",
+      "torch_peak_allocated_bytes": 4760470528,
+      "torch_peak_reserved_bytes": 7421820928,
+      "policy_updates": 3905,
+      "wm_optimizer_steps": 39050,
+      "actor_optimizer_steps": 62480,
+      "critic_optimizer_steps": 62480,
+      "imagined_control_steps": 511836160,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 3902,
+        "PpoWorldModelLearner": 3902
+      },
+      "stopped_at_wall_cap": true,
+      "policy_learner_wall_s": 2666.2561825098237,
+      "collection_wall_s": 3932.488138703746,
+      "wm_learner_wall_s": 454.0984669732861,
+      "number_of_raw_files_rehashed": 60,
+      "changed_parameter_tensors_at_end": {
+        "actor.pt": 36,
+        "critic.pt": 10,
+        "world_model.pt": 14
+      },
+      "endpoint_checkpoint_sha256": {
+        "actor.pt": "0c03fd5b104a5a66aa5add271dd107d3f0445a88c26ee833c0b1456f1471eaa2",
+        "critic.pt": "ec58dca04b975dc1807bae576f637488a2e246ee32329a87823a8a9058cdcf2d",
+        "effective-config.json": "e3a5127500b305cf97e360768da41432c467e647094004dc5f156e0aa97bde4d",
+        "ppo-policy.pt": "8a40649cad453ea1b3296343338b6d3552931214871a510de8f1cbd05a3bdf20",
+        "sampling-distribution.pt": "b41bde01014c2a7841b12b9eb66ea24d48265152a569417ab4b7953a0975aa5a",
+        "world_model.pt": "db85813cde77c79022a8b7cb1ace84efae806f6315bd88f877e1b664f184f53c"
+      },
+      "raw_training_evidence_sha256": {
+        "checkpoint-sha256.txt": "128741dd3f1a5f5b44205bb999bf874dfefd85fc1f4318fc838b76b3a27d4d88",
+        "effective-config.json": "e3a5127500b305cf97e360768da41432c467e647094004dc5f156e0aa97bde4d",
+        "phases.jsonl": "d21f73408ab8397e5fa8a38d54964f54540cdf26f555c87e070a341ade5d9cca",
+        "command.txt": "f190f66f2679cf41290c4686326278efe07d49c4bc6e3f6be1d9f755b76c9518",
+        "wall.txt": "6c3d0245f2cf4dbb87e567e39a5543f241125c673e5e69f7bd2ddfa1490d1d94"
+      }
+    },
+    "C": {
+      "name": "r1-s3-c-seed0",
+      "final_checkpoint": "step-219287",
+      "actual_physical_steps": 56137472,
+      "stop_triggers": [
+        "wall_interval",
+        "wall_limit"
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 10510,
+      "process_peak_sampled_mib": 10500,
+      "mean_sampled_device_utilization_percent": 39.47620369085611,
+      "process_wall_s": 7206.0,
+      "python_wall_s": 7200.182317403029,
+      "start_utc": "2026-12-11T22:24:53.044624+00:00",
+      "end_utc": "2026-12-12T00:24:53.226652+00:00",
+      "torch_peak_allocated_bytes": 8656503808,
+      "torch_peak_reserved_bytes": 10211033088,
+      "policy_updates": 5482,
+      "wm_optimizer_steps": 54820,
+      "actor_optimizer_steps": 5482,
+      "critic_optimizer_steps": 109640,
+      "imagined_control_steps": 718536704,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 5479,
+        "ActorCriticPolicyLearner": 5479
+      },
+      "stopped_at_wall_cap": true,
+      "policy_learner_wall_s": 1187.6482447527815,
+      "collection_wall_s": 5226.356673774193,
+      "wm_learner_wall_s": 632.5243675507372,
+      "number_of_raw_files_rehashed": 60,
+      "changed_parameter_tensors_at_end": {
+        "actor.pt": 36,
+        "critic.pt": 10,
+        "world_model.pt": 14
+      },
+      "endpoint_checkpoint_sha256": {
+        "actor.pt": "ab4bf925ced620dfcf1ae829103bb86aecdeda2e2ca5f28013f5ca87785d6902",
+        "critic.pt": "d2122211b82c43f2f5c6f6045bb4dbaf0ff9d71d8fdf236b9db377c1b8d377a5",
+        "effective-config.json": "8e1576cc00d206e12417953f0d5aa9ecd0050d793c10afffe4767290a6eb8ce3",
+        "sampling-distribution.pt": "8494dfe84de264b14cd58a4882f968ff764b501971aad8ea1f02f1a2abcecf33",
+        "world_model.pt": "abe9e833d87e4f7ef69a0fd66a75d3f2e3903c2368e9852be0439ac89f7aecb9"
+      },
+      "raw_training_evidence_sha256": {
+        "checkpoint-sha256.txt": "d837918c702bf48570cb9d389ab927603eb5383342385eeb607216eb0ebf491e",
+        "effective-config.json": "8e1576cc00d206e12417953f0d5aa9ecd0050d793c10afffe4767290a6eb8ce3",
+        "phases.jsonl": "1b2a09462c146de78ed6c4e7f5e0b1f83d2eccde7a2538f1598f72ed6007cef3",
+        "command.txt": "d234809e8c701cc9a67e5c7ec33b6d5fe7e47308b635df5db83ff3a8d233e1ec",
+        "wall.txt": "71472ba5995a06fe91eab84699af8150e7ef35ce429139b9f13cebc17e6cafe5"
+      }
+    }
+  }
+}

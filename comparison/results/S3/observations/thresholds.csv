@@ -1,0 +1,13 @@
+seed,method,run,target,target_type,status,bracket_below_checkpoint,bracket_below_train_physical_steps,bracket_below_training_wall_s,bracket_below_normalized_return,bracket_at_or_above_checkpoint,bracket_at_or_above_train_physical_steps,bracket_at_or_above_training_wall_s,bracket_at_or_above_normalized_return,observed_below_through_checkpoint,observed_below_through_train_physical_steps,observed_below_through_training_wall_s,observed_below_through_normalized_return,observed_hit_after_gap_checkpoint,observed_hit_after_gap_train_physical_steps,observed_hit_after_gap_training_wall_s,observed_hit_after_gap_normalized_return,first_unscored_checkpoint,contiguous_checkpoint_count,observed_score_count
+0,A,r1-s3-a-seed0,0.75,local,right_censored,,,,,,,,,step-239616,61341696,7200.175155146979,0.22884914324807784,,,,,,12,12
+0,A,r1-s3-a-seed0,0.78,local,right_censored,,,,,,,,,step-239616,61341696,7200.175155146979,0.22884914324807784,,,,,,12,12
+0,A,r1-s3-a-seed0,0.8,local,right_censored,,,,,,,,,step-239616,61341696,7200.175155146979,0.22884914324807784,,,,,,12,12
+0,A,r1-s3-a-seed0,0.82,paper_reference,right_censored,,,,,,,,,step-239616,61341696,7200.175155146979,0.22884914324807784,,,,,,12,12
+0,B,r1-s3-b-seed0,0.75,local,right_censored,,,,,,,,,step-156201,39987456,7200.491408250993,0.3594942780815357,,,,,,10,10
+0,B,r1-s3-b-seed0,0.78,local,right_censored,,,,,,,,,step-156201,39987456,7200.491408250993,0.3594942780815357,,,,,,10,10
+0,B,r1-s3-b-seed0,0.8,local,right_censored,,,,,,,,,step-156201,39987456,7200.491408250993,0.3594942780815357,,,,,,10,10
+0,B,r1-s3-b-seed0,0.82,paper_reference,right_censored,,,,,,,,,step-156201,39987456,7200.491408250993,0.3594942780815357,,,,,,10,10
+0,C,r1-s3-c-seed0,0.75,local,observed_bracket,step-141521,36229376,4800.229867725051,0.7189110481697065,step-160001,40960256,5370.021803091047,0.7619326034774481,,,,,,,,,,12,12
+0,C,r1-s3-c-seed0,0.78,local,observed_bracket,step-160001,40960256,5370.021803091047,0.7619326034774481,step-180377,46176512,6000.005251955008,0.7902234606413001,,,,,,,,,,12,12
+0,C,r1-s3-c-seed0,0.8,local,observed_bracket,step-180377,46176512,6000.005251955008,0.7902234606413001,step-200001,51200256,6606.899938318995,0.8259973218119623,,,,,,,,,,12,12
+0,C,r1-s3-c-seed0,0.82,paper_reference,observed_bracket,step-180377,46176512,6000.005251955008,0.7902234606413001,step-200001,51200256,6606.899938318995,0.8259973218119623,,,,,,,,,,12,12
