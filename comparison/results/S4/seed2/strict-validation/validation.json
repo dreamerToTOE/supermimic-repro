@@ -1,0 +1,260 @@
+{
+  "status": "PARTIAL",
+  "training_validation": "PASS",
+  "train_seed": 2,
+  "eval_seed": 0,
+  "purpose": "Core training and frozen priority score accession. Endpoint tracking-error diagnostics separate.",
+  "manifest_sha256": "74eb49166d24907e831b35835cbf5e36c71d3ab0da96b8a98e4dadfae6b0b609",
+  "scorer_runtime": {
+    "python": "3.13.15",
+    "packages": {
+      "mjlab": "1.6.0",
+      "mujoco-core": "4.0.1",
+      "mujoco-warp": "4.0.1",
+      "supermimic": "0.1.0",
+      "torch": "2.15.0",
+      "warp-lang": "1.19.0"
+    },
+    "kernel": "6.8.0-149-generic",
+    "machine": "x86_64",
+    "upstream": {
+      "supermimic": "5fb92297ab4fe3d86629d9f0c635334791bb0d5f",
+      "mjlab_research": "379c55e88b1dec73f93943e524a879b2ebbf45c5"
+    },
+    "evaluator_sha256": "2832cae79ca01e08c0e3508875f3b23601f07a2115a38829a5dd66548f5c20ad",
+    "eval_seed": 0,
+    "eval_device": "cpu",
+    "native_candidate_capacity": 35,
+    "omp_threads": 1,
+    "cpu_model": "Intel(R) Core(TM) i7-10700F CPU @ 2.90GHz"
+  },
+  "actual_common_physical_upper_steps": 40980736,
+  "actual_common_final_boundary_wall_s": 7200.0284211160615,
+  "nominal_shared_physical_targets": [
+    0,
+    10240000,
+    20480000,
+    30720000,
+    40960000
+  ],
+  "nominal_shared_wall_targets_s": [
+    1200.0,
+    2400.0,
+    3600.0,
+    4800.0,
+    6000.0,
+    7200.0
+  ],
+  "actual_coordinates_preserved": true,
+  "interpolated_points": 0,
+  "priority_checkpoint_count": 33,
+  "validated_score_checkpoints": 26,
+  "validated_score_clip_rows": 1040,
+  "missing_priority_scores": [
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-071066",
+      "reason": "no_completed_score"
+    },
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-080001",
+      "reason": "no_completed_score"
+    },
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-108561",
+      "reason": "no_completed_score"
+    },
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-120001",
+      "reason": "no_completed_score"
+    },
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-146290",
+      "reason": "no_completed_score"
+    },
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-160001",
+      "reason": "no_completed_score"
+    },
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-184121",
+      "reason": "no_completed_score"
+    },
+    {
+      "run": "r1-s4-c-seed2",
+      "checkpoint": "step-221801",
+      "reason": "no_completed_score"
+    }
+  ],
+  "validated_raw_but_unindexed_scores": [],
+  "aggregate_score_inputs_sha256": {
+    "eval-checkpoints.csv": "56faa377970bcf3c13ff0d9ce06e9ef56ad64bcb2dce5853412c54b8cdf67bff",
+    "eval-per-clip.csv": "5fb67d0204ed773bb53befdbf4129542f027d6e4a4f8f6ee8f1578f988922475"
+  },
+  "runs": {
+    "A": {
+      "name": "r1-s4-a-seed2",
+      "train_seed": 2,
+      "final_checkpoint": "step-236928",
+      "actual_physical_steps": 60653568,
+      "stop_triggers": [
+        "wall_interval",
+        "wall_limit"
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 1448,
+      "process_peak_sampled_mib": 1438,
+      "mean_sampled_device_utilization_percent": 27.62227770842003,
+      "process_wall_s": 7203.0,
+      "python_wall_s": 7200.130735478015,
+      "start_utc": "2026-12-12T09:57:04.865613+00:00",
+      "end_utc": "2026-12-12T11:57:04.996133+00:00",
+      "torch_peak_allocated_bytes": 488510464,
+      "torch_peak_reserved_bytes": 899678208,
+      "policy_updates": 7404,
+      "wm_optimizer_steps": 0,
+      "actor_optimizer_steps": 118464,
+      "critic_optimizer_steps": 118464,
+      "imagined_control_steps": 0,
+      "graph_replays_including_first": {},
+      "stopped_at_wall_cap": true,
+      "policy_learner_wall_s": 1141.0879283850081,
+      "collection_wall_s": 6033.136655260576,
+      "number_of_raw_files_rehashed": 60,
+      "changed_parameter_tensors_at_end": {
+        "actor.pt": 36,
+        "critic.pt": 10
+      },
+      "endpoint_checkpoint_sha256": {
+        "actor.pt": "2c065d7820c0886b101c03bca705cfb3f9a7b172ac5ee2c126c1e8aaabdc76ed",
+        "critic.pt": "c1b5ba702a8d3e849ac98d44b1a12eec10c8b9732529ee476333d1a77162529b",
+        "effective-config.json": "d1e0c644029fb3a1ead25380fd6d59abd7831abfc58fe90217da29c12935a67c",
+        "ppo-state.pt": "4e8b27b4b6d6a1650f2f35ab01252766c916926d70ee6f53fe0535ddb9ea8742",
+        "sampling-distribution.pt": "0986f0bdd57cf583d94cf3dd0b79a8c2614b294fbbebf857d579d0dff3f71cd6"
+      },
+      "raw_training_evidence_sha256": {
+        "checkpoint-sha256.txt": "d9d71f9d5fe1fb9cc0a4c16d6a120d6522d2c6765fdf9054ce1117ec5343c176",
+        "effective-config.json": "d1e0c644029fb3a1ead25380fd6d59abd7831abfc58fe90217da29c12935a67c",
+        "parsed-config.json": "3dead825ecad2011784b3bf4900f9470dc7b174b49eec89fbc9180e639ac547a",
+        "phases.jsonl": "70db67a290d903f239d6c4fac2bc5c77e99f2102e31c7d829bbaeb1602bc6571",
+        "command.txt": "6c4940811b6e9875bfafc15d5bffc800eea67b21c17319007b1bce7a27f6c233",
+        "wall.txt": "925d0ed388c63c9f4aa50930d015452c67781c849cc8116cefd7b7366410c0b4"
+      }
+    },
+    "B": {
+      "name": "r1-s4-b-seed2",
+      "train_seed": 2,
+      "final_checkpoint": "step-160081",
+      "actual_physical_steps": 40980736,
+      "stop_triggers": [
+        "wall_interval",
+        "wall_limit"
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 7722,
+      "process_peak_sampled_mib": 7712,
+      "mean_sampled_device_utilization_percent": 55.5638179800222,
+      "process_wall_s": 7204.0,
+      "python_wall_s": 7200.776361202006,
+      "start_utc": "2026-12-12T11:57:22.767890+00:00",
+      "end_utc": "2026-12-12T13:57:23.544045+00:00",
+      "torch_peak_allocated_bytes": 4789010432,
+      "torch_peak_reserved_bytes": 7449083904,
+      "policy_updates": 4002,
+      "wm_optimizer_steps": 40020,
+      "actor_optimizer_steps": 64032,
+      "critic_optimizer_steps": 64032,
+      "imagined_control_steps": 524550144,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 3999,
+        "PpoWorldModelLearner": 3999
+      },
+      "stopped_at_wall_cap": true,
+      "policy_learner_wall_s": 2568.4192596710054,
+      "collection_wall_s": 4023.471997896675,
+      "wm_learner_wall_s": 460.41083147889003,
+      "number_of_raw_files_rehashed": 66,
+      "changed_parameter_tensors_at_end": {
+        "actor.pt": 36,
+        "critic.pt": 10,
+        "world_model.pt": 14
+      },
+      "endpoint_checkpoint_sha256": {
+        "actor.pt": "9bc9855d72ba928299102dbd118050148e1f31613adb745c614203e0b7217e6f",
+        "critic.pt": "933f8e72e374187a6cf1df7c273cbfac21de9a3005d2ec0ad90535bd4a096d9c",
+        "effective-config.json": "97f049b29d8ef4845ff0ca6b8028a3b8ad5484595c382857173eeaca3dc51ffe",
+        "ppo-policy.pt": "eecb6c789e4a61ca18cdd7b10f22443373c57f4c83334ec60bda2dc7c671ff14",
+        "sampling-distribution.pt": "ac985dfe10b2c07981992aa97186b74cdcd65cd633287083eddea94628cbe922",
+        "world_model.pt": "ea95efa0a3270a15e03b3a714b3292061ff4f3390f4d8f870091b256f2e4a258"
+      },
+      "raw_training_evidence_sha256": {
+        "checkpoint-sha256.txt": "9dbcccdbab83a1fec6c8b3e111b420a06debdaeeb00bc374fba249b2de6d05d6",
+        "effective-config.json": "97f049b29d8ef4845ff0ca6b8028a3b8ad5484595c382857173eeaca3dc51ffe",
+        "parsed-config.json": "e999b1d4f3e7f060e3c7aa7c08d7f524e6ae83ef8e46c517c24234f784dd287e",
+        "phases.jsonl": "2995b440985e744da181c85c4dae96c1cfbe369fe360d84009ec51dfcc049114",
+        "command.txt": "4af4cc7654cf5d3fe24b9a5f69a4607a567ad744f9653ce93851c5f962608a32",
+        "wall.txt": "03bc865bafa9f157ab00bf8d74a7dbc45af591e9d15731bd860173193169a83a"
+      }
+    },
+    "C": {
+      "name": "r1-s4-c-seed2",
+      "train_seed": 2,
+      "final_checkpoint": "step-221801",
+      "actual_physical_steps": 56781056,
+      "stop_triggers": [
+        "wall_interval",
+        "wall_limit"
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 10468,
+      "process_peak_sampled_mib": 10458,
+      "mean_sampled_device_utilization_percent": 39.985140952645466,
+      "process_wall_s": 7204.0,
+      "python_wall_s": 7200.292230276973,
+      "start_utc": "2026-12-12T13:57:38.070793+00:00",
+      "end_utc": "2026-12-12T15:57:38.362819+00:00",
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10166992896,
+      "policy_updates": 5545,
+      "wm_optimizer_steps": 55450,
+      "actor_optimizer_steps": 5545,
+      "critic_optimizer_steps": 110900,
+      "imagined_control_steps": 726794240,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 5542,
+        "ActorCriticPolicyLearner": 5542
+      },
+      "stopped_at_wall_cap": true,
+      "policy_learner_wall_s": 930.2800887862686,
+      "collection_wall_s": 5472.577038339223,
+      "wm_learner_wall_s": 643.439377614879,
+      "number_of_raw_files_rehashed": 60,
+      "changed_parameter_tensors_at_end": {
+        "actor.pt": 36,
+        "critic.pt": 10,
+        "world_model.pt": 14
+      },
+      "endpoint_checkpoint_sha256": {
+        "actor.pt": "79c3139b2fb4589ab33df33019d620791143a17abc7a570954515b6359508b80",
+        "critic.pt": "559888e71e647b28fe6b4bf6487ecadf7cabd0d90c5322fa558e6db9a8e41d08",
+        "effective-config.json": "c1ccd6973607f55f4546faf6ab910363a8b2b616f203b7a80b1159235610ed8b",
+        "sampling-distribution.pt": "f291041083c8fe9fbc25ebe57bc18944e621e9551460844348172b7f5502b51d",
+        "world_model.pt": "dff8b285b8f178ddfac0a5180404643fd83bcf45c156d7a17f6a388ab1639320"
+      },
+      "raw_training_evidence_sha256": {
+        "checkpoint-sha256.txt": "e673cd0b7daf15b650db6091c70abcfa9e693c4deeaec17b4374ee9827491187",
+        "effective-config.json": "c1ccd6973607f55f4546faf6ab910363a8b2b616f203b7a80b1159235610ed8b",
+        "parsed-config.json": "5b7236f2dd49a1d57e5fcb2dcd0968854d0c04da3fbb80879bc6f5b76cade37a",
+        "phases.jsonl": "b9b30bfa06760975b4343003d00cc9ad586d20fb71b04acb5e0226676102fce8",
+        "command.txt": "6bbb384e4a86d37c5234c031ac61a5844e728b50186debbde893eb123c0bb72e",
+        "wall.txt": "990c70fd1ad3e27a22465c4e8bc136ede4510fff1b3d7740e870f28b1244cebb"
+      }
+    }
+  }
+}

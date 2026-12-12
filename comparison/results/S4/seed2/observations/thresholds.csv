@@ -7,7 +7,7 @@ seed,method,run,target,target_type,status,bracket_below_checkpoint,bracket_below
 2,B,r1-s4-b-seed2,0.78,local,right_censored,,,,,,,,,step-160081,40980736,7200.68566257006,0.3365059708878065,,,,,,11,11
 2,B,r1-s4-b-seed2,0.8,local,right_censored,,,,,,,,,step-160081,40980736,7200.68566257006,0.3365059708878065,,,,,,11,11
 2,B,r1-s4-b-seed2,0.82,paper_reference,right_censored,,,,,,,,,step-160081,40980736,7200.68566257006,0.3365059708878065,,,,,,11,11
-2,C,r1-s4-c-seed2,0.75,local,right_censored,,,,,,,,,step-000000,0,22.825607846025378,0.0012953835305209264,,,,,step-033652,1,1
-2,C,r1-s4-c-seed2,0.78,local,right_censored,,,,,,,,,step-000000,0,22.825607846025378,0.0012953835305209264,,,,,step-033652,1,1
-2,C,r1-s4-c-seed2,0.8,local,right_censored,,,,,,,,,step-000000,0,22.825607846025378,0.0012953835305209264,,,,,step-033652,1,1
-2,C,r1-s4-c-seed2,0.82,paper_reference,right_censored,,,,,,,,,step-000000,0,22.825607846025378,0.0012953835305209264,,,,,step-033652,1,1
+2,C,r1-s4-c-seed2,0.75,local,right_censored,,,,,,,,,step-040001,10240256,1406.269927900983,0.3415539626727058,,,,,step-071066,3,3
+2,C,r1-s4-c-seed2,0.78,local,right_censored,,,,,,,,,step-040001,10240256,1406.269927900983,0.3415539626727058,,,,,step-071066,3,3
+2,C,r1-s4-c-seed2,0.8,local,right_censored,,,,,,,,,step-040001,10240256,1406.269927900983,0.3415539626727058,,,,,step-071066,3,3
+2,C,r1-s4-c-seed2,0.82,paper_reference,right_censored,,,,,,,,,step-040001,10240256,1406.269927900983,0.3415539626727058,,,,,step-071066,3,3

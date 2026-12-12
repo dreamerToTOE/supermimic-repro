@@ -1,9 +1,9 @@
 {
-  "snapshot_kst": "2026-12-13T00:39:41.307149+09:00",
+  "snapshot_kst": "2026-12-13T01:08:46.102703+09:00",
   "train_seed": 2,
   "eval_seed": 0,
-  "score_points": 24,
-  "score_clips": 960,
+  "score_points": 26,
+  "score_clips": 1040,
   "common_nominal_physical_targets": [
     0,
     10240000,
@@ -16,7 +16,8 @@
     2400.0,
     3600.0,
     4800.0,
-    6000.0
+    6000.0,
+    7200.0
   ],
   "runs": {
     "A": {
@@ -129,10 +130,59 @@
     },
     "C": {
       "name": "r1-s4-c-seed2",
-      "source_status": "STAGED_PREFIX",
-      "latest_staged_physical_steps": 47134976,
-      "final_checkpoint": null,
-      "train_seed": 2
+      "train_seed": 2,
+      "final_checkpoint": "step-221801",
+      "actual_physical_steps": 56781056,
+      "stop_triggers": [
+        "wall_interval",
+        "wall_limit"
+      ],
+      "gpu": "RTX 4090",
+      "device_peak_sampled_mib": 10468,
+      "process_peak_sampled_mib": 10458,
+      "mean_sampled_device_utilization_percent": 39.985140952645466,
+      "process_wall_s": 7204.0,
+      "python_wall_s": 7200.292230276973,
+      "start_utc": "2026-12-12T13:57:38.070793+00:00",
+      "end_utc": "2026-12-12T15:57:38.362819+00:00",
+      "torch_peak_allocated_bytes": 8696997376,
+      "torch_peak_reserved_bytes": 10166992896,
+      "policy_updates": 5545,
+      "wm_optimizer_steps": 55450,
+      "actor_optimizer_steps": 5545,
+      "critic_optimizer_steps": 110900,
+      "imagined_control_steps": 726794240,
+      "graph_replays_including_first": {
+        "WorldModelLearner": 5542,
+        "ActorCriticPolicyLearner": 5542
+      },
+      "stopped_at_wall_cap": true,
+      "policy_learner_wall_s": 930.2800887862686,
+      "collection_wall_s": 5472.577038339223,
+      "wm_learner_wall_s": 643.439377614879,
+      "number_of_raw_files_rehashed": 60,
+      "changed_parameter_tensors_at_end": {
+        "actor.pt": 36,
+        "critic.pt": 10,
+        "world_model.pt": 14
+      },
+      "endpoint_checkpoint_sha256": {
+        "actor.pt": "79c3139b2fb4589ab33df33019d620791143a17abc7a570954515b6359508b80",
+        "critic.pt": "559888e71e647b28fe6b4bf6487ecadf7cabd0d90c5322fa558e6db9a8e41d08",
+        "effective-config.json": "c1ccd6973607f55f4546faf6ab910363a8b2b616f203b7a80b1159235610ed8b",
+        "sampling-distribution.pt": "f291041083c8fe9fbc25ebe57bc18944e621e9551460844348172b7f5502b51d",
+        "world_model.pt": "dff8b285b8f178ddfac0a5180404643fd83bcf45c156d7a17f6a388ab1639320"
+      },
+      "raw_training_evidence_sha256": {
+        "checkpoint-sha256.txt": "e673cd0b7daf15b650db6091c70abcfa9e693c4deeaec17b4374ee9827491187",
+        "effective-config.json": "c1ccd6973607f55f4546faf6ab910363a8b2b616f203b7a80b1159235610ed8b",
+        "parsed-config.json": "5b7236f2dd49a1d57e5fcb2dcd0968854d0c04da3fbb80879bc6f5b76cade37a",
+        "phases.jsonl": "b9b30bfa06760975b4343003d00cc9ad586d20fb71b04acb5e0226676102fce8",
+        "command.txt": "6bbb384e4a86d37c5234c031ac61a5844e728b50186debbde893eb123c0bb72e",
+        "wall.txt": "990c70fd1ad3e27a22465c4e8bc136ede4510fff1b3d7740e870f28b1244cebb"
+      },
+      "source_status": "NATIVE_COMPLETE",
+      "native_mirror_bytes": 1040741158
     }
   },
   "tracking_diagnostics": {
