@@ -20,3 +20,15 @@ seed 2 C 的[附加原件](seed2c-receipt.json)共 7 件，150,535,995 B，全�
 D seed 2 三动作 C 来源的[附加原件](d2-receipt.json)共 7 件，88,902,336 B，全部通过本机 SHA-256 核验，其中 75,297,879 B 复用已验的相同内容。
 
 D seed 1 三动作 C 来源的[附加原件](d1-receipt.json)共 7 件，88,889,955 B，全部通过本机 SHA-256 核验，其中 75,297,879 B 复用已验的相同内容。
+
+## 全批训练原件回读
+
+12 月 13 日 02:33:43–02:37:48 KST，在本机从逐文件清单重新打开所有训练原件，核对路径、长度和 SHA-256。[全批回执](../../S5/backup.json)的 SHA-256 为 `afdd80e0e5737eaf657aa88d0ac05f33547b02c5927e03c3efba4ba7de259453`。共 **1,896 个路径、19,570,427,606 B**，按内容哈希去重后 1,502 份、17,486,489,811 B。其中 S1/S2 633 项，S3/S4 九组全库训练 645 项，两个新增 D 的八段 520 项，附加记录 98 项。另行核对 S2 云端评分包 2,677,735 B。主评分原始日志有单独的复核流程。大文件保存在本机私有 evidence 目录。Git 中的校验清单可用于核对已有副本，本身无法还原模型。
+
+在具备原始镜像的本机仓根执行[回读器](../../../verify_originals.py)。使用新输出目录以保护此前的回执。
+
+```bash
+out="$(mktemp -d)"
+upstream/supermimic/.venv/bin/python -B comparison/verify_originals.py --output "$out/backup.json"
+cmp comparison/results/S5/backup.json "$out/backup.json"
+```

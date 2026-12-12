@@ -140,6 +140,63 @@ def plot_matched(out, rows, n):
     plt.close(fig)
 
 
+def endpoint_comparison(out, rows, seeds):
+    """Describe coverage and pose at the actual endpoints. No choice of a best checkpoint."""
+    from itertools import combinations
+    from plot_results import METHODS, plt
+    clips = sorted({m['clip'] for m in rows})
+    points = {(r['method'], int(r['train_seed']), r['clip']):r for r in rows}
+    assert len(points) == len(rows) == 3*len(seeds)*len(clips) and len(clips) == 40
+    paired = []
+    for seed in seeds:
+        for ref, other in combinations('ABC', 2):
+            ab = [(points[ref,seed,k], points[other,seed,k]) for k in clips]
+            both = [(a,b) for a,b in ab if a['outcome'] == b['outcome'] == 'complete']
+            def delta(k, sample):
+                return mean(float(b[k])-float(a[k]) for a,b in sample) if sample else None
+            def part(x,y):
+                return mean((float(b[x])-float(a[x]))*(float(b[y])+float(a[y]))/2 for a,b in ab)
+            coverage = part('coverage','executed_interval_reward')
+            reward = part('executed_interval_reward','coverage')
+            nr = delta('normalized_return', ab)
+            assert same(nr, coverage+reward)
+            paired.append(dict(train_seed=seed, method_reference=ref, method_minus=other,
+                               delta_return=nr, coverage_component=coverage, reward_component=reward,
+                               both_complete=len(both), both_complete_delta_nr=delta('normalized_return',both),
+                               both_complete_delta_joint_rms_rad=delta('mean_joint_angle_rms_rad',both),
+                               both_complete_delta_aligned_mpjpe_m=delta('mean_aligned_body_mpjpe_m',both)))
+    write_csv(out/'endpoint-pairs.csv', paired, list(paired[0]))
+    fig, panels = plt.subplots(1,3,figsize=(10,12))
+    fig.subplots_adjust(left=.245, right=.975, top=.883, bottom=.075, wspace=.12)
+    for ax, method in zip(panels, 'ABC'):
+        data = [[points[method,s,k] for s in seeds] for k in clips]
+        values = [[float(p['normalized_return']) for p in line] for line in data]
+        im = ax.imshow(values, vmin=0, vmax=1, aspect='auto', cmap='Blues', interpolation='nearest')
+        for i,line in enumerate(data):
+            for j,p in enumerate(line):
+                value = values[i][j]
+                mark = ' •' if p['outcome']=='complete' else ''
+                ax.text(j, i, f'{value:.3f}'+mark, color='white' if value >= .57 else '#152b40',
+                        ha='center', va='center', fontsize=8.5)
+        ax.set_title(METHODS[method][0], fontsize=11, fontweight='bold', pad=12)
+        ax.set_xticks(range(len(seeds)), [f'Seed {s}' for s in seeds])
+        ax.xaxis.tick_top()
+        ax.set_yticks(range(len(clips)), clips, fontsize=9)
+        ax.tick_params(axis='both', length=0, labelleft=method=='A', pad=6)
+        for i in range(1,len(clips)):
+            if clips[i].split('_')[0] != clips[i-1].split('_')[0]:
+                ax.axhline(i-.5,color='white',lw=.85)
+        ax.spines[:].set_visible(False)
+    fig.suptitle('R1   /   Independent physical tracking at the final checkpoints',
+                 fontsize=16, fontweight='bold', y=.981)
+    fig.text(.5, .945, 'Normalized return by motion   •   A dot after the score means the entire motion was tracked',
+             ha='center', fontsize=10, color='#314961')
+    bar = fig.colorbar(im, cax=fig.add_axes([.30,.042,.60,.009]), orientation='horizontal')
+    bar.ax.tick_params(labelsize=9, length=2)
+    fig.savefig(out/'endpoint-motions.png',dpi=150)
+    plt.close(fig)
+
+
 def summarize(out, roots):
     seeds = list(range(len(roots)))
     runs = load_grids([r / 'evidence' for r in roots],
@@ -176,6 +233,7 @@ def summarize(out, roots):
     for name, rows in [('endpoints', summary), ('endpoint-motions', all_clips), ('motion-summary', by_clip), ('thresholds', thresholds)]:
         write_csv(out / (name + '.csv'), rows, list(rows[0]))
     plot_matched(out, matched, len(seeds))
+    endpoint_comparison(out, all_clips, seeds)
     checks = dict(status='PASS', seeds=seeds, checkpoints=sum(d['validated_score_checkpoints'] for d in proof_list),
                   physical_clip_scores=sum(d['validated_score_clip_rows'] for d in proof_list), repeated_endpoint_clips=len(all_clips),
                   threshold_observations=len(thresholds), threshold_status=dict(Counter(r['status'] for r in thresholds)),
