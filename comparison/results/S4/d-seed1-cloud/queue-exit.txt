@@ -1,0 +1,17 @@
+D1 exit=0
+2026-12-12T16:06:14+00:00 begin r1-s4-d1-c-source-seed1
+2026-12-12T16:27:33+00:00 complete r1-s4-d1-c-source-seed1
+2026-12-12T16:27:34+00:00 begin r1-s4-d1-d-pool-seed1
+2026-12-12T16:28:16+00:00 complete r1-s4-d1-d-pool-seed1
+2026-12-12T16:28:16+00:00 begin r1-s4-d1-d-ppo-seed1
+2026-12-12T16:40:44+00:00 complete r1-s4-d1-d-ppo-seed1
+2026-12-12T16:40:44+00:00 begin r1-s4-d1-d-bptt-seed1
+2026-12-12T16:45:40+00:00 complete r1-s4-d1-d-bptt-seed1
+2026-12-12T16:45:40+00:00 complete r1-s4-d1-d-bptt-seed1
+0 %, 1 MiB, 24080 MiB
+r1-s4-d1-c-source-seed1 complete 40000 1269.39
+r1-s4-d1-d-bptt-seed1 updates 1000 imagined 131072000
+r1-s4-d1-d-bptt-seed1 complete -1 280.84
+r1-s4-d1-d-pool-seed1 complete -1 38.45
+r1-s4-d1-d-ppo-seed1 updates 1000 imagined 131072000
+r1-s4-d1-d-ppo-seed1 complete -1 732.62
