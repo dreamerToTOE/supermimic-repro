@@ -102,11 +102,49 @@ def check_scores(root, seed, proof, actions):
     return summaries, endpoints, thresholds
 
 
+def plot_matched(out, rows, n):
+    """Show only targets where every required method has each of the same n seeds."""
+    from plot_results import METHODS, plt
+    axes = (("physical", 1e6, "Physical steps (M)"), ("wall", 60, "Training time (min)"),
+            ("imagined", 1e6, "Imagined steps (M)"))
+    metrics = (("normalized_return", "Normalized return"), ("complete_clips", "Completed clips (of 40)"))
+    fig, panels = plt.subplots(2, 3, figsize=(14, 7.5), sharey="row", sharex="col")
+    fig.subplots_adjust(left=.07, right=.99, top=.80, bottom=.12, hspace=.15, wspace=.09)
+    for col, (axis, scale, label) in enumerate(axes):
+        for row, (metric, ylabel) in enumerate(metrics):
+            panel = panels[row, col]
+            for method, marker in zip("ABC", "os^"):
+                data = [p for p in rows if p["axis"] == axis and p["n"] == n and p["method"] == method
+                        and p["cohort"] == "all_methods_observed_on_grid" and p["metric"] == metric]
+                if not data:
+                    assert axis == "imagined" and method == "A"
+                    continue
+                name, color = METHODS[method]
+                x = [p["target"] / scale for p in data]
+                panel.errorbar(x, [p["mean"] for p in data], yerr=[p["sample_sd"] for p in data],
+                               label=name, color=color, marker=marker, lw=1.8, ms=6, capsize=4, elinewidth=1.2)
+            if not col:
+                panel.set_ylabel(ylabel, fontsize=11)
+            if row:
+                panel.set_xlabel(label, fontsize=11)
+            panel.set_xticks(x, [f"{v:g}" for v in x])
+            panel.margins(x=.08, y=.11)
+            panel.grid(axis="y", alpha=.35)
+            panel.spines[["top", "right"]].set_visible(False)
+    fig.suptitle("R1   /   Tracking at shared training budgets", y=.972, fontsize=17, fontweight="bold")
+    fig.text(.5, .90, f"40 motions   •   Mean ± sample SD across {n} paired seeds   •   Only fully paired targets",
+             ha="center", color="#394a5b", fontsize=11)
+    fig.legend(*panels[0,0].get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(.5,.887),
+               ncol=3, frameon=False, fontsize=11)
+    fig.savefig(out / "matched.png", dpi=150)
+    plt.close(fig)
+
+
 def summarize(out, roots):
     seeds = list(range(len(roots)))
     runs = load_grids([r / 'evidence' for r in roots],
                       [r / 'evidence/verified-scores/eval-checkpoints.csv' for r in roots], seeds)
-    grid, _, paired, _ = collect_summary(runs, seeds)
+    grid, matched, paired, _ = collect_summary(runs, seeds)
     assert not any(row['status'] in ('SAVED_BUT_UNSCORED', 'NO_RUN_IN_INPUT', 'NO_MATCHING_CHECKPOINT_IN_PREFIX') for row in grid)
     summary, all_clips, thresholds, proof_list = [], [], [], []
     first = read_csv(roots[0] / 'evidence/verified-scores/eval-per-clip.csv')
@@ -137,6 +175,7 @@ def summarize(out, roots):
     out.mkdir()
     for name, rows in [('endpoints', summary), ('endpoint-motions', all_clips), ('motion-summary', by_clip), ('thresholds', thresholds)]:
         write_csv(out / (name + '.csv'), rows, list(rows[0]))
+    plot_matched(out, matched, len(seeds))
     checks = dict(status='PASS', seeds=seeds, checkpoints=sum(d['validated_score_checkpoints'] for d in proof_list),
                   physical_clip_scores=sum(d['validated_score_clip_rows'] for d in proof_list), repeated_endpoint_clips=len(all_clips),
                   threshold_observations=len(thresholds), threshold_status=dict(Counter(r['status'] for r in thresholds)),

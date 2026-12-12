@@ -1,13 +1,23 @@
 {
-  "snapshot_kst": "2026-12-12T23:07:30.265391+09:00",
+  "snapshot_kst": "2026-12-13T00:39:41.307149+09:00",
   "train_seed": 2,
   "eval_seed": 0,
-  "score_points": 19,
-  "score_clips": 760,
+  "score_points": 24,
+  "score_clips": 960,
   "common_nominal_physical_targets": [
-    0
+    0,
+    10240000,
+    20480000,
+    30720000,
+    40960000
   ],
-  "common_nominal_wall_targets_s": [],
+  "common_nominal_wall_targets_s": [
+    1200.0,
+    2400.0,
+    3600.0,
+    4800.0,
+    6000.0
+  ],
   "runs": {
     "A": {
       "name": "r1-s4-a-seed2",
@@ -120,7 +130,7 @@
     "C": {
       "name": "r1-s4-c-seed2",
       "source_status": "STAGED_PREFIX",
-      "latest_staged_physical_steps": 0,
+      "latest_staged_physical_steps": 47134976,
       "final_checkpoint": null,
       "train_seed": 2
     }
