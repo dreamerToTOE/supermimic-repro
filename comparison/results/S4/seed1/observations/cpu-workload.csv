@@ -1,4 +1,4 @@
 seed,method,run,observed_checkpoints,evaluated_clip_count,actual_eval_control_steps,cpu_rollout_seconds_sum,cpu_process_wall_seconds_sum
 1,A,r1-s4-a-seed1,12,480,827370,10784.890167955513,10894.274816877965
-1,B,r1-s4-b-seed1,6,240,447632,5596.628168449184,5649.888517665007
+1,B,r1-s4-b-seed1,10,400,1497636,19490.006841865164,19580.91368890903
 1,C,r1-s4-c-seed1,1,40,1805,25.636204153037397,35.56558914697962

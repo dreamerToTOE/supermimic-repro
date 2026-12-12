@@ -1,0 +1,21 @@
+{
+  "batch": "prior",
+  "runs": [
+    "r1-s1-b-smoke",
+    "r1-s1-b-pilot",
+    "r1-s1-c-smoke",
+    "r1-s1-c-pilot",
+    "r1-s2-b-seed0",
+    "r1-s2-c-seed0",
+    "r1-s3-b-seed0",
+    "r1-s3-c-seed0",
+    "r1-s4-b-seed1"
+  ],
+  "regular_files": 63,
+  "verified_files": 63,
+  "all_bytes": 903690344,
+  "identical_sha_bytes": 677701431,
+  "distinct_transfer_bytes": 225988913,
+  "remote_inventory_sha256": "a620339c274abdff70e3f0e53108293ae1c07164d26263b15218d9d12cc34777",
+  "status": "PASS"
+}
