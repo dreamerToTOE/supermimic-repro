@@ -1,0 +1,65 @@
+{
+  "eval-checkpoints": {
+    "rows": 35,
+    "reconstructed_sha256": "d623b6df6af524de128b4af237e73fec9017f56ec160892e4cda9e182873f89d",
+    "published_sha256": "39f3b988831079166e52b7ef8c0359301cacd0e775d3ad53be44a71c131b5fed",
+    "identical_row_order": false,
+    "matched_by": [
+      "run",
+      "checkpoint"
+    ],
+    "all_fields_equal": true
+  },
+  "eval-per-clip": {
+    "rows": 1400,
+    "reconstructed_sha256": "16d8b34998637356d4eba19bad0cff85b66bf35330ef6dbe8d85cedf91901998",
+    "published_sha256": "e05acb831e1a8d409bc0d0d4d5bc718b0b4f8c3e019472017fb5542ed5402da4",
+    "identical_row_order": false,
+    "matched_by": [
+      "run",
+      "checkpoint",
+      "clip"
+    ],
+    "all_fields_equal": true
+  },
+  "matched-grid-observations": {
+    "rows": 141,
+    "reconstructed_sha256": "ae876169eae05665598e7c7285c50128445257129f18a3c756ce111fcd006a61",
+    "published_sha256": "ae876169eae05665598e7c7285c50128445257129f18a3c756ce111fcd006a61",
+    "identical_row_order": true,
+    "matched_by": [
+      "row_position"
+    ],
+    "all_fields_equal": true
+  },
+  "matched-method-summary": {
+    "rows": 282,
+    "reconstructed_sha256": "3446e17f06f2639b8d4b1f6dbf7aaadc096cfccaeb015c6aaea773856d529f89",
+    "published_sha256": "3446e17f06f2639b8d4b1f6dbf7aaadc096cfccaeb015c6aaea773856d529f89",
+    "identical_row_order": true,
+    "matched_by": [
+      "row_position"
+    ],
+    "all_fields_equal": true
+  },
+  "matched-paired-summary": {
+    "rows": 258,
+    "reconstructed_sha256": "15260a575e6dd8ba238d45eb6778ed951b0f9bf50cab4b8e9ef9392d0653b071",
+    "published_sha256": "15260a575e6dd8ba238d45eb6778ed951b0f9bf50cab4b8e9ef9392d0653b071",
+    "identical_row_order": true,
+    "matched_by": [
+      "row_position"
+    ],
+    "all_fields_equal": true
+  },
+  "within-seed-differences": {
+    "rows": 108,
+    "reconstructed_sha256": "48eba0890d5aae3865fec0c480406d1da245cdb70b95622ced9d6e2dfb915000",
+    "published_sha256": "48eba0890d5aae3865fec0c480406d1da245cdb70b95622ced9d6e2dfb915000",
+    "identical_row_order": true,
+    "matched_by": [
+      "row_position"
+    ],
+    "all_fields_equal": true
+  }
+}

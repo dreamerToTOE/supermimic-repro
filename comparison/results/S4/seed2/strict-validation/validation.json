@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL",
+  "status": "PASS",
   "training_validation": "PASS",
   "train_seed": 2,
   "eval_seed": 0,
@@ -48,24 +48,13 @@
   "actual_coordinates_preserved": true,
   "interpolated_points": 0,
   "priority_checkpoint_count": 33,
-  "validated_score_checkpoints": 33,
-  "validated_score_clip_rows": 1320,
-  "missing_priority_scores": [
-    {
-      "run": "r1-s4-c-seed2",
-      "checkpoint": "step-146290",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed2",
-      "checkpoint": "step-184121",
-      "reason": "no_completed_score"
-    }
-  ],
+  "validated_score_checkpoints": 35,
+  "validated_score_clip_rows": 1400,
+  "missing_priority_scores": [],
   "validated_raw_but_unindexed_scores": [],
   "aggregate_score_inputs_sha256": {
-    "eval-checkpoints.csv": "b4a8e93b97306aeb8f7a0ab0c0b6622b3ab29ca9b60a1efd7bf96eaaae5c7f36",
-    "eval-per-clip.csv": "2e5713bfb0eef0cec15aa3c7659067437ef54e5790c1a148ac48dda59c6e0b86"
+    "eval-checkpoints.csv": "39f3b988831079166e52b7ef8c0359301cacd0e775d3ad53be44a71c131b5fed",
+    "eval-per-clip.csv": "e05acb831e1a8d409bc0d0d4d5bc718b0b4f8c3e019472017fb5542ed5402da4"
   },
   "runs": {
     "A": {

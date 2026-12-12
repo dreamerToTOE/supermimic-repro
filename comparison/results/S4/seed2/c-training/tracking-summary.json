@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "clips": 40,
+  "exact_frozen_scores": 40,
+  "actor_sha256": "79c3139b2fb4589ab33df33019d620791143a17abc7a570954515b6359508b80",
+  "runner_config_sha256": "c1ccd6973607f55f4546faf6ab910363a8b2b616f203b7a80b1159235610ed8b",
+  "evaluator_sha256": "2832cae79ca01e08c0e3508875f3b23601f07a2115a38829a5dd66548f5c20ad",
+  "measurement_source_sha256": "fc88e83eebb06fb856eef201f2463ca5cc5f21428a369f12d8c1bb2fb14bbf1e",
+  "baseline_eval_csv_sha256": "005007647feaa3c89f65610cfa49e355c5b4363d7f75f33731f828280c6243e9",
+  "baseline_eval_summary_sha256": "9c2b436c27c1c51e55b836ffc5dcbdc8f0aaf72bdb1f65a4672cee5dc71707df",
+  "device": "cpu",
+  "seed": 0,
+  "candidate_capacity": 35,
+  "scoring_dt_s": 0.02,
+  "measurement": {
+    "scored_frame": "Reference t used by the action, reward and termination. Index starts at zero per clip.",
+    "scored_state": "Read at termination compute after four physics substeps and before the native forward refresh. Joint qpos is integrated; derived link kinematics lag one 5 ms substep.",
+    "returned_frame": "Reference command returned by the unchanged environment step. It advances to t+1 unless the clip completes or fails.",
+    "returned_pelvis_height_error_vs_scored_frame_m": "Refreshed physical pelvis z at return minus the same scored reference t pelvis z.",
+    "joint_angle_rms_rad": "RMS of direct qpos angle differences across the 29 bounded G1 joints, following the R0 diagnostics.",
+    "global_body_mpjpe_m": "Mean Euclidean world position error over the task's 14 corresponding body links.",
+    "aligned_body_mpjpe_m": "Mean Euclidean body position error using the native yaw/xy-aligned target cache. Reference pelvis height is retained.",
+    "pelvis_height_error_m": "Signed actual minus reference pelvis z. Absolute aggregates are reported separately.",
+    "coverage": "Error aggregates describe executed steps, including the last scored step. They do not fill the unexecuted tail of a failed clip."
+  },
+  "baseline_proof_sha256": "abd04703213c7b18d0471fd21431ccb5055b4986575cfd0210d5fa7f2cff1c75",
+  "measurement_schedule": "independent_full_manifest_then_verify_primary"
+}

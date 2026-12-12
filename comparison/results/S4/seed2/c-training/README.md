@@ -10,9 +10,11 @@ RTX 4090，训练 seed 2，256 个环境，40 条动作。Python 于 12-12 22:57
 
 ## 固定协议 CPU 评分
 
-本组完成 10/12 个点，400 条独立记录，合计执行 3,469,629 步。各进程墙钟相加 56,466.94 秒，含并发重叠。[各点结果](../evidence/verified-scores/eval-checkpoints.csv) · [逐动作分数](../evidence/verified-scores/eval-per-clip.csv) · [主评输出哈希](../evidence/score-proofs.csv)
+本组完成 12/12 个点，480 条独立记录，合计执行 4,301,968 步。各进程墙钟相加 68,849.65 秒，含并发重叠。[各点结果](../evidence/verified-scores/eval-checkpoints.csv) · [逐动作分数](../evidence/verified-scores/eval-per-clip.csv) · [主评输出哈希](../evidence/score-proofs.csv)
 
 法定末点回报 **0.8222331**，完整跟踪 **37/40**，共执行 436,865/441,140 步。失败判据为`anchor_pos` 1 条、`anchor_ori` 2 条。broadphase／narrowphase／CCD／约束／线搜索／求解器告警分别为 1176／0／0／0／23／0。
+
+误差复跑与主评 40/40 条完全一致。按各动作执行区间等权，关节 RMS 0.10830 rad，骨盆高度 MAE 0.01448 m，全局／对齐 MPJPE 1.16198／0.03628 m。短轨迹会截断漂移，须同时查阅覆盖。[误差口径](tracking-summary.json) · [逐动作误差](tracking-errors.csv)
 
 ## 采集、更新和归档
 
