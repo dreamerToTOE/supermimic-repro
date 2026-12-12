@@ -1,0 +1,9 @@
+seed,method,run,target,target_type,status,bracket_below_checkpoint,bracket_below_train_physical_steps,bracket_below_training_wall_s,bracket_below_normalized_return,bracket_at_or_above_checkpoint,bracket_at_or_above_train_physical_steps,bracket_at_or_above_training_wall_s,bracket_at_or_above_normalized_return,observed_below_through_checkpoint,observed_below_through_train_physical_steps,observed_below_through_training_wall_s,observed_below_through_normalized_return,observed_hit_after_gap_checkpoint,observed_hit_after_gap_train_physical_steps,observed_hit_after_gap_training_wall_s,observed_hit_after_gap_normalized_return,first_unscored_checkpoint,contiguous_checkpoint_count,observed_score_count
+1,A,r1-s4-a-seed1,0.75,local,right_censored,,,,,,,,,step-235840,60375040,7200.355924776988,0.0017902938469732024,,,,,,12,12
+1,A,r1-s4-a-seed1,0.78,local,right_censored,,,,,,,,,step-235840,60375040,7200.355924776988,0.0017902938469732024,,,,,,12,12
+1,A,r1-s4-a-seed1,0.8,local,right_censored,,,,,,,,,step-235840,60375040,7200.355924776988,0.0017902938469732024,,,,,,12,12
+1,A,r1-s4-a-seed1,0.82,paper_reference,right_censored,,,,,,,,,step-235840,60375040,7200.355924776988,0.0017902938469732024,,,,,,12,12
+1,B,r1-s4-b-seed1,0.75,local,right_censored,,,,,,,,,step-000000,0,22.826794669032097,0.00147869749794912,,,,,,1,1
+1,B,r1-s4-b-seed1,0.78,local,right_censored,,,,,,,,,step-000000,0,22.826794669032097,0.00147869749794912,,,,,,1,1
+1,B,r1-s4-b-seed1,0.8,local,right_censored,,,,,,,,,step-000000,0,22.826794669032097,0.00147869749794912,,,,,,1,1
+1,B,r1-s4-b-seed1,0.82,paper_reference,right_censored,,,,,,,,,step-000000,0,22.826794669032097,0.00147869749794912,,,,,,1,1

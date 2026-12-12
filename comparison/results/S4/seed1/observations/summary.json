@@ -1,0 +1,9 @@
+{
+  "observed_common_triplets": 0,
+  "unscored_common_triplets": 0,
+  "observed_score_checkpoints": 13,
+  "interpolated_points": 0,
+  "checkpoint_budget_differences_calculated": 0,
+  "threshold_basis": "Contiguous scored prefix of all actual saved checkpoints, beginning at the first save",
+  "cpu_duration_basis": "Sum of process/rollout durations, overlaps included; no batch wall inferred"
+}
