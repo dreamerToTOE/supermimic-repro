@@ -1,0 +1,32 @@
+# 在复现仓根执行。只做离线复核，不启动训练。
+set -eu
+py=upstream/supermimic/.venv/bin/python
+out="$(mktemp -d)"
+export CUDA_VISIBLE_DEVICES= MUJOCO_GL=disable OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+
+# 跨种子汇总只需归档分支的结果和绘图库。
+"$py" -B comparison/summarize_online.py --out-dir "$out/online"
+"$py" -B comparison/summarize_frozen.py --out-dir "$out/frozen"
+s0=comparison/results/S3/evidence
+s1=comparison/results/S4/seed1/evidence
+s2=comparison/results/S4/seed2/evidence
+python3 -B comparison/matched_stats.py --grid "$s0" "$s1" "$s2" \
+  --scores "$s0/validated-score-checkpoints.csv" "$s1/verified-scores/eval-checkpoints.csv" \
+    "$s2/verified-scores/eval-checkpoints.csv" --seeds 0 1 2 --out-dir "$out/matched"
+
+# 以下检查还需要本机私有的训练原件和逐点评分证明。
+"$py" -B comparison/verify_originals.py --output "$out/backup.json"
+"$py" -B comparison/verify_score_timing.py --out-dir "$out/timing"
+cmp comparison/results/S5/backup.json "$out/backup.json"
+cmp comparison/results/S5/timing/cpu-time.json "$out/timing/cpu-time.json"
+for n in 1 2; do
+  d=evidence/r1-s4/d-seed$n
+  python3 -B comparison/validate_s4_pair.py --seed "$n" --runs "$d/remote-runs" \
+    --scores "$d/local-primary" --out-dir "$out/d-seed$n"
+  raw=evidence/r1-s4/seed$n/remote-runs
+  "$py" -B comparison/aggregate_s4.py --seed "$n" --out-dir "$out/seed$n-scores"
+  "$py" -B comparison/validate_s4_seed.py --seed "$n" --a "$raw/r1-s4-a-seed$n" \
+    --b "$raw/r1-s4-b-seed$n" --c "$raw/r1-s4-c-seed$n" \
+    --scores "$out/seed$n-scores" --out-dir "$out/seed$n-checked"
+done
+printf '%s\n' "$out"

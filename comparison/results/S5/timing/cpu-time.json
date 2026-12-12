@@ -1,0 +1,97 @@
+{
+  "online-0": {
+    "checkpoints": 34,
+    "clips": 1360,
+    "actual_steps": 7202658,
+    "external_sum_s": 101659.25573204801,
+    "active_union_s": 26449.901089,
+    "overall_span_s": 30102.997942,
+    "first_utc": "2026-12-11T18:25:22.240345+00:00",
+    "last_utc": "2026-12-12T02:47:05.238287+00:00"
+  },
+  "online-1": {
+    "checkpoints": 34,
+    "clips": 1360,
+    "actual_steps": 6694476,
+    "external_sum_s": 93931.36464793797,
+    "active_union_s": 25499.70582,
+    "overall_span_s": 29824.885692,
+    "first_utc": "2026-12-12T03:46:30.046334+00:00",
+    "last_utc": "2026-12-12T12:03:34.932026+00:00"
+  },
+  "online-2": {
+    "checkpoints": 35,
+    "clips": 1400,
+    "actual_steps": 6766393,
+    "external_sum_s": 105614.24103974696,
+    "active_union_s": 27275.203265,
+    "overall_span_s": 27768.118031,
+    "first_utc": "2026-12-12T11:16:38.603959+00:00",
+    "last_utc": "2026-12-12T18:59:26.721990+00:00"
+  },
+  "online": {
+    "checkpoints": 103,
+    "clips": 4120,
+    "actual_steps": 20663527,
+    "external_sum_s": 301204.8614197329,
+    "active_union_s": 76691.588444,
+    "overall_span_s": 88444.481645,
+    "first_utc": "2026-12-11T18:25:22.240345+00:00",
+    "last_utc": "2026-12-12T18:59:26.721990+00:00"
+  },
+  "frozen-0": {
+    "checkpoints": 13,
+    "clips": 39,
+    "actual_steps": 117321,
+    "external_sum_s": 1568.3110544359952,
+    "active_union_s": 1518.292086,
+    "overall_span_s": 48058.790492,
+    "first_utc": "2026-12-11T15:42:32.779560+00:00",
+    "last_utc": "2026-12-12T05:03:31.570052+00:00"
+  },
+  "frozen-1": {
+    "checkpoints": 13,
+    "clips": 39,
+    "actual_steps": 106862,
+    "external_sum_s": 1735.1660374410567,
+    "active_union_s": 1666.2634170000001,
+    "overall_span_s": 1668.085796,
+    "first_utc": "2026-12-12T17:48:46.968326+00:00",
+    "last_utc": "2026-12-12T18:16:35.054122+00:00"
+  },
+  "frozen-2": {
+    "checkpoints": 13,
+    "clips": 39,
+    "actual_steps": 117917,
+    "external_sum_s": 1919.7802899470553,
+    "active_union_s": 661.803784,
+    "overall_span_s": 661.803784,
+    "first_utc": "2026-12-12T18:16:36.552932+00:00",
+    "last_utc": "2026-12-12T18:27:38.356716+00:00"
+  },
+  "frozen": {
+    "checkpoints": 39,
+    "clips": 117,
+    "actual_steps": 342100,
+    "external_sum_s": 5223.257381824107,
+    "active_union_s": 3846.359287,
+    "overall_span_s": 96305.577156,
+    "first_utc": "2026-12-11T15:42:32.779560+00:00",
+    "last_utc": "2026-12-12T18:27:38.356716+00:00"
+  },
+  "all": {
+    "checkpoints": 142,
+    "clips": 4237,
+    "actual_steps": 21005627,
+    "external_sum_s": 306428.11880155705,
+    "active_union_s": 77829.388326,
+    "overall_span_s": 98213.94243,
+    "first_utc": "2026-12-11T15:42:32.779560+00:00",
+    "last_utc": "2026-12-12T18:59:26.721990+00:00"
+  },
+  "diagnostic_repeats_separate": {
+    "clips": 360,
+    "actual_steps": 2621314,
+    "internal_evaluator_sum_s": 38012.21562930697
+  }
+}
