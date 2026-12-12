@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "files": 633,
+  "apparent_bytes": 4317899898,
+  "matches": {
+    "original": 624,
+    "reuse": 5,
+    "separate_download": 4
+  },
+  "manifest_sha256": "afdbd316573ebcd097a6518617244473e73e7ea3458e13af2baeafbb039219cc",
+  "remote_inventory_sha256": "3355bb931ae49f114dcf75be7cbfe5d6752547cc7366fb48dfe87f987fba9d83",
+  "checked_against": "Remote run SHA-256 for regular files, existing remote checkpoint manifest for completed payloads, direct hashes for first failed smoke. Logger subdirectories verified separately except M logs."
+}
