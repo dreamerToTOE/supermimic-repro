@@ -10,7 +10,7 @@ from score_saved import checkpoint_entries, checkpoint_events
 from validate_s1 import finite_metrics, gpu_evidence, records, require, sha256, single
 
 
-def validate_run(run, method, scores):
+def validate_run(run, method, scores, *, seed=0, source_endpoint_only=False):
     phases = records(run / "phases.jsonl")
     finite_metrics(phases)
     complete = single(phases, "complete")
@@ -26,7 +26,7 @@ def validate_run(run, method, scores):
     relevant = [row for row in scores if row["run"] == run.name]
     run_scores = {row["checkpoint"]: row for row in relevant}
     endpoint = max(snapshots, key=lambda step: int(step[5:]))
-    required = set(entries)
+    required = {endpoint} if method == "C" and source_endpoint_only else set(entries)
     if method.startswith("D-"):
         required = {step for step in entries if int(step[5:]) % 200 == 0} | {endpoint}
     require(len(relevant) == len(run_scores) and required <= run_scores.keys() <= entries.keys(),
@@ -34,7 +34,7 @@ def validate_run(run, method, scores):
     for checkpoint, row in run_scores.items():
         snapshot = snapshots[checkpoint]
         require(
-            row["status"] == "PASS" and row["eval_clips"] == "3" and row["train_seed"] == "0"
+            row["status"] == "PASS" and row["eval_clips"] == "3" and row["train_seed"] == str(seed)
             and entries[checkpoint]["actor.pt"] == row["actor_sha256"]
             and entries[checkpoint]["effective-config.json"] == row["runner_config_sha256"]
             and snapshot["train_physical_steps"] == int(row["train_physical_steps"])
@@ -50,7 +50,7 @@ def validate_run(run, method, scores):
     }
     if method in {"A", "B", "C"}:
         config = single(phases, "run_config")
-        require((config["seed"], config["envs"], config["motion_clips"]) == (0, 256, 3), "Wrong training data or seed")
+        require((config["seed"], config["envs"], config["motion_clips"]) == (seed, 256, 3), "Wrong training data or seed")
         actual = final["train_physical_steps"]
         cap = 10_240_000 if method == "A" else 10_240_256
         require(0 < actual <= cap, f"Incorrect budget: {run.name}")
@@ -82,25 +82,17 @@ def validate_run(run, method, scores):
     return result
 
 
-def validate(args):
-    with args.scores.open(newline="") as stream:
-        scores = list(csv.DictReader(stream))
-    methods = ("A", "B", "C", "D-PPO", "D-BPTT")
-    runs = {
-        method: validate_run(args.runs / f"r1-s2-{method.lower()}-seed0", method, scores)
-        for method in methods
-    }
-    ppo, bptt = (runs[method] for method in methods[-2:])
+def validate_pair(runs, pool, seed):
+    ppo, bptt = (runs[method] for method in ("D-PPO", "D-BPTT"))
     require(ppo["fixed_start"] | {"mode": None, "wall_seconds": None}
             == bptt["fixed_start"] | {"mode": None, "wall_seconds": None},
             "Fixed source weights, seed, initial actor/critic or score starts differ")
     require(ppo["initial_outputs"] == bptt["initial_outputs"], "Initial fixed-input outputs differ")
     shared_count = min(len(ppo["indices"]), len(bptt["indices"]))
     require(ppo["indices"][:shared_count] == bptt["indices"][:shared_count], "D policy starts diverged")
-    pool = args.runs / "r1-s2-d-shared-seed0.pt"
     metadata = json.loads(pool.with_suffix(".pt.json").read_text())
     require(sha256(pool) == metadata["pool_sha256"] == ppo["fixed_start"]["pool_sha256"], "Pool digest mismatch")
-    require(metadata["real_control_steps"] == 16384 and metadata["seed"] == 0, "Wrong fixed start acquisition")
+    require(metadata["real_control_steps"] == 16384 and metadata["seed"] == seed, "Wrong fixed start acquisition")
     motion_errors = metadata["prediction_diagnostic"]["motion_results"]
     require(len(motion_errors) == 3, "No per-motion held-out WM test")
     for motion, horizons in motion_errors.items():
@@ -112,7 +104,18 @@ def validate(args):
     require(source == metadata["source_sha256"]
             == {name: runs["C"]["endpoint_hashes"][name] for name in source},
             "D did not load the preregistered C endpoint")
+    return shared_count, source
 
+
+def validate(args):
+    with args.scores.open(newline="") as stream:
+        scores = list(csv.DictReader(stream))
+    methods = ("A", "B", "C", "D-PPO", "D-BPTT")
+    runs = {
+        method: validate_run(args.runs / f"r1-s2-{method.lower()}-seed0", method, scores)
+        for method in methods
+    }
+    shared_count, source = validate_pair(runs, args.runs / "r1-s2-d-shared-seed0.pt", 0)
     bench = args.runs / "r1-s2-m-seed0"
     bench_config = json.loads((bench / "config.json").read_text())
     require(bench_config["checkpoint_sha256"] == {name: source[name] for name in bench_config["checkpoint_sha256"]},
