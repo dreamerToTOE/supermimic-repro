@@ -14,3 +14,5 @@ d=evidence/r1-s4/d-seed0
 python3 -B comparison/validate_s4_pair.py --seed 0 --runs evidence/r1-s2/remote-runs \
   --scores "$s"/{c,d-ppo,d-bptt-*-local} "$d/local-bptt-zero" --out-dir "$d/recheck"
 ```
+
+按相同的起点和独立评分汇总[两支的全部共同观测](paired-observations.csv)、[预训练及策略优化的分项计时](timing.csv)和[按动作、预测时域拆开的误差](wm-prediction-error.csv)。原始阶段日志沿用 [S2 目录](../../S2/report.md)。D-PPO 的完整 GPU 采样比初次传输多 4 个训练结束后的空闲样本，峰值相同，见[清点证明](../backup/README.md)。
