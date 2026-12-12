@@ -14,7 +14,8 @@
       1
     ],
     "C": [
-      0
+      0,
+      1
     ]
   },
   "physical_matching": "registered interaction target; actual steps on each legal saved boundary",
