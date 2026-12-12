@@ -1,2 +1,2 @@
 method,run,train_seed,checkpoint,priority_reasons,actual_physical_steps,actual_boundary_wall_s,nominal_step_target,nominal_wall_targets,score_status
-A,r1-s4-a-seed2,2,step-236928,endpoint,60653568,7200.0284211160615,,7200.0,UNSCORED
+A,r1-s4-a-seed2,2,step-236928,endpoint,60653568,7200.0284211160615,,7200.0,PASS

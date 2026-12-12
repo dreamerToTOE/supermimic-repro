@@ -1,9 +1,9 @@
 seed,method,run,target,target_type,status,bracket_below_checkpoint,bracket_below_train_physical_steps,bracket_below_training_wall_s,bracket_below_normalized_return,bracket_at_or_above_checkpoint,bracket_at_or_above_train_physical_steps,bracket_at_or_above_training_wall_s,bracket_at_or_above_normalized_return,observed_below_through_checkpoint,observed_below_through_train_physical_steps,observed_below_through_training_wall_s,observed_below_through_normalized_return,observed_hit_after_gap_checkpoint,observed_hit_after_gap_train_physical_steps,observed_hit_after_gap_training_wall_s,observed_hit_after_gap_normalized_return,first_unscored_checkpoint,contiguous_checkpoint_count,observed_score_count
-2,A,r1-s4-a-seed2,0.75,local,right_censored,,,,,,,,,step-000000,0,22.062692971085198,0.0016794079224229925,,,,,step-037952,1,4
-2,A,r1-s4-a-seed2,0.78,local,right_censored,,,,,,,,,step-000000,0,22.062692971085198,0.0016794079224229925,,,,,step-037952,1,4
-2,A,r1-s4-a-seed2,0.8,local,right_censored,,,,,,,,,step-000000,0,22.062692971085198,0.0016794079224229925,,,,,step-037952,1,4
-2,A,r1-s4-a-seed2,0.82,paper_reference,right_censored,,,,,,,,,step-000000,0,22.062692971085198,0.0016794079224229925,,,,,step-037952,1,4
-2,B,r1-s4-b-seed2,0.75,local,unobserved_at_initial_checkpoint,,,,,,,,,,,,,,,,,step-000000,0,0
-2,B,r1-s4-b-seed2,0.78,local,unobserved_at_initial_checkpoint,,,,,,,,,,,,,,,,,step-000000,0,0
-2,B,r1-s4-b-seed2,0.8,local,unobserved_at_initial_checkpoint,,,,,,,,,,,,,,,,,step-000000,0,0
-2,B,r1-s4-b-seed2,0.82,paper_reference,unobserved_at_initial_checkpoint,,,,,,,,,,,,,,,,,step-000000,0,0
+2,A,r1-s4-a-seed2,0.75,local,right_censored,,,,,,,,,step-236928,60653568,7200.0284211160615,0.15687462622849266,,,,,,12,12
+2,A,r1-s4-a-seed2,0.78,local,right_censored,,,,,,,,,step-236928,60653568,7200.0284211160615,0.15687462622849266,,,,,,12,12
+2,A,r1-s4-a-seed2,0.8,local,right_censored,,,,,,,,,step-236928,60653568,7200.0284211160615,0.15687462622849266,,,,,,12,12
+2,A,r1-s4-a-seed2,0.82,paper_reference,right_censored,,,,,,,,,step-236928,60653568,7200.0284211160615,0.15687462622849266,,,,,,12,12
+2,B,r1-s4-b-seed2,0.75,local,right_censored,,,,,,,,,step-050923,13036288,2400.0053149680607,0.022573835036871808,,,,,step-077949,4,4
+2,B,r1-s4-b-seed2,0.78,local,right_censored,,,,,,,,,step-050923,13036288,2400.0053149680607,0.022573835036871808,,,,,step-077949,4,4
+2,B,r1-s4-b-seed2,0.8,local,right_censored,,,,,,,,,step-050923,13036288,2400.0053149680607,0.022573835036871808,,,,,step-077949,4,4
+2,B,r1-s4-b-seed2,0.82,paper_reference,right_censored,,,,,,,,,step-050923,13036288,2400.0053149680607,0.022573835036871808,,,,,step-077949,4,4
