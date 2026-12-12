@@ -1,0 +1,13 @@
+{
+  "batch": "d2",
+  "runs": [
+    "r1-s4-d2-c-source-seed2"
+  ],
+  "regular_files": 7,
+  "verified_files": 7,
+  "all_bytes": 88902336,
+  "identical_sha_bytes": 75297879,
+  "distinct_transfer_bytes": 13604457,
+  "remote_inventory_sha256": "d033ac48da7027f72458b0ef1d3f685fe0b5140edfd03069da17db05e00f6351",
+  "status": "PASS"
+}

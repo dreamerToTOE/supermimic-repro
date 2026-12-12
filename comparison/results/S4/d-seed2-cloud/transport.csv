@@ -1,0 +1,4 @@
+run,files,original_bytes,already_received_prefix_bytes,compressed_bytes,transport_manifest_sha256
+r1-s4-d2-c-source-seed2,16,411479752,0,247764416,0a21e44bab8bd06375314c7cce2ba462578afe9fa791035683782dc93f7dee62
+r1-s4-d2-d-bptt-seed2,40,806150440,0,487955308,0389e6d67cec3c7ee534d78c121650831aebe8b2a238835edd0888c43f6727bc
+r1-s4-d2-d-ppo-seed2,40,806150440,0,498802167,92c0171b508fc807739318ceb493d4f7fe10af6bfb82ea5c2cb6f192c9263b53
