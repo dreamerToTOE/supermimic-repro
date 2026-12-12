@@ -1,0 +1,34 @@
+{
+  "expected_seeds": [
+    0,
+    1,
+    2
+  ],
+  "training_seed_identity": "explicit grid seed, or pinned exact S3 run and matching seed-zero score",
+  "observed_run_seeds_per_method": {
+    "A": [
+      0,
+      1,
+      2
+    ],
+    "B": [
+      0,
+      1,
+      2
+    ],
+    "C": [
+      0,
+      1
+    ]
+  },
+  "physical_matching": "registered interaction target; actual steps on each legal saved boundary",
+  "wall_matching": "registered seconds since Python entry; actual saved boundary time retained",
+  "online_imagined_matching": "exact positive B/C imagined step count; earliest saved boundary on ties",
+  "primary_cohort": "all required methods scored at the target for the same seed",
+  "descriptive_cohorts": "observed method alone or observed pair in the same seed",
+  "paired_difference_direction": "metric(method_minus) - metric(method_reference)",
+  "unmatched_endpoints": "excluded unless marked as a registered physical, wall, or matched B/C imagined target",
+  "sample_sd_requires_n": 2,
+  "interpolated_points": 0,
+  "missing_score_values_imputed": 0
+}

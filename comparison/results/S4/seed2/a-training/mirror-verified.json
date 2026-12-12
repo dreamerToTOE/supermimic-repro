@@ -1,0 +1,13 @@
+{
+  "scope": "native_checkpoints_and_original_run_logs",
+  "seed": 2,
+  "run": "r1-s4-a-seed2",
+  "endpoint": "step-236928",
+  "checkpoint_count": 12,
+  "verified_files": 71,
+  "reused_scoring_inputs": 0,
+  "verified_bytes": 1207327979,
+  "status": "PASS",
+  "checkpoint_manifest_sha256": "d9d71f9d5fe1fb9cc0a4c16d6a120d6522d2c6765fdf9054ce1117ec5343c176",
+  "inventory_sha256": "9367b729a64813a24068e77b336355f5700d36a19127d3a69177f735c3957384"
+}
