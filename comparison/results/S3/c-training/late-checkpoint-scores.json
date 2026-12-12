@@ -1,0 +1,68 @@
+[
+  {
+    "checkpoint": "step-200001",
+    "physical_train_steps": 51200256,
+    "training_boundary_s": 6606.899938318995,
+    "normalized_return": 0.8259973218119623,
+    "complete_clips": 40,
+    "clips": 40,
+    "physical_eval_steps": 441140,
+    "reference_steps": 441140,
+    "independent_cpu_wall_s": 6156.409864919988,
+    "candidate_capacity": 35,
+    "actor_sha256": "6e64a4d2d05321df5d5e9df8ed018ad7922b75d3da3ff303a0c7a5c880b925b1",
+    "effective_config_sha256": "8e1576cc00d206e12417953f0d5aa9ecd0050d793c10afffe4767290a6eb8ce3",
+    "original_scoring_files_sha256": {
+      "eval.csv": "fb376dd8ec49c1c778feea0eb724c5f8bb0d530d853e801e0f2df19c261e9810",
+      "eval-summary.json": "716292fbb12e310ebf6f8790835742f433e14d302ee2130db7f130d9c4afcf5a",
+      "eval.log": "073f20f544f3c63789e03801989938de21895861bc0d9b632885ec9c62e900b3"
+    },
+    "early_stops": []
+  },
+  {
+    "checkpoint": "step-219287",
+    "physical_train_steps": 56137472,
+    "training_boundary_s": 7200.012142871972,
+    "normalized_return": 0.777842047092167,
+    "complete_clips": 35,
+    "clips": 40,
+    "physical_eval_steps": 412803,
+    "reference_steps": 441140,
+    "independent_cpu_wall_s": 5907.798992876982,
+    "candidate_capacity": 35,
+    "actor_sha256": "ab4bf925ced620dfcf1ae829103bb86aecdeda2e2ca5f28013f5ca87785d6902",
+    "effective_config_sha256": "8e1576cc00d206e12417953f0d5aa9ecd0050d793c10afffe4767290a6eb8ce3",
+    "original_scoring_files_sha256": {
+      "eval.csv": "f4e878e2cec4461d433c3a3634b9832595296ef60593147f736721e9da3e3e3f",
+      "eval-summary.json": "b0521bad65a74a9fa44e1264e9379700a6754dc94e5ba051191028d0638df09b",
+      "eval.log": "f70039753f8a8c739dd6f38542cdbbef2222b3d74e6c00449f4f913bf05c89c6"
+    },
+    "early_stops": [
+      {
+        "clip": "dance2_subject1",
+        "failure_reason": "anchor_pos",
+        "steps": 8300
+      },
+      {
+        "clip": "dance2_subject4",
+        "failure_reason": "anchor_ori",
+        "steps": 3056
+      },
+      {
+        "clip": "fallAndGetUp1_subject1",
+        "failure_reason": "anchor_pos",
+        "steps": 5870
+      },
+      {
+        "clip": "fallAndGetUp2_subject3",
+        "failure_reason": "anchor_pos",
+        "steps": 2106
+      },
+      {
+        "clip": "fight1_subject5",
+        "failure_reason": "anchor_pos",
+        "steps": 3750
+      }
+    ]
+  }
+]
