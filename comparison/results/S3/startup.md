@@ -12,3 +12,5 @@ bash comparison/run_formal.sh C 0 240000 r1-s3-c-seed0
 ```
 
 流式评分使用各组已完成的 `checkpoint_boundary` 和逐文件 SHA-256，按相同冻结环境在本机执行。最终以原训练清单重新核对已经评分的 checkpoint。当前阶段的启动快照与每次传输在本机 `evidence/r1-s3/` 保留。
+
+[三组生效配置、执行参数、复跑命令与首次更新计时](config-evidence.md)

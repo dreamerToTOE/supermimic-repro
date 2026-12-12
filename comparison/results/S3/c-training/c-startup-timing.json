@@ -1,0 +1,291 @@
+{
+  "run": "r1-s3-c-seed0",
+  "source_phases_sha256": "1b2a09462c146de78ed6c4e7f5e0b1f83d2eccde7a2538f1598f72ed6007cef3",
+  "source_wall_sha256": "71472ba5995a06fe91eab84699af8150e7ef35ce429139b9f13cebc17e6cafe5",
+  "original_process_wall": "2:00:06",
+  "first_world_model_update_host_seconds": 3.955358536913991,
+  "first_actor_bptt_update_host_seconds": 291.094196327962,
+  "capture_to_first_replay_logged_spans": [
+    {
+      "learner": "WorldModelLearner",
+      "iteration": 160,
+      "logged_span_seconds": 0.4635696290060878
+    },
+    {
+      "learner": "ActorCriticPolicyLearner",
+      "iteration": 160,
+      "logged_span_seconds": 0.6429004749516025
+    }
+  ],
+  "interpretation": "The initial host windows include warm-up, compilation when triggered, and actual execution. The logs do not isolate compiler-only wall time. C followed A and B in the same environment and cache path.",
+  "phase_excerpt": [
+    {
+      "event": "python_entry",
+      "utc": "2026-12-11T22:24:53.044624+00:00",
+      "elapsed_s": 0.00028420204762369394,
+      "iteration": -1
+    },
+    {
+      "event": "imports_ready",
+      "utc": "2026-12-11T22:25:04.407468+00:00",
+      "elapsed_s": 11.363130294950679,
+      "iteration": -1
+    },
+    {
+      "event": "assets_and_env_begin",
+      "utc": "2026-12-11T22:25:05.037681+00:00",
+      "elapsed_s": 11.993335659964941,
+      "iteration": -1
+    },
+    {
+      "event": "motion_asset_load_begin",
+      "utc": "2026-12-11T22:25:06.622445+00:00",
+      "elapsed_s": 13.578105765976943,
+      "iteration": -1
+    },
+    {
+      "event": "motion_asset_load_end",
+      "utc": "2026-12-11T22:25:07.157392+00:00",
+      "elapsed_s": 14.113055799971335,
+      "wall_s": 0.5349593020509928,
+      "iteration": -1
+    },
+    {
+      "event": "assets_and_env_end",
+      "utc": "2026-12-11T22:25:20.662499+00:00",
+      "elapsed_s": 27.618167186970823,
+      "wall_s": 15.624370497069322,
+      "iteration": -1
+    },
+    {
+      "event": "replay_allocation_begin",
+      "utc": "2026-12-11T22:25:21.569531+00:00",
+      "elapsed_s": 28.525196227012202,
+      "iteration": -1
+    },
+    {
+      "event": "replay_allocation_end",
+      "utc": "2026-12-11T22:25:21.571097+00:00",
+      "elapsed_s": 28.52675326995086,
+      "wall_s": 0.001689546974375844,
+      "iteration": -1
+    },
+    {
+      "event": "policy_construction_begin",
+      "utc": "2026-12-11T22:25:21.576735+00:00",
+      "elapsed_s": 28.532386190025136,
+      "iteration": -1
+    },
+    {
+      "event": "policy_construction_end",
+      "utc": "2026-12-11T22:25:21.653992+00:00",
+      "elapsed_s": 28.6096517740516,
+      "wall_s": 0.0771095339441672,
+      "iteration": -1
+    },
+    {
+      "event": "run_config",
+      "utc": "2026-12-11T22:25:21.657027+00:00",
+      "elapsed_s": 28.612692208960652,
+      "iteration": -1,
+      "envs": 256,
+      "motion_clips": 40,
+      "seed": 0
+    },
+    {
+      "event": "wm_begin",
+      "utc": "2026-12-11T22:25:38.744408+00:00",
+      "elapsed_s": 45.70006814098451,
+      "iteration": 40
+    },
+    {
+      "event": "wm_end",
+      "utc": "2026-12-11T22:25:42.701937+00:00",
+      "elapsed_s": 49.65760469797533,
+      "wall_s": 3.955358536913991,
+      "iteration": 40
+    },
+    {
+      "event": "actor_bptt_begin",
+      "utc": "2026-12-11T22:25:42.703104+00:00",
+      "elapsed_s": 49.65876096196007,
+      "iteration": 40
+    },
+    {
+      "event": "actor_bptt_end",
+      "utc": "2026-12-11T22:30:33.797844+00:00",
+      "elapsed_s": 340.7535133740166,
+      "wall_s": 291.094196327962,
+      "iteration": 40
+    },
+    {
+      "event": "wm_begin",
+      "utc": "2026-12-11T22:30:34.908714+00:00",
+      "elapsed_s": 341.86437514598947,
+      "iteration": 80
+    },
+    {
+      "event": "wm_end",
+      "utc": "2026-12-11T22:30:35.112092+00:00",
+      "elapsed_s": 342.0677603239892,
+      "wall_s": 0.20101413899101317,
+      "iteration": 80
+    },
+    {
+      "event": "actor_bptt_begin",
+      "utc": "2026-12-11T22:30:35.113329+00:00",
+      "elapsed_s": 342.06898645695765,
+      "iteration": 80
+    },
+    {
+      "event": "actor_bptt_end",
+      "utc": "2026-12-11T22:30:37.488024+00:00",
+      "elapsed_s": 344.4436934510013,
+      "wall_s": 2.3743520099669695,
+      "iteration": 80
+    },
+    {
+      "event": "wm_begin",
+      "utc": "2026-12-11T22:30:38.583942+00:00",
+      "elapsed_s": 345.5396032970166,
+      "iteration": 120
+    },
+    {
+      "event": "wm_end",
+      "utc": "2026-12-11T22:30:38.750256+00:00",
+      "elapsed_s": 345.7059201670345,
+      "wall_s": 0.164075537933968,
+      "iteration": 120
+    },
+    {
+      "event": "actor_bptt_begin",
+      "utc": "2026-12-11T22:30:38.751420+00:00",
+      "elapsed_s": 345.7070768090198,
+      "iteration": 120
+    },
+    {
+      "event": "actor_bptt_end",
+      "utc": "2026-12-11T22:30:39.092280+00:00",
+      "elapsed_s": 346.0479434779845,
+      "wall_s": 0.34055043605621904,
+      "iteration": 120
+    },
+    {
+      "event": "wm_begin",
+      "utc": "2026-12-11T22:30:40.181762+00:00",
+      "elapsed_s": 347.1374200510327,
+      "iteration": 160
+    },
+    {
+      "event": "capture_begin",
+      "utc": "2026-12-11T22:30:40.192500+00:00",
+      "elapsed_s": 347.1481567909941,
+      "iteration": 160,
+      "learner": "WorldModelLearner"
+    },
+    {
+      "event": "capture_and_first_replay_complete",
+      "utc": "2026-12-11T22:30:40.656061+00:00",
+      "elapsed_s": 347.6117264200002,
+      "iteration": 160,
+      "learner": "WorldModelLearner"
+    },
+    {
+      "event": "wm_end",
+      "utc": "2026-12-11T22:30:40.657072+00:00",
+      "elapsed_s": 347.61272947804537,
+      "wall_s": 0.4751707740360871,
+      "iteration": 160
+    },
+    {
+      "event": "actor_bptt_begin",
+      "utc": "2026-12-11T22:30:40.657810+00:00",
+      "elapsed_s": 347.6134626449784,
+      "iteration": 160
+    },
+    {
+      "event": "capture_begin",
+      "utc": "2026-12-11T22:30:40.660533+00:00",
+      "elapsed_s": 347.61618973105215,
+      "iteration": 160,
+      "learner": "ActorCriticPolicyLearner"
+    },
+    {
+      "event": "capture_and_first_replay_complete",
+      "utc": "2026-12-11T22:30:41.303423+00:00",
+      "elapsed_s": 348.25909020600375,
+      "iteration": 160,
+      "learner": "ActorCriticPolicyLearner"
+    },
+    {
+      "event": "actor_bptt_end",
+      "utc": "2026-12-11T22:30:41.304496+00:00",
+      "elapsed_s": 348.2601523529738,
+      "wall_s": 0.6464172679698095,
+      "iteration": 160
+    },
+    {
+      "event": "steady_window",
+      "utc": "2026-12-11T22:31:23.052036+00:00",
+      "elapsed_s": 390.0076983739855,
+      "wall_s": 13.554074264015071,
+      "iteration": 1400,
+      "real_control_steps": 102400,
+      "start_iter": 1000,
+      "end_iter_exclusive": 1400,
+      "counts": {
+        "physical_env_step": 400,
+        "real_control_steps": 102400,
+        "scheduled_pairs": 10,
+        "logger_blocking": 20,
+        "replay_sample": 110,
+        "wm_updates": 10,
+        "wm_minibatches": 100,
+        "actor_bptt_updates": 10,
+        "actor_bptt_minibatches": 10,
+        "critic_minibatches": 200,
+        "imagined_control_steps": 1310720,
+        "WorldModelLearner_graph_replays": 10,
+        "ActorCriticPolicyLearner_graph_replays": 10
+      },
+      "torch_peak_allocated_bytes": 8656503808,
+      "torch_peak_reserved_bytes": 10211033088,
+      "real_control_steps_per_second": 7554.923929542234
+    },
+    {
+      "event": "steady_window",
+      "utc": "2026-12-11T22:31:36.610778+00:00",
+      "elapsed_s": 403.56643751997035,
+      "wall_s": 13.55873451801017,
+      "iteration": 1800,
+      "real_control_steps": 102400,
+      "start_iter": 1400,
+      "end_iter_exclusive": 1800,
+      "counts": {
+        "physical_env_step": 400,
+        "real_control_steps": 102400,
+        "scheduled_pairs": 10,
+        "logger_blocking": 20,
+        "replay_sample": 110,
+        "wm_updates": 10,
+        "wm_minibatches": 100,
+        "actor_bptt_updates": 10,
+        "actor_bptt_minibatches": 10,
+        "critic_minibatches": 200,
+        "imagined_control_steps": 1310720,
+        "WorldModelLearner_graph_replays": 10,
+        "ActorCriticPolicyLearner_graph_replays": 10
+      },
+      "torch_peak_allocated_bytes": 8656503808,
+      "torch_peak_reserved_bytes": 10211033088,
+      "real_control_steps_per_second": 7552.3272370280065
+    },
+    {
+      "event": "complete",
+      "utc": "2026-12-12T00:24:53.226652+00:00",
+      "elapsed_s": 7200.182317403029,
+      "iteration": 219286
+    }
+  ],
+  "source_wall_bytes": 1149
+}

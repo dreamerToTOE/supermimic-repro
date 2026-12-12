@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Replay commands from the locked repro checkout root. Review the historical resource guard first.
+set -euo pipefail
+export UV_OFFLINE=1 MUJOCO_GL=disable SUPER_MIMIC_GPU=0
+
+# Each call uses a fresh run directory and holds the GPU lock while training.
+# The original queue ran these in order in the same cache environment.
+for method in A B C; do
+    name="r1-s3-${method,,}-seed0"
+    test ! -e "runs/$name"
+    bash comparison/run_formal.sh "$method" 0 240000 "$name"
+    (cd "runs/$name" && sha256sum -c --strict checkpoint-sha256.txt)
+done
+
+# Independent CPU scoring example for the three endpoints.
+# Use the original verified run directories and effective configs.
+CUDA_VISIBLE_DEVICES= upstream/supermimic/.venv/bin/python comparison/score_saved.py \
+    --clips all --steps final --jobs 3 --out-dir evidence/r1-s3-replay-primary \
+    runs/r1-s3-a-seed0 runs/r1-s3-b-seed0 runs/r1-s3-c-seed0
