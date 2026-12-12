@@ -1,2 +1,6 @@
 method,run,train_seed,checkpoint,priority_reasons,actual_physical_steps,actual_boundary_wall_s,nominal_step_target,nominal_wall_targets,score_status
+A,r1-s4-a-seed2,2,step-000000,common_physical_target,0,22.062692971085198,0,,PASS
 A,r1-s4-a-seed2,2,step-236928,endpoint,60653568,7200.0284211160615,,7200.0,PASS
+B,r1-s4-b-seed2,2,step-000000,common_physical_target,0,22.685569674009457,0,,PASS
+B,r1-s4-b-seed2,2,step-160081,endpoint,40980736,7200.68566257006,,7200.0,UNSCORED
+C,r1-s4-c-seed2,2,step-000000,common_physical_target,0,22.825607846025378,0,,PASS

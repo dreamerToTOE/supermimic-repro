@@ -1,0 +1,13 @@
+{
+  "batch": "seed2b",
+  "runs": [
+    "r1-s4-b-seed2"
+  ],
+  "regular_files": 7,
+  "verified_files": 7,
+  "all_bytes": 135919543,
+  "identical_sha_bytes": 75297879,
+  "distinct_transfer_bytes": 60621664,
+  "remote_inventory_sha256": "57d9a51a7d6aefd2bb5f0f53801595ea497512cdcb9f700d394517fd7040bca3",
+  "status": "PASS"
+}
