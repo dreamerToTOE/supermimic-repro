@@ -1,0 +1,5 @@
+seed,role,run,status,verified_bytes,verified_files,inventory_sha256
+1,c-source,r1-s4-d1-c-source-seed1,PASS,479714645,35,e674e97fdf41e0aaa97c4571f155e3906d44016f6c9579490d7880d0779de29d
+1,d-pool,r1-s4-d1-d-pool-seed1,PASS,9003107,12,b52bedd7e5ed584e208f653b30939a8d2371496a717827c06f5ec2e601c16dde
+1,d-ppo,r1-s4-d1-d-ppo-seed1,PASS,848552058,117,1c3b7f411fd7a0983c0d743f086cbfac674a4d7f4507ec540665d9f3680bc25e
+1,d-bptt,r1-s4-d1-d-bptt-seed1,PASS,848988955,96,62201225b638e2622deb698d297c37198a2e0d195a36042543b7ef0761fe0e9c

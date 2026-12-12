@@ -48,29 +48,9 @@
   "actual_coordinates_preserved": true,
   "interpolated_points": 0,
   "priority_checkpoint_count": 33,
-  "validated_score_checkpoints": 26,
-  "validated_score_clip_rows": 1040,
+  "validated_score_checkpoints": 33,
+  "validated_score_clip_rows": 1320,
   "missing_priority_scores": [
-    {
-      "run": "r1-s4-c-seed2",
-      "checkpoint": "step-071066",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed2",
-      "checkpoint": "step-080001",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed2",
-      "checkpoint": "step-108561",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed2",
-      "checkpoint": "step-120001",
-      "reason": "no_completed_score"
-    },
     {
       "run": "r1-s4-c-seed2",
       "checkpoint": "step-146290",
@@ -78,24 +58,14 @@
     },
     {
       "run": "r1-s4-c-seed2",
-      "checkpoint": "step-160001",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed2",
       "checkpoint": "step-184121",
-      "reason": "no_completed_score"
-    },
-    {
-      "run": "r1-s4-c-seed2",
-      "checkpoint": "step-221801",
       "reason": "no_completed_score"
     }
   ],
   "validated_raw_but_unindexed_scores": [],
   "aggregate_score_inputs_sha256": {
-    "eval-checkpoints.csv": "56faa377970bcf3c13ff0d9ce06e9ef56ad64bcb2dce5853412c54b8cdf67bff",
-    "eval-per-clip.csv": "5fb67d0204ed773bb53befdbf4129542f027d6e4a4f8f6ee8f1578f988922475"
+    "eval-checkpoints.csv": "b4a8e93b97306aeb8f7a0ab0c0b6622b3ab29ca9b60a1efd7bf96eaaae5c7f36",
+    "eval-per-clip.csv": "2e5713bfb0eef0cec15aa3c7659067437ef54e5790c1a148ac48dda59c6e0b86"
   },
   "runs": {
     "A": {
