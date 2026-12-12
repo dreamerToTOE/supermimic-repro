@@ -1,0 +1,52 @@
+{
+  "name": "r1-s3-c-seed0",
+  "final_checkpoint": "step-219287",
+  "actual_physical_steps": 56137472,
+  "stop_triggers": [
+    "wall_interval",
+    "wall_limit"
+  ],
+  "gpu": "RTX 4090",
+  "device_peak_sampled_mib": 10510,
+  "process_peak_sampled_mib": 10500,
+  "mean_sampled_device_utilization_percent": 39.47620369085611,
+  "process_wall_s": 7206.0,
+  "python_wall_s": 7200.182317403029,
+  "start_utc": "2026-12-11T22:24:53.044624+00:00",
+  "end_utc": "2026-12-12T00:24:53.226652+00:00",
+  "torch_peak_allocated_bytes": 8656503808,
+  "torch_peak_reserved_bytes": 10211033088,
+  "policy_updates": 5482,
+  "wm_optimizer_steps": 54820,
+  "actor_optimizer_steps": 5482,
+  "critic_optimizer_steps": 109640,
+  "imagined_control_steps": 718536704,
+  "graph_replays_including_first": {
+    "WorldModelLearner": 5479,
+    "ActorCriticPolicyLearner": 5479
+  },
+  "stopped_at_wall_cap": true,
+  "policy_learner_wall_s": 1187.6482447527815,
+  "collection_wall_s": 5226.356673774193,
+  "wm_learner_wall_s": 632.5243675507372,
+  "number_of_raw_files_rehashed": 60,
+  "changed_parameter_tensors_at_end": {
+    "actor.pt": 36,
+    "critic.pt": 10,
+    "world_model.pt": 14
+  },
+  "endpoint_checkpoint_sha256": {
+    "actor.pt": "ab4bf925ced620dfcf1ae829103bb86aecdeda2e2ca5f28013f5ca87785d6902",
+    "critic.pt": "d2122211b82c43f2f5c6f6045bb4dbaf0ff9d71d8fdf236b9db377c1b8d377a5",
+    "effective-config.json": "8e1576cc00d206e12417953f0d5aa9ecd0050d793c10afffe4767290a6eb8ce3",
+    "sampling-distribution.pt": "8494dfe84de264b14cd58a4882f968ff764b501971aad8ea1f02f1a2abcecf33",
+    "world_model.pt": "abe9e833d87e4f7ef69a0fd66a75d3f2e3903c2368e9852be0439ac89f7aecb9"
+  },
+  "raw_training_evidence_sha256": {
+    "checkpoint-sha256.txt": "d837918c702bf48570cb9d389ab927603eb5383342385eeb607216eb0ebf491e",
+    "effective-config.json": "8e1576cc00d206e12417953f0d5aa9ecd0050d793c10afffe4767290a6eb8ce3",
+    "phases.jsonl": "1b2a09462c146de78ed6c4e7f5e0b1f83d2eccde7a2538f1598f72ed6007cef3",
+    "command.txt": "d234809e8c701cc9a67e5c7ec33b6d5fe7e47308b635df5db83ff3a8d233e1ec",
+    "wall.txt": "71472ba5995a06fe91eab84699af8150e7ef35ce429139b9f13cebc17e6cafe5"
+  }
+}
